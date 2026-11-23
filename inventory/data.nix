@@ -85,27 +85,6 @@ in
         wg_pubkey = "CQvf4nOExaVkaiWpsxx0OctRU4N51xRYdKUoKteegQk=";
       };
     };
-    # vm
-    guinea = {
-      name = "guinea";
-      kind = "laptop";
-      os = "nixos";
-      system = "x86_64-linux";
-      gpu = "amd";
-      tags = [ "gui" ];
-      users = with users; [
-        (
-          pig
-          // {
-            groups = [
-              "wheel"
-              "input"
-            ];
-            can.deployNixConfig = true;
-          }
-        )
-      ];
-    };
   };
   inherit users;
 }

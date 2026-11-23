@@ -24,10 +24,6 @@ in
       serverAliveInterval = 60;
       serverAliveCountMax = 10;
     };
-    # "guinea" = {
-    #   hostname = "192.168.122.100";
-    #   user = "pig";
-    # };
     "*".identityFile = (map (key: config.sops.secrets."ssh_allenl_${key}".path) keys);
   };
 
