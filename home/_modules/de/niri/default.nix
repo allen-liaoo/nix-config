@@ -49,6 +49,7 @@ in
             xdg.configFile."niri/config.kdl".text = ''
               include "${symlinkTo ./general.kdl}"
               include "${symlinkTo ./binds.kdl}"
+              include "${symlinkTo ./outputs.kdl}"
 
               ${config.aln.niri.config}
 

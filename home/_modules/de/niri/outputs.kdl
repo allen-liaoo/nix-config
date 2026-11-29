@@ -1,0 +1,6 @@
+// theseus display
+output "BOE NE135A1M-NY1 Unknown" {
+    mode "2880x1920@60.001" // disable 120 Hz to improve battery life
+    variable-refresh-rate // improve battery life
+    scale 1.5 
+}

@@ -48,4 +48,7 @@ in
     interval = "monthly";
     fileSystems = [ "/" ];
   };
+
+  # btrfs already defaults to discard=async on SSDs (kernel 6.2+), so weekly full trim is redundant
+  services.fstrim.enable = false;
 }

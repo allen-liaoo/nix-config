@@ -51,7 +51,7 @@ in
         batteryLockTimeout = 900;
         batteryMonitorTimeout = 1800;
         batterySuspendTimeout = 3600;
-        batterySuspendBehavior = 0; # 0: suspend, 1: hibernate, 2: suspend then hibernate
+        batterySuspendBehavior = 2; # 0: suspend, 1: hibernate, 2: suspend then hibernate
         acLockTimeout = 1800;
         acMonitorTimeout = 3600;
         acSuspendTimeout = 5400;

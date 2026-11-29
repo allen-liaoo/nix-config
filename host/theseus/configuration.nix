@@ -42,8 +42,18 @@
     # memoryPercent defaults to 50
   };
 
-  virtualisation.podman = {
-    enable = true;
-    dockerCompat = true;
+  # suspend then hybernate
+  boot.resumeDevice = "/dev/mapper/cryptswap";
+  systemd.sleep.settings.Sleep = {
+    HibernateDelaySec = "1h";
   };
+  # lid close goes through logind, not DMS, so it needs its own suspend-then-hibernate
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend-then-hibernate";
+    HandleLidSwitchExternalPower = "suspend";
+  };
+
+  # nixos hardware disabled PSR because there used to be issues on older kernels; reenable now for battery life
+  # https://github.com/NixOS/nixos-hardware/blob/33475966110df258f52d05ec4d4cd6394637cbb9/framework/13-inch/common/amd.nix#L14
+  hardware.amdgpu.dcDebugMask.disablePsr = false;
 }

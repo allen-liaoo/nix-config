@@ -172,7 +172,7 @@ in
               enabled = true;
               alias = "lo";
             };
-            suspend = {
+            sleep = { # suspend then hibernate
               enabled = true;
               alias = "s";
             };
@@ -185,7 +185,7 @@ in
               alias = "r";
             };
             hibernate.enabled = false;
-            sleep.enabled = false;
+            suspend.enabled = false;
             soft-reboot.enabled = false;
           };
         };
