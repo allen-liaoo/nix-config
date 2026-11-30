@@ -100,7 +100,6 @@ in {
     # https://www.mankier.com/7/bootup
     boot.initrd.supportedFilesystems = [ "btrfs" ];
     boot.initrd.systemd = {
-      enable = true;
       services.impermanence = {
         description = "Wipe BTRFS root subvolume on boot";
         wantedBy = [ "initrd.target" ]; # technically unnecessary as this is after sysroot.mount
