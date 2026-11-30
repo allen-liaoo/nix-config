@@ -15,4 +15,9 @@ lib.mkIf config.aln.app.enable {
     spotify
     zotero
   ]);
+  # needed by zotero, TODO: remove
+  # https://github.com/NixOS/nixpkgs/issues/595059
+  nixpkgs.config.permittedInsecurePackages = [
+    "firefox-esr-140-bin-unwrapped-140.17.0esr"
+  ];
 }
