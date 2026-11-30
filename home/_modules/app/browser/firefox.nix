@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  pkgs-unstable,
   config,
   ...
 }:
@@ -24,16 +23,9 @@ in
   config = lib.mkIf config.aln.app.enable {
     programs.firefox = {
       enable = true;
-      configPath = "${config.xdg.configHome}/mozilla/firefox"; # new in 26.05
-      pywalfox = {
-        enable = true;
-        package = pkgs-unstable.pywalfox-native;
-      };
-      profiles.default = {
-        wavefox = {
-          enable = true;
-        };
-      };
+      configPath = "${config.xdg.configHome}/mozilla/firefox";
+      pywalfox.enable = true;
+      profiles.default.wavefox.enable = true;
     };
 
     programs.dank-material-shell.settings = {

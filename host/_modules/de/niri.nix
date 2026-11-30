@@ -1,14 +1,14 @@
 {
   lib,
   config,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 
 lib.mkIf config.aln.de.enable {
   programs.niri = {
     enable = true;
-    package = pkgs-unstable.niri;
+    package = pkgs.niri;
   };
   hardware.graphics.enable = true;
 }
