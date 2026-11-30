@@ -8,6 +8,7 @@
 
 lib.mkIf config.aln.de.enable {
   home.pointerCursor = {
+    enable = true;
     name = "Vimix-cursors";
     package = pkgs.vimix-cursors;
     x11.enable = true;
