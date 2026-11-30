@@ -11,7 +11,7 @@ let
 in
 {
   config = lib.mkIf config.aln.de.enable {
-    services.displayManager.dms-greeter = {
+    services.displayManager.dux-greeter = {
       enable = true;
       compositor.name = "niri";
       # copies settings.json/session.json/dms-colors.json from this user's
