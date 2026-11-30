@@ -13,11 +13,7 @@
 
 let
   cfg = lib.attrByPath modulePath { } config;
-  vendor =
-    if cfg ? vendorPath && cfg.vendorPath != null then
-      cfg.vendorPath
-    else
-      config.home.homeDirectory + "/.mozilla"; # only on linux and for firefox
+  vendorPath = config.home.homeDirectory + "/.mozilla"; # only works on linux and for firefox
   installThruWebstore = !(lib.isDerivation cfg.pywalfox.extension);
 in
 {
@@ -51,7 +47,7 @@ in
       home.activation = {
         pywalfoxInstall = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           ${lib.getExe cfg.pywalfox.package} install \
-            --manifest-path ${vendor}/native-messaging-hosts \
+            --manifest-path ${vendorPath}/native-messaging-hosts \
             --profile-path  ${cfg.profilesPath} \
             > /dev/null 2>&1
           # pywalfox does not yet support following system preferred theme: https://github.com/Frewacom/pywalfox/issues/149
