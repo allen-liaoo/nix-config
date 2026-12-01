@@ -11,7 +11,8 @@
 }:
 
 let
-  shouldEnable = !ctx.host.is.server && (with ctx.user.inGroup; input && wheel);
+  # users of xremap need to be in groups input (read devices) and uinput (write virtual device)
+  shouldEnable = !ctx.host.is.server && (with ctx.user.inGroup; input && uinput && wheel);
 in
 {
   imports = [

@@ -61,6 +61,7 @@ in
               "wheel"
               "i2c"
               "input"
+              "uinput"
             ];
             can.deployNixConfig = true;
           }

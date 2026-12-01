@@ -39,6 +39,7 @@ let
     "wheel"
     "i2c"
     "input"
+    "uinput"
   ];
   # Type of users
   userOpts =
