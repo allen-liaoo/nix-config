@@ -23,5 +23,11 @@ in
         path = "/tmp/dms-greeter.log";
       };
     };
+
+    # the greeter must own /var/lib/dms-greeter (and everything under) or it exits
+    systemd.tmpfiles.settings."10-dms-greeter"."/var/lib/dms-greeter".Z = { # recursively
+      user = "dms-greeter";
+      group = "dms-greeter";
+    };
   };
 }
