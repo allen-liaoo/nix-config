@@ -31,6 +31,8 @@
     };
 
     # nixarr's tmpfiles set the owner/mode of each service's state dir inside
-    aln.impermanence.dirs = [ config.nixarr.mediaDir config.nixarr.stateDir ];
+    # mediaDir should NOT be listed: it's its own top-level subvolume (already persistent), and a persist bind
+    # mount would shadow it (impermanence's /etc srv-media.mount overrides the fstab one from disko)
+    aln.impermanence.dirs = [ config.nixarr.stateDir ];
   };
 }
