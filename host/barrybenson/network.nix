@@ -44,10 +44,12 @@ in
   services.avahi = {
     enable = true;
     openFirewall = true; # udp 5353
-    publish = {
-      enable = true;
-      addresses = true;
-      userServices = true; # allow publishing over D-Bus, needed by avahi-publish (services/rproxy.nix aliases)
+    settings = {
+      publish = {
+        "disable-publishing" = false;
+        "disable-user-service-publishing" = false; # allow publishing over D-Bus, needed by avahi-publish (services/rproxy.nix aliases)
+        "publish-addresses" = true;
+      };
     };
   };
 
