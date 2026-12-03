@@ -184,7 +184,10 @@ in
               enabled = true;
               alias = "r";
             };
-            hibernate.enabled = false;
+            hibernate = {
+              enabled = true;
+              alias = "h";
+            };
             suspend.enabled = false;
             soft-reboot.enabled = false;
           };
