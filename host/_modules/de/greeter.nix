@@ -1,15 +1,18 @@
 {
   lib,
   config,
-  ctx,
   ...
 }:
 
-let
-  # gui hosts only ever have a single desktop user
-  user = lib.head ctx.host.users;
-in
 {
+  options.aln.de.greeter = {
+    configFollowsUser = lib.mkOption {
+      type = with lib.types; nullOr str; 
+      default = null;
+      description = "User name of the user that the greeter should sync config from.";
+    };
+  };
+
   config = lib.mkIf config.aln.de.enable {
     services.displayManager.dux-greeter = {
       enable = true;
@@ -17,7 +20,9 @@ in
       # copies settings.json/session.json/dms-colors.json from this user's
       # live DMS config at every greetd start, so the greeter always shows
       # the current theme/wallpaper
-      configHome = "/home/${user.name}";
+      configHome = let
+        u = config.aln.de.greeter.configFollowsUser;
+      in lib.mkIf (u != null) config.users.users.${u}.home;
       logs = {
         save = true;
         path = "/tmp/dms-greeter.log";

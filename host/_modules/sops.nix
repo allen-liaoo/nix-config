@@ -2,18 +2,22 @@
   inputs,
   lib,
   alnLib,
-  ctx,
+  config,
   ...
 }:
+
+let
+  secretsDir = alnLib.relToRoot "secrets";
+  userSopsFile = name: secretsDir + /user/${name}/for_hosts.yaml;
+  # users on this host that have host-decryptable secrets
+  sopsUsers = lib.filterAttrs (name: _: builtins.pathExists (userSopsFile name)) config.users.users;
+in
 {
   imports = [
     inputs.sops-nix.nixosModules.sops
   ];
 
   sops =
-    let
-      secretsDir = alnLib.relToRoot "secrets";
-    in
     {
       useSystemdActivation = true; # required by services that need to be before/after secrets are decrypted (i.e. impermanence)
       # adds "sops-install-secrets.service"
@@ -26,43 +30,39 @@
         "/etc/ssh/ssh_host_ed25519_key"
       ]; # see impermanence.nix for override
 
-      secrets = lib.mergeAttrsList (
-        map (
-          user:
-          let
-            sopsFile = secretsDir + /user/${user.name}/for_hosts.yaml;
-          in
-          {
-            # Add user age key, which the user would use to decrypt secrets
-            # expected to be in the default age key location
-            # see home's shared sops.nix
-            "age_key_${user.name}" = {
-              inherit sopsFile;
-              key = "age";
-              owner = user.name;
-              mode = "0400";
-              path = "/home/${user.name}/.config/sops/age/keys.txt";
-            }; # see impermanence.nix for overriding path
+      secrets = lib.concatMapAttrs (name: user:
+        {
+          # Add user age key, which the user would use to decrypt secrets
+          # expected to be in the default age key location
+          # see home's shared sops.nix
+          "age_key_${name}" = {
+            sopsFile = userSopsFile name;
+            key = "age";
+            owner = name;
+            mode = "0400";
+            path = "${user.home}/.config/sops/age/keys.txt";
+          }; # see impermanence.nix for overriding path
 
-            # Add user password
-            "passwd_${user.name}" = {
-              inherit sopsFile;
-              key = "passwd";
-              mode = "0400";
-              neededForUsers = true;
-            };
-          }
-        ) ctx.host.users
-      );
+          # Add user password
+          "passwd_${name}" = {
+            sopsFile = userSopsFile name;
+            key = "passwd";
+            mode = "0400";
+            neededForUsers = true;
+          };
+        }
+      ) sopsUsers;
     };
 
   # when sops-nix creates the user age key file along with its parent dirs on first boot,
   # it acts as root, so the parent dirs are owned by root even if secret is owned by user
   # to curcumvent that, we create directories if it is missing (d flag), and set correct file perms
-  systemd.tmpfiles.rules = lib.concatMap (user: [
-    "d /home/${user.name}/.config          0755 ${user.name} ${user.name} -"
-    "d /home/${user.name}/.config/sops     0700 ${user.name} ${user.name} -"
-    "d /home/${user.name}/.config/sops/age 0700 ${user.name} ${user.name} -"
-  ]) ctx.host.users;
+  systemd.tmpfiles.rules = sopsUsers
+    |> lib.mapAttrsToList (name: user: [
+      "d ${user.home}/.config          0755 ${name} ${user.group} -"
+      "d ${user.home}/.config/sops     0700 ${name} ${user.group} -"
+      "d ${user.home}/.config/sops/age 0700 ${name} ${user.group} -"
+    ])
+    |> lib.concatLists;
 
 }

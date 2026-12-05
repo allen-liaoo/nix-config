@@ -2,18 +2,17 @@
   lib,
   config,
   pkgs,
-  ctx,
   ...
 }:
 
 let
   grp = "i2c";
   # cant simply check config.groups.i2c because hardware.i2c references it (infinite rec)
-  enable = ctx.host.users |> map (u: u.groups) |> lib.flatten |> builtins.elem grp;
+  enable =  lib.elem grp config.aln.userGroups;
 in
 lib.mkIf config.aln.io.enable {
   hardware.i2c = {
-    enable = enable;
+    enable = lib.mkIf enable true;
     group = grp; # give this group access
   };
 

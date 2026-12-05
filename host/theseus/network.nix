@@ -3,8 +3,6 @@
   config,
   pkgs,
   alnLib,
-  inventory,
-  ctx,
   ...
 }:
 
@@ -16,7 +14,7 @@ let
   ];
 
   # whose ~/.joinnow eduroam certs (scripts/securew2-joinnow) wpa_supplicant needs to see;
-  eduroamUser = inventory.users.allenl.name;
+  eduroamUser = "allenl";
 in
 {
   networking.networkmanager = {
@@ -34,9 +32,6 @@ in
       profiles = {
         # home server (DNS)
         # wg_hs_dns =
-        #   let
-        #     ionobro = inventory.hosts.ionobro.data;
-        #   in
         #   {
         #     connection = {
         #       id = "wg_hs_dns";
@@ -51,7 +46,7 @@ in
         #       allowed-ips = "${ionobro.wg_ip}/24;";
         #       persistent-keepalive = 25;
         #     };
-        #     ipv4 = with ctx.host.data; {
+        #     ipv4 = {
         #       address1 = "${wg_ip}/32";
         #       dns = "${ionobro.wg_ip};"; # trailing ";"!
         #       method = "manual";

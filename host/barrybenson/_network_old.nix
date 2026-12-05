@@ -2,8 +2,6 @@
   config,
   pkgs,
   alnLib,
-  inventory,
-  ctx,
   ...
 }:
 
