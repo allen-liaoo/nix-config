@@ -19,31 +19,25 @@
 
       alnLib = import ./lib { inherit lib; };
       inventory = import ./inventory { inherit lib alnLib; };
-      mkCtx = ctx: import ./ctx.nix ({ inherit lib inventory; } // ctx);
     in
     {
       nixosConfigurations = lib.genAttrs inventory.nixosHostNames (
         hostName:
-        let
-          host = inventory.hosts.${hostName};
-          system = host.system;
-        in
         lib.nixosSystem {
           specialArgs = {
-            inherit inputs alnLib inventory;
-            ctx = mkCtx { inherit hostName; };
+            inherit inputs alnLib;
           };
-          system = system;
-          modules = 
+          # system comes from each host's nixpkgs.hostPlatform
+          modules =
             (alnLib.importRecursive ./host/_modules)
             ++ (alnLib.importRecursive ./host/${hostName})
             ++ [
               inputs.disko.nixosModules.disko
-              {
+              ({ config, ... }: {
                 _module.args = {
-                  pkgs-unstable = mkPkgs inputs.nixpkgs-unstable system;
+                  pkgs-unstable = mkPkgs inputs.nixpkgs-unstable config.nixpkgs.hostPlatform.system;
                 };
-              }
+              })
             ];
         }
       );
@@ -56,7 +50,7 @@
             value =
               let
                 pkgs = inputs.nixpkgs.legacyPackages.${system}; # configure in modules
-                system = inventory.hosts.${hostName}.system or inventory.systems.x86_linux;
+                system = inputs.self.nixosConfigurations.${hostName}.config.nixpkgs.hostPlatform.system;
               in
               inputs.home-manager.lib.homeManagerConfiguration {
                 inherit pkgs;
