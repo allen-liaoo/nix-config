@@ -18,15 +18,71 @@
         };
 
       alnLib = import ./lib { inherit lib; };
-      inventory = import ./inventory { inherit lib alnLib; };
 
-      # every host/<name>/ directory is a NixOS host,
-      # excluding "_"-prefixed (e.g. _modules) and hidden ones (e.g. .direnv, present in path: flakes)
-      hostNames = lib.attrNames (
-        lib.filterAttrs (
-          name: type: type == "directory" && !lib.hasPrefix "_" name && !lib.hasPrefix "." name
-        ) (builtins.readDir ./host)
-      );
+      # subdirectories of dir, excluding "_"-prefixed (e.g. _modules) and hidden ones (e.g. .direnv, present in path: flakes)
+      subdirs =
+        dir:
+        lib.attrNames (
+          lib.filterAttrs (
+            name: type: type == "directory" && !lib.hasPrefix "_" name && !lib.hasPrefix "." name
+          ) (builtins.readDir dir)
+        );
+
+      # every host/<name>/ is a NixOS host
+      hostNames = subdirs ./host;
+
+      # every home/<user>/ is a Home-Manager user.
+      # home/<user>/HOST (a NixOS host name) ties the user to that host: config is named <user>@<host>.
+      # Without it, the user is generic (e.g. for non-NixOS machines): config is named <user>.
+      homeEntries = map (
+        userName:
+        let
+          hostFile = ./home + "/${userName}/HOST";
+          hostName = if builtins.pathExists hostFile then lib.trim (builtins.readFile hostFile) else null;
+        in
+        {
+          inherit userName hostName;
+          name = if hostName == null then userName else "${userName}@${hostName}";
+        }
+      ) (subdirs ./home);
+
+      mkHome =
+        { userName, hostName, ... }:
+        let
+          os =
+            if hostName == null then
+              null
+            else
+              (inputs.self.nixosConfigurations.${hostName}
+                or (throw "home/${userName}/HOST names '${hostName}', which is not a NixOS host")
+              ).config;
+          system = if os == null then "x86_64-linux" else os.nixpkgs.hostPlatform.system;
+        in
+        inputs.home-manager.lib.homeManagerConfiguration {
+          pkgs = inputs.nixpkgs.legacyPackages.${system}; # configure in modules
+          extraSpecialArgs = {
+            inherit inputs alnLib;
+          };
+          modules =
+            (alnLib.importRecursive ./home/_modules)
+            ++ (alnLib.importRecursive ./home/${userName})
+            ++ [
+              {
+                home.username = userName;
+
+                assertions = lib.optional (os != null) {
+                  assertion = os.aln.users ? ${userName};
+                  message = "home/${userName}/HOST is '${hostName}', but that host has no aln.users.${userName}";
+                };
+
+                _module.args = {
+                  pkgs-unstable = mkPkgs inputs.nixpkgs-unstable system;
+                  pkgs-nur = inputs.nur.legacyPackages.${system};
+                  pkgs-aln = inputs.alnpkgs.legacyPackages.${system};
+                };
+              }
+            ];
+        };
     in
     {
       nixosConfigurations = lib.genAttrs hostNames (
@@ -50,39 +106,9 @@
         }
       );
 
-      homeConfigurations = lib.listToAttrs (
-        map (
-          { userName, hostName }:
-          {
-            name = "${userName}@${hostName}";
-            value =
-              let
-                pkgs = inputs.nixpkgs.legacyPackages.${system}; # configure in modules
-                system = inputs.self.nixosConfigurations.${hostName}.config.nixpkgs.hostPlatform.system;
-              in
-              inputs.home-manager.lib.homeManagerConfiguration {
-                inherit pkgs;
-                extraSpecialArgs = {
-                  inherit inputs alnLib;
-                };
-                modules =
-                  (alnLib.importRecursive ./home/_modules)
-                  ++ (alnLib.importRecursive ./home/${userName})
-                  ++ [
-                    {
-                      _module.args = {
-                        pkgs-unstable = mkPkgs inputs.nixpkgs-unstable system;
-                        pkgs-nur = inputs.nur.legacyPackages.${system};
-                        pkgs-aln = inputs.alnpkgs.legacyPackages.${system};
-                      };
-                    }
-                  ];
-              };
-          }
-        ) inventory.userHostPairs
-      );
+      homeConfigurations = lib.listToAttrs (map (e: lib.nameValuePair e.name (mkHome e)) homeEntries);
 
-      devShells = forEachSystem (system: import ./shell.nix { inherit inputs lib inventory hostNames; } system);
+      devShells = forEachSystem (system: import ./shell.nix { inherit inputs lib hostNames homeEntries; } system);
     };
 
   nixConfig = {

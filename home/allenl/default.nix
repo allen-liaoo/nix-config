@@ -6,7 +6,6 @@
 }:
 
 {
-  home.username = "allenl";
   aln.user.canDeployNixConfig = true;
   aln.app.enable = true;
   aln.de.enable = true;

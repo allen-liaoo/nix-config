@@ -19,12 +19,12 @@ os-switch host=current_hostname:
     {{nix_config}} \
     nixos-rebuild switch --sudo --flake {{dir}}{{nix_query_param}}#{{host}} --accept-flake-config
 
-# Switch a Home Manager config
+# Switch a Home Manager config (name: <user>@<host>, or <user> for generic users without a HOST file)
 [group("update")]
-hm-switch user=current_user host=current_hostname:
-    @echo "Running for user: {{user}}"
+hm-switch name=(current_user + "@" + current_hostname):
+    @echo "Running for: {{name}}"
     {{nix_config}} \
-    home-manager switch --flake {{dir}}{{nix_query_param}}#{{user}}@{{host}}
+    home-manager switch --flake {{dir}}{{nix_query_param}}#{{name}}
 
 # Re-encrypt sops secrets with new age keys
 [group("update")]
@@ -44,12 +44,12 @@ os-build host=current_hostname:
     sudo {{nix_config}} \
     nix build {{dir}}{{nix_query_param}}#nixosConfigurations.{{host}}.config.system.build.toplevel --accept-flake-config
 
-# Build a Home Manager config
+# Build a Home Manager config (name: <user>@<host>, or <user> for generic users without a HOST file)
 [group("update")]
-hm-build user=current_user host=current_hostname:
-    @echo "Running for user: {{user}}"
+hm-build name=(current_user + "@" + current_hostname):
+    @echo "Running for: {{name}}"
     {{nix_config}} \
-    nix build {{dir}}{{nix_query_param}}#homeConfigurations.{{user}}@{{host}}.activationPackage --accept-flake-config
+    nix build {{dir}}{{nix_query_param}}#homeConfigurations.{{name}}.activationPackage --accept-flake-config
 # Collect NixOS garbage
 [group("utility")]
 os-gc:
