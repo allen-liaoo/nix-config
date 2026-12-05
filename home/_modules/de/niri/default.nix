@@ -3,7 +3,6 @@
   pkgs,
   config,
   alnLib,
-  ctx,
   ...
 }:
 
@@ -66,11 +65,6 @@ in
 
             home.packages = [ pkgs.xwayland-satellite ];
           }
-          # wrap in nixGL to fix OpenGL under nix in non-Nixos systems
-          (lib.mkIf ctx.host.is.generic-linux {
-            # no need to install on nixos (we do so system wide)
-            home.packages = [ (config.lib.nixGL.wrap pkgs.niri) ];
-          })
       ]);
 }
 
