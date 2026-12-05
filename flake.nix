@@ -19,9 +19,17 @@
 
       alnLib = import ./lib { inherit lib; };
       inventory = import ./inventory { inherit lib alnLib; };
+
+      # every host/<name>/ directory is a NixOS host,
+      # excluding "_"-prefixed (e.g. _modules) and hidden ones (e.g. .direnv, present in path: flakes)
+      hostNames = lib.attrNames (
+        lib.filterAttrs (
+          name: type: type == "directory" && !lib.hasPrefix "_" name && !lib.hasPrefix "." name
+        ) (builtins.readDir ./host)
+      );
     in
     {
-      nixosConfigurations = lib.genAttrs inventory.nixosHostNames (
+      nixosConfigurations = lib.genAttrs hostNames (
         hostName:
         lib.nixosSystem {
           specialArgs = {
@@ -74,7 +82,7 @@
         ) inventory.userHostPairs
       );
 
-      devShells = forEachSystem (system: import ./shell.nix { inherit inputs lib inventory; } system);
+      devShells = forEachSystem (system: import ./shell.nix { inherit inputs lib inventory hostNames; } system);
     };
 
   nixConfig = {
