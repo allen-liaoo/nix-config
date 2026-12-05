@@ -1,11 +1,10 @@
 {
   lib,
   config,
-  ctx,
   ...
 }:
 
-lib.mkIf (config.aln.io.enable && ctx.host.is.laptop) {
+lib.mkIf (config.aln.io.enable) {
   # enable CUPS
   services.printing = {
     enable = true;

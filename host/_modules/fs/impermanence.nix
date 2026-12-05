@@ -1,7 +1,6 @@
 {
   lib,
   inputs,
-  ctx,
   config,
   ...
 }:
@@ -20,27 +19,18 @@
 let
   disk_root = "btrfsroot";
   root_subvol = "@";
-  enable = ctx.host.hasTag.impermanent;
-  persistOpts = {
-    dirs = lib.mkOption {
-      type = with lib.types; listOf str;
-      default = [];
-    };
-    files = lib.mkOption {
-      type = with lib.types; listOf str;
-      default = [];
-    };
-  };
 in {
-  options = {
-    aln.impermanence = persistOpts;
-  };
-
-  imports = lib.optionals enable [
+  imports = [
     inputs.impermanence.nixosModules.impermanence
   ];
 
-  config = lib.optionalAttrs enable {
+  options.aln.impermanence = {
+    enable = lib.mkEnableOption "impermanence";
+    dirs  = lib.mkOption { type = with lib.types; listOf (either str attrs); default = [ ]; };
+    files = lib.mkOption { type = with lib.types; listOf (either str attrs); default = [ ]; };
+  };
+
+  config = lib.mkIf config.aln.impermanence.enable {
     # below paths shoud only contain data that are under root subvolume
     # NOTE: do not persist both a file and its parent directory
     environment.persistence."/persist" = {
@@ -56,19 +46,17 @@ in {
       ++ lib.optionals config.systemd.network.enable [
         "/var/lib/systemd/network"
       ]
-      ++
-        # For each user NOT using impermanence: persist their home directory
-        lib.concatMap (
-          user:
-          lib.optionals true [
-            # (!user.hasTags [ "impermanent" ]) [
-            {
-              directory = "/home/${user.name}";
-              user = user.name;
-              mode = "0700";
-            }
-          ]
-        ) ctx.host.users;
+      ++ (
+        config.users.users
+        |> lib.filterAttrs (_: u: u.createHome && lib.hasPrefix "/home/" u.home)
+        |> lib.mapAttrsToList (name: u:
+          {
+            directory = u.home;
+            user = u.name;
+            group = u.group;
+            mode = u.homeMode; # "700" default
+          })
+      );
 
       files = config.aln.impermanence.files ++ [
         "/etc/machine-id" # stable machine identity
@@ -78,20 +66,20 @@ in {
       # TODO: Not working!! Can't get home-manager state to persist for some reason,
       # and it's not trivial to widen or narrow persistence
       # also may need systemd service to auto activate home manager; not desirable
-      #users = lib.mergeAttrsList (map (user: {
-      #${user.name} = lib.optionalAttrs (user.hasTags [ "impermanent" ]) {
-      #directories = [
-      #{ directory = ".ssh"; mode = "0700"; }
-      #{ directory = ".config/sops"; mode = "0700"; }
-      #"nix-config"
+      #users = lib.mergeAttrsList (name: user: {
+        #${name} = {
+          #directories = [
+            #{ directory = ".ssh"; mode = "0700"; }
+            #{ directory = ".config/sops"; mode = "0700"; }
+            #"nix-config"
 
-      ## Supposedly these saves home manger state
-      #".local/state/nix"
-      #".local/state/home-manager"
-      #];
-      #files = [];
-      #};
-      #}) ctx.host.users);
+            ## Supposedly these saves home manger state
+            #".local/state/nix"
+            #".local/state/home-manager"
+          #];
+          #files = [];
+        #};
+      #}) config.users.users);
     };
 
     # Reset root subvolume on boot
@@ -148,23 +136,3 @@ in {
     fileSystems."/persist".neededForBoot = true;
   };
 }
-
-# Below is old code that is necessary if one uses a initrd script (initrd.postResumeCommands)
-# with systemd service, we order impermanence before sops-install-secrets*.service
-
-# when sops-nix tries to read the host key, it is still stored in the persist volume
-# so we need to point it to the new location
-#sops.age.sshKeyPaths = [
-#"/persist/etc/ssh/ssh_host_ed25519_key"
-#];
-# However: We don't need to add /persist path to ssh's hostKeys generation (sshd.nix)
-# because initial install takes care of generating the host keys in persist volume
-# subsequent generation in /etc will be wiped and replaced by the one in persist on each boot
-
-# user age keys was decrypted then wiped if stored in home dir, I think?
-# so we explicitly point to persist location, then have impermanence mount the age key
-#sops.secrets = lib.mergeAttrsList (map (user: {
-#"age_key_${user.name}" = {
-#path = lib.mkForce "/persist/home/${user.name}/.config/sops/age/keys.txt";
-#};
-#}) ctx.host.users);

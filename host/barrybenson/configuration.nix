@@ -1,4 +1,7 @@
-{ pkgs, inventory, ... }:
+{ 
+  pkgs,
+  ...
+}:
 
 {
   time.timeZone = "America/Chicago";
@@ -18,8 +21,4 @@
     algorithm = "zstd";
     # memoryPercent defaults to 50
   };
-
-  users.users.${inventory.users.al.name}.openssh.authorizedKeys.keys = [
-    inventory.users.allenl.data.ssh_pubkey # allenl can remote into al
-  ];
 }

@@ -1,11 +1,11 @@
 {
   pkgs,
-  ctx,
+  config,
   ...
 }:
 
 {
-  networking.hostName = ctx.host.name;
+  networking.hostName = config.aln.host.name;
 
   environment.systemPackages = with pkgs; [
     curl
