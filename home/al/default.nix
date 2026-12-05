@@ -5,7 +5,6 @@
 }:
 
 {
-  home.username = "al";
   aln.user = {
     canDeployNixConfig = true;
   };

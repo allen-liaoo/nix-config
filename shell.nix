@@ -1,8 +1,8 @@
 {
   inputs,
   lib,
-  inventory,
   hostNames,
+  homeEntries,
 }:
 system:
 (
@@ -13,7 +13,7 @@ system:
     mkDevShell =
       {
         hostName,
-        userName ? "",
+        hmName ? "", # homeConfigurations attribute name
       }:
       let
         nvimxModule = {
@@ -22,7 +22,7 @@ system:
             nixd = {
               nixpkgsName = "nixpkgs";
               nixosConfKey = hostName; # would like to disable this but nixd does not support it
-              hmConfKey = if userName != "" then "${userName}@${hostName}" else "";
+              hmConfKey = hmName;
             };
           };
           nvimx.preset.configs.enable = true;
@@ -42,15 +42,19 @@ system:
       }) hostNames
     );
 
-    # Home-manager user shells: dev-username@hostname
+    # Home-manager user shells: dev-<user>@<host>, or dev-<user> for generic users
     homeShells = lib.listToAttrs (
       map (
-        { userName, hostName }:
+        { name, hostName, ... }:
         {
-          name = "dev-${userName}@${hostName}";
-          value = mkDevShell { inherit hostName userName; };
+          name = "dev-${name}";
+          value = mkDevShell {
+            # generic users have no host; nixd still needs some NixOS config key
+            hostName = if hostName != null then hostName else lib.head hostNames;
+            hmName = name;
+          };
         }
-      ) inventory.userHostPairs
+      ) homeEntries
     );
   in
   nixosShells
