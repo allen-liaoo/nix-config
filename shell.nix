@@ -2,6 +2,7 @@
   inputs,
   lib,
   inventory,
+  hostNames,
 }:
 system:
 (
@@ -38,7 +39,7 @@ system:
       map (hostName: {
         name = "dev-${hostName}";
         value = mkDevShell { inherit hostName; };
-      }) inventory.nixosHostNames
+      }) hostNames
     );
 
     # Home-manager user shells: dev-username@hostname
