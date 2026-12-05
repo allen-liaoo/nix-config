@@ -5,6 +5,8 @@
     inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
   ];
 
+  nixpkgs.hostPlatform = "x86_64-linux";
+
   # Since I swapped MediaTek WIFI card with Intel AX210
   hardware.enableRedistributableFirmware = true;
 
