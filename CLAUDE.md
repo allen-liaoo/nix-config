@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A single flake providing multi-host NixOS configs and multi-user Home-Manager configs, driven by a
-central `inventory/` of hosts and users. Modules are "self-gating" (see Architecture below) rather than
-imperatively imported per host/user.
+A single flake providing multi-host NixOS configs and multi-user Home-Manager configs. Flake outputs are
+generated from the `host/` and `home/` directory layout, and shared modules are always imported but opt-in
+via `aln.*` options (see Architecture below) rather than imperatively imported per host/user.
 
 **This repo must live at `~/nix-config`** on any machine using the Home-Manager modules — out-of-store
 symlinks (dotfiles) are resolved relative to that fixed path (see `lib/path.nix`).
@@ -16,13 +16,13 @@ symlinks (dotfiles) are resolved relative to that fixed path (see `lib/path.nix`
 All common operations go through `just` (see `justfile`). Run `just` with no args to list targets.
 
 ```sh
-# Apply configs (defaults: host=$(hostname -s), user=$(whoami))
+# Apply configs (defaults: host=$(hostname -s), name=$(whoami)@$(hostname -s))
 just os-switch [host]        # nixos-rebuild switch
-just hm-switch [user] [host] # home-manager switch
+just hm-switch [name]        # home-manager switch; name is <user>@<host>, or <user> for generic users
 
 # Build without applying (useful to verify a change compiles)
 just os-build [host]
-just hm-build [user] [host]
+just hm-build [name]
 
 # Garbage collection
 just os-gc
@@ -49,58 +49,78 @@ Dev shells (nixvim/nixd wired to a specific host or user config) are available p
 
 ```sh
 nix develop .#dev-theseus            # NixOS host shell
-nix develop .#dev-allenl@theseus     # Home-Manager user@host shell
+nix develop .#dev-allenl@theseus     # Home-Manager user@host shell (dev-<user> for generic users)
 nix develop .#sops                   # age/sops/ssh-to-age tools
 ```
+
+The flake reads only git-tracked files when used as `.` / via `just` (`?submodules=1`): new files
+(e.g. a `host/<h>/default.nix` or `home/<u>/HOST`) must be `git add`ed before they take effect.
 
 Initial machine bootstrap (disko partitioning, host key generation, install) is documented in
 `docs/install.md`; VM setup for local testing/building in `docs/vm_setup.md`.
 
 ## Architecture
 
-### Inventory-driven, not imperative imports
+### Outputs generated from the directory layout
 
-`inventory/` (schema in `inventory/schema.nix`, data in `inventory/data.nix`) is the single source of
-truth for hosts and users: kind (server/laptop), os, gpu, tags (e.g. `gui`, `impermanent`), and which
-users belong to which hosts. `flake.nix` generates `nixosConfigurations` and `homeConfigurations`
-entirely from `inventory.nixosHostNames` / `inventory.userHostPairs` — adding a host or user means
-editing `inventory/data.nix` plus creating `host/<hostname>/` or `home/<username>/`, not touching
-`flake.nix`.
+There is no central registry of hosts/users; `flake.nix` derives everything from directories
+(excluding `_`-prefixed and hidden ones):
 
-`ctx.nix` builds a per-evaluation context (`{ host, user }`) from the inventory given a `hostName` (and
-optional `userName`), and is passed to every host/home module as the `ctx` special arg.
+- `nixosConfigurations.<h>` for every `host/<h>/`. The platform comes from the host's own
+  `nixpkgs.hostPlatform` (set in `hardware-configuration.nix` or `configuration.nix`), not from the flake.
+- `homeConfigurations` for every `home/<u>/`:
+  - If `home/<u>/HOST` exists (plain text, a NixOS host name), the config is `<u>@<host>`, takes that host's
+    platform, and asserts that the host declares the account in `aln.users.<u>` (a missing host throws).
+  - Otherwise the user is generic (meant for non-NixOS machines) and the config is `<u>` on `x86_64-linux`.
+  - `home.username` is set from the directory name.
+- `devShells` (`shell.nix`) mirror both: `dev-<h>`, and `dev-<name>` per Home-Manager config.
 
-### Self-gating modules
+Adding a host means creating `host/<h>/`; adding a user means creating `home/<u>/` (plus `HOST` and an
+`aln.users.<u>` entry on that host), never editing `flake.nix`. There is no `ctx`/`inventory` special arg.
+
+### Opt-in modules
 
 Modules under `host/_modules/` and `home/_modules/` do **not** get conditionally imported by hosts/users.
 Instead, `alnLib.importRecursive` (`lib/path.nix`) unconditionally imports every `.nix` file (and
-subdirectory) under `_modules` that doesn't start with `_`, and each module decides internally whether it
-applies, typically via `lib.mkIf` gated on an `aln.<feature>.enable` option whose default is derived from
-`ctx`. Example (`home/_modules/de/default.nix`):
+subdirectory) under `_modules` that doesn't start with `_`, and each module stays inert behind
+`lib.mkIf` on an `aln.<feature>.enable` option (or similar) that defaults to off. Hosts and users opt in
+from their own directory, e.g. `host/theseus/default.nix`:
 
 ```nix
-options.aln.de.enable = lib.mkEnableOption "de";
-config.aln.de.enable = ctx.host.is.gui;
+aln.de.enable = true;
+aln.io.enable = true;
 ```
 
-Downstream modules (e.g. `home/_modules/de/niri/default.nix`) then gate their own config on
-`config.aln.de.enable`. When adding a new module, follow this pattern rather than adding conditional
-imports elsewhere — check `ctx.host`/`ctx.user` (tags, `is.*`, `hasTag.*`, `can.*`) to self-determine
-enablement.
+Downstream modules (e.g. `host/_modules/io/*.nix`) then gate their own config on `config.aln.io.enable`.
+When adding a new module, follow this pattern: declare an `aln.*` option with an off default and gate on it,
+rather than adding conditional imports elsewhere. Some modules derive enablement from other declared
+config instead, e.g. i2c/uinput turn on when an `aln.users` account is in the `i2c`/`uinput` group
+(`aln.userGroups`).
 
 Files/dirs prefixed with `_` (e.g. `_stylix.nix`, `de/dms/_widget.nix`) are excluded from
 `importRecursive` — used for shared helpers that shouldn't be auto-loaded as standalone modules, or for
 work-in-progress/disabled files.
 
+### Users (`host/_modules/users.nix`)
+
+Accounts managed by this repo are declared per host as `aln.users.<name>` (same type as `users.users`),
+not directly in `users.users`. Definitions are forwarded to `users.users` with their priorities intact, but
+`config.aln.users` is evaluated only from those definitions — so `aln.userGroups` (primary + extra groups,
+used to create `users.groups` and to enable i2c/uinput) never reads third-party `users.users` entries.
+Reading groups from `users.users` directly causes infinite recursion (e.g. nixarr sets prowlarr's
+`extraGroups` from `config.users.groups`). Other per-account wiring keys off `users.users`:
+`hashedPasswordFile` defaults to the `passwd_<name>` sops secret, sops decrypts secrets for any account with
+`secrets/user/<name>/for_hosts.yaml`, and impermanent hosts persist every created home under `/home/`.
+
 ### Directory layout
 
 ```
-host/_modules/   - self-gating NixOS modules (imported by every host)
-host/<hostname>/ - per-host config (configuration.nix, disko.nix, hardware-configuration.nix, network.nix)
-home/_modules/   - self-gating Home-Manager modules (imported for every user)
-home/<username>/ - per-user config
-inventory/       - schema + data for hosts/users/pairings (source of truth for flake outputs)
-lib/             - alnLib: importRecursive, out-of-store path helpers, quadlet helpers
+host/_modules/   - opt-in NixOS modules (imported by every host)
+host/<hostname>/ - per-host config (default.nix: aln.* toggles and aln.users; configuration.nix, disko.nix,
+                   hardware-configuration.nix, network.nix)
+home/_modules/   - opt-in Home-Manager modules (imported for every user)
+home/<username>/ - per-user config (default.nix: aln.* toggles; optional HOST file)
+lib/             - alnLib: importRecursive, out-of-store path helpers
 secrets/         - sops-nix encrypted secrets, split under host/ and user/
 scripts/         - standalone imperative scripts unrelated to nix modules
 docs/            - install/VM-setup/imperative-post-install notes
@@ -109,7 +129,8 @@ docs/            - install/VM-setup/imperative-post-install notes
 ### Secrets (sops-nix)
 
 Each host has an SSH host key generated on install; sops-nix derives an age key from it at boot to
-decrypt host secrets. For each user on a NixOS host, the host also decrypts that user's password and
+decrypt host secrets. For each account on a NixOS host that has `secrets/user/<name>/for_hosts.yaml`
+(see `host/_modules/sops.nix`), the host also decrypts that user's password and
 their personal age key into `~/.config/sops/age/key.txt`, which the user's Home-Manager sops config then
 uses to decrypt user secrets. `.sops.yaml` creation rules are order-sensitive (first regex match wins) —
 check existing rules there before adding a new secret path. After adding/removing an age key, run
@@ -123,5 +144,5 @@ check existing rules there before adding a new secret path. After adding/removin
 - The Firefox-based-browser modules (`home/_modules/app/browser/firefox/`) are designed to be merged into
   any Firefox-based browser's HM options (`programs.firefox`, `programs.librewolf`, `programs.glide`,
   etc.), not just `programs.firefox` — see README for details.
-- `barrybenson`'s self-hosted services run as rootful Podman containers via quadlet-nix
-  (`host/barrybenson/selfhosted/`), with `userns=auto`.
+- `barrybenson`'s self-hosted media stack is managed by nixarr (`host/barrybenson/services/`), which
+  creates the service users, the `media` group, and state/media dirs.

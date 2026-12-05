@@ -30,21 +30,22 @@ My NixOS and Home-Manager Configs
 ## Structure
 ```
 home/
-_modules/ - modules for home-manager
-<username>/ - HM users
+  _modules/ - modules for home-manager
+  <username>/ - HM users (optional HOST file ties the user to a NixOS host)
 host/
   _modules/ - modules for nixos
   <hostname>/ - nixos hosts
-inventory/ - metadata of users, hosts and valid pairings (see section below)
 secrets/ - sops-nix secrets
-shell.nix - decShells for the repo, including distinct neovim instances and dev env for home/ and host/
+shell.nix - devShells for the repo, including distinct neovim instances and dev env for home/ and host/
 ```
 
-### Self-Gating Modules
-Modules in `_modules` are self gating, meaning they determine if they should be enabled or not by looking at the context.
-This is different from how they're usually implemented, where hosts and users conditionally import modules or "presets", and one needs to carefully maintain lists of imports. 
-Consequently, modules are always wholly imported, and most `default.nix` on modules just import every file in its directory and every
-`default.nix` in subdirectories.
+Flake outputs are generated from the directory layout, so no need to touch `flake.nix` when adding a host or user.
+- Every `host/<hostname>/` is a NixOS host (`nixosConfigurations.<hostname>`). Its system/platform comes from `nixpkgs.hostPlatform`.
+- Every `home/<username>/` is a Home-Manager user.
+  - With a `HOST` file containing a NixOS host name, the config is `<username>@<host>` and uses that host's platform.
+    The host must declare the account in `aln.users`, otherwise the config fails to build.
+    `system` is set by reading the corresponding NixOS config's `nixpkgs.hostPlatform`
+  - Without a `HOST` file, the user is generic (for non-NixOS machines) and the config is just `<username>` (`x86_64-linux`).
 
 ### Project Location in any system
 It is required that the project is cloned to `~/nix-config` when using the Home-Manager modules.
@@ -65,7 +66,7 @@ This allows symlinking out of store files to work correctly, and sidesteps file 
 
 ### Secrets
 - Each NixOS host generates a ssh host key on initial install, which is used to derive the host age key (on boot). The age key is then used to decrypt host secrets. 
-- For each user of a NixOS host, the host decrypts the user's password for its own setup, and the user's age key to a location that the home-manager sops expects (`~/.config/sops/age/key.txt`).
+- For each user of a NixOS host (any account with `secrets/user/<username>/for_hosts.yaml`), the host decrypts the user's password for its own setup, and the user's age key to a location that the home-manager sops expects (`~/.config/sops/age/key.txt`).
   The user's home manager config then uses the age key to decrypt secrets.
 
 ### Firefox-based Browsers

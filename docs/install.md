@@ -1,7 +1,9 @@
 ## NixOS Install
 Assuming that the host machine is booted with NixOS minimal ISO, and an admin machine with access to this repository and can edit secrets is accompanying the host. Essentially, what is needed to bootstrap a host is (a) a local copy of this repository with host-specific configs, and (b) host ssh keys, which are used to decrypt secrets.
 #### Setup
-0. (admin) Setup configs by creating `/host/<hostname>/{disko,configuration,default}.nix`
+0. (admin) Setup configs by creating `/host/<hostname>/{disko,configuration,default}.nix` (the directory alone makes it a flake output).
+   Set `nixpkgs.hostPlatform` (normally in `hardware-configuration.nix`), and declare the host's account(s) with `aln.users.<username>`.
+   For each user, create `home/<username>/` with a `HOST` file containing `<hostname>`. `git add` all new files, since the flake only sees tracked files.
 1. Boot host with NixOS minimal ISO
 2. Gain SSH access to host from admin machine  
     a. (host) Check ip with `ip a`  
@@ -63,7 +65,7 @@ sudo reboot now
 ### On NixOS
 After installing NixOS and rebooting, the users with passwords should be created. We just need to install their home manager modules.
 1. Clone repository
-2. Switch home manager
+2. Switch home manager (builds `homeConfigurations.<user>@<hostname>`)
 ```
 just hm-switch
 ```
@@ -74,9 +76,10 @@ just repo-switch-ssh
 
 ### Non-NixOS
 > NOT TESTED
+0. (admin) Use a generic user: `home/<username>/` *without* a `HOST` file, so its config is just `homeConfigurations.<username>` (`x86_64-linux`)
 1. Clone repository
 2. Drop age (private) key in `~/.config/sops/age/key.txt`
-3. Switch home manager
+3. Switch home manager: `just hm-switch <username>`
 4. Switch repository to ssh
 
 #### xremap
