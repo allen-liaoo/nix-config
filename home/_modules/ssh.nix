@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  ctx,
   ...
 }:
 
@@ -12,7 +11,7 @@
     settings =
       # Github access for this repository
       # NOTE: use gh_nix_config as git's remote url to avoid key conflicts with other git repositories
-      lib.optionalAttrs (ctx.user.can.deployNixConfig) {
+      lib.mkIf (config.aln.user.canDeployNixConfig) {
         "gh_nix_config" = {
           hostname = "github.com";
           identitiesOnly = true;

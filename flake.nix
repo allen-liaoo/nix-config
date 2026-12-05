@@ -61,11 +61,7 @@
               inputs.home-manager.lib.homeManagerConfiguration {
                 inherit pkgs;
                 extraSpecialArgs = {
-                  inherit inputs alnLib inventory;
-                  ctx = mkCtx {
-                    inherit hostName;
-                    inherit userName;
-                  };
+                  inherit inputs alnLib;
                 };
                 modules =
                   (alnLib.importRecursive ./home/_modules)

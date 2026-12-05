@@ -2,7 +2,6 @@
   lib,
   pkgs,
   config,
-  ctx,
   ...
 }:
 
@@ -148,10 +147,8 @@ lib.mkIf config.aln.de.enable {
       ];
       xdgOpenUsePortal = true;
     };
-  }
-  // lib.optionalAttrs (!ctx.host.is.server) {
-    userDirs = {
-      enable = true;
+
+    userDirs = { # enable per user
       createDirectories = true;
       setSessionVariables = true;
     };
