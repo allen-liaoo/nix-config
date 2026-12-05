@@ -53,6 +53,12 @@
     HandleLidSwitchExternalPower = "suspend";
   };
 
+  # amdgpu (Krackan) intermittently fails to restore gfx/MES after hibernate with async device resume
+  # ("resume of IP block <gfx_v11_0> failed -110", "PM: failed to restore async"); resume devices serially
+  systemd.tmpfiles.rules = [ "w /sys/power/pm_async - - - - 0" ];
+  # allow all magic SysRq keys so a hung resume can be recovered with Alt+SysRq+S/U/B instead of a hard power-off
+  boot.kernel.sysctl."kernel.sysrq" = 1;
+
   # nixos hardware disabled PSR because there used to be issues on older kernels; reenable now for battery life
   # https://github.com/NixOS/nixos-hardware/blob/33475966110df258f52d05ec4d4cd6394637cbb9/framework/13-inch/common/amd.nix#L14
   hardware.amdgpu.dcDebugMask.disablePsr = false;
