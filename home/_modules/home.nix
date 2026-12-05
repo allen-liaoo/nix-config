@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  ctx,
   ...
 }:
 
@@ -19,8 +18,7 @@
     };
   };
 
-  home.username = ctx.user.name;
-  home.homeDirectory = "/home/${ctx.user.name}";
+  home.homeDirectory = "/home/${config.home.username}";
 
   xdg = {
     enable = true;

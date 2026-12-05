@@ -4,8 +4,6 @@
   inputs,
   pkgs,
   alnLib,
-  inventory,
-  ctx,
   ...
 }:
 
@@ -38,7 +36,7 @@ in
       enableClipboardPaste = false; # wtype ; use vicinae for this
 
       settings = {
-        enableFprint = ctx.host.equals inventory.hosts.theseus; # TODO: refactor or keep track of this
+        enableFprint = true; # TODO: what if host doesnt have fprint sensor?
         maxFprintTries = 8;
         loginctlLockIntegration = true;
         lockBeforeSuspend = true;

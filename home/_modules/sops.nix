@@ -3,7 +3,6 @@
   inputs,
   lib,
   alnLib,
-  ctx,
   ...
 }:
 {
@@ -16,7 +15,7 @@
     age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
 
     # Secret for deploying to this repo
-    secrets = lib.optionalAttrs (ctx.user.can.deployNixConfig) {
+    secrets = lib.mkIf (config.aln.user.canDeployNixConfig) {
       "nix_config_deploy" = {
         sopsFile = alnLib.relToRoot "secrets/user/common.yaml";
         mode = "0400";

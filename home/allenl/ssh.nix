@@ -2,7 +2,6 @@
   lib,
   config,
   alnLib,
-  inventory,
   ...
 }:
 
@@ -18,9 +17,9 @@ in
       hostname = "allenl.me";
       user = "allenliao"; # TODO: Change to al
     };
-    "barrybenson" = with inventory; {
+    "barrybenson" = {
       hostname = "barrybenson.local"; # mDNS, same LAN
-      user = users.al.name;
+      user = "al";
       serverAliveInterval = 60;
       serverAliveCountMax = 10;
     };
