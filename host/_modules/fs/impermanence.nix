@@ -66,7 +66,7 @@ in
       ];
 
       files = lib.mkMerge [
-        (forward options.aln.impermanence.dirs)
+        (forward options.aln.impermanence.files)
         [
           "/etc/machine-id" # stable machine identity
         ]
