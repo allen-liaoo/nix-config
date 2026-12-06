@@ -1,6 +1,7 @@
 {
   lib,
   inputs,
+  options,
   config,
   ...
 }:
@@ -19,15 +20,18 @@
 let
   disk_root = "btrfsroot";
   root_subvol = "@";
-in {
+  persistOpts =  options.environment.persistence.type.getSubOptions [];
+  forward = lib.modules.mkAliasAndWrapDefsWithPriority (x: x);
+in
+{
   imports = [
     inputs.impermanence.nixosModules.impermanence
   ];
 
   options.aln.impermanence = {
     enable = lib.mkEnableOption "impermanence";
-    dirs  = lib.mkOption { type = with lib.types; listOf (either str attrs); default = [ ]; };
-    files = lib.mkOption { type = with lib.types; listOf (either str attrs); default = [ ]; };
+    dirs  = lib.mkOption { type = persistOpts.directories.type; default = [ ]; };
+    files = lib.mkOption { type = persistOpts.files.type; default = [ ]; };
   };
 
   config = lib.mkIf config.aln.impermanence.enable {
@@ -36,30 +40,36 @@ in {
     environment.persistence."/persist" = {
       enable = true;
       hideMounts = true;
-      directories = config.aln.impermanence.dirs ++ [
-        "/var/lib/nixos" # nixos state
+      directories = lib.mkMerge [
+        (forward options.aln.impermanence.dirs)
+        ([
+          "/var/lib/nixos" # nixos state
 
-        "/var/log" # system logs
-        "/var/lib/systemd/coredump" # crash dumps
-        "/var/lib/systemd/timers"
-      ]
-      ++ lib.optionals config.systemd.network.enable [
-        "/var/lib/systemd/network"
-      ]
-      ++ (
-        config.users.users
-        |> lib.filterAttrs (_: u: u.createHome && lib.hasPrefix "/home/" u.home)
-        |> lib.mapAttrsToList (name: u:
-          {
-            directory = u.home;
-            user = u.name;
-            group = u.group;
-            mode = u.homeMode; # "700" default
-          })
-      );
+          "/var/log" # system logs
+          "/var/lib/systemd/coredump" # crash dumps
+          "/var/lib/systemd/timers"
+        ]
+        ++ lib.optionals config.systemd.network.enable [
+          "/var/lib/systemd/network"
+        ]
+        ++ (
+          config.users.users
+          |> lib.filterAttrs (_: u: u.createHome && lib.hasPrefix "/home/" u.home)
+          |> lib.mapAttrsToList (name: u:
+            {
+              directory = u.home;
+              user = u.name;
+              group = u.group;
+              mode = u.homeMode; # "700" default
+            })
+        ))
+      ];
 
-      files = config.aln.impermanence.files ++ [
-        "/etc/machine-id" # stable machine identity
+      files = lib.mkMerge [
+        (forward options.aln.impermanence.dirs)
+        [
+          "/etc/machine-id" # stable machine identity
+        ]
       ];
 
       # For each user using impermanence: persist specific directories
