@@ -1,10 +1,9 @@
-# fish + tools from alnpkgs (pkgs-aln.shell), specialized by the modules here
+# fish + tools from alnpkgs (config.aln.pkgs.aln.shell), specialized by the modules here
 # through `aln.shell.module` (re-themed tools, extra integrations, ...)
 {
   config,
   lib,
   pkgs,
-  pkgs-aln,
   ...
 }:
 
@@ -17,14 +16,14 @@ in
       type = lib.types.deferredModule;
       default = { };
       description = ''
-        Module applied with `pkgs-aln.shell.wrap`: replace `tools`, add `integrations`, etc.
+        Module applied with `config.aln.pkgs.aln.shell.wrap`: replace `tools`, add `integrations`, etc.
         Any module may define it, e.g. `integrations.zellij.abbreviations.zj = "zellij";`.
       '';
     };
     package = lib.mkOption {
       type = lib.types.package;
       readOnly = true;
-      default = pkgs-aln.shell.wrap cfg.module;
+      default = config.aln.pkgs.aln.shell.wrap cfg.module;
       description = "The final shell. Its tools are at `.configuration.tools`.";
     };
   };

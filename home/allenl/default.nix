@@ -1,6 +1,6 @@
 {
   pkgs,
-  pkgs-aln,
+  config,
   lib,
   ...
 }:
@@ -32,7 +32,7 @@
   # programs.mcp.servers = {
   #   typst = {
   #     type = "local";
-  #     command = lib.getExe pkgs-aln.typst-mcp;
+  #     command = lib.getExe config.aln.pkgs.aln.typst-mcp;
   #   };
   # };
 }

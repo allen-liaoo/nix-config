@@ -1,5 +1,4 @@
 {
-  pkgs-nur,
   config,
   ...
 }:
@@ -11,7 +10,7 @@ let
   theme_path = "Vieb/colors/custom_theme.css";
 in
 {
-  home.packages = with pkgs-nur.repos.vieb-nix; [
+  home.packages = with config.aln.pkgs.nur.repos.vieb-nix; [
     vieb
   ];
 

@@ -2,7 +2,7 @@
 
 {
   lib,
-  pkgs-nur,
+  config,
   ...
 }:
 
@@ -32,7 +32,7 @@
       };
     };
 
-    extensions.packages = with pkgs-nur.repos.rycee.firefox-addons; [
+    extensions.packages = with config.aln.pkgs.nur.repos.rycee.firefox-addons; [
       bitwarden
       # TODO: gitflic.ru 404 error
       # bypass-paywalls-clean

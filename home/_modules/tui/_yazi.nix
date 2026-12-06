@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  pkgs-aln,
   lib,
   ...
 }:
@@ -39,6 +38,6 @@ in
   };
 
   aln.shell.module = lib.mkIf config.aln.de.enable {
-    tools.yazi = pkgs-aln.yazi.wrap { theme = flavor; };
+    tools.yazi = config.aln.pkgs.aln.yazi.wrap { theme = flavor; };
   };
 }

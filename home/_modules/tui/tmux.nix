@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs-aln,
   ...
 }:
 
@@ -22,14 +21,14 @@ in
   # };
   #
   # aln.shell.module = lib.mkIf config.aln.de.enable {
-  #   tools.tmux = pkgs-aln.tmux.wrap { inherit theme; };
+  #   tools.tmux = config.aln.pkgs.aln.tmux.wrap { inherit theme; };
   # };
 
   # tmux server started before a switch still opens the current (changed) shell in new panes
   # note: use mainProgram (symlink) so tmux package doesn't need to change on changes to shell
-  aln.shell.module.tools.tmux = pkgs-aln.tmux.wrap {
+  aln.shell.module.tools.tmux = config.aln.pkgs.aln.tmux.wrap {
     configAfter = ''
-      set -g default-shell ${config.home.profileDirectory}/bin/${pkgs-aln.shell.meta.mainProgram}
+      set -g default-shell ${config.home.profileDirectory}/bin/${config.aln.pkgs.aln.shell.meta.mainProgram}
     '';
   };
 

@@ -138,9 +138,11 @@ check existing rules there before adding a new secret path. After adding/removin
 
 ### Notable conventions
 
-- `pkgs-unstable`, `pkgs-nur`, `pkgs-aln` are injected as extra `_module.args` (see `flake.nix`) alongside
+- `config.aln.pkgs.{unstable,nur,aln}` (read-only options from `configModule` in `flake.nix`) sit alongside
   the default `pkgs` (nixpkgs pinned to the `nixpkgs` input) — reach for these when a package is only in
-  unstable/NUR/the author's own `aln-packages` flake.
+  unstable/NUR/the author's own `alnpkgs` flake. `config.aln.lib` likewise holds the repo's lib (`lib/`).
+  They are options, not module args, so they can't be used in `imports`; `inputs` stays in `specialArgs`
+  for that reason.
 - The Firefox-based-browser modules (`home/_modules/app/browser/firefox/`) are designed to be merged into
   any Firefox-based browser's HM options (`programs.firefox`, `programs.librewolf`, `programs.glide`,
   etc.), not just `programs.firefox` — see README for details.

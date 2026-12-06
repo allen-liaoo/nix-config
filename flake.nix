@@ -10,12 +10,6 @@
         "aarch64-linux"
         "aarch64-darwin"
       ];
-      mkPkgs =
-        pkgs: system:
-        import pkgs {
-          inherit system;
-          config.allowUnfree = true;
-        };
 
       alnLib = import ./lib { inherit lib; };
 
@@ -46,15 +40,36 @@
         }
       ) (subdirs ./home);
 
-      configModule = {
-        options.aln = {
-          lib = lib.mkOption {
-            type = lib.types.anything;
-            default = alnLib;
-            readOnly = true;
+      configModule =
+        { config, pkgs, ... }:
+        let
+          system = pkgs.stdenv.hostPlatform.system;
+        in
+        {
+          options.aln = {
+            lib = lib.mkOption {
+              type = lib.types.raw;
+              default = alnLib;
+              readOnly = true;
+            };
+            pkgs = let
+              pkgsOpt = val: lib.mkOption {
+                type = lib.types.raw;
+                default = val;
+                readOnly = true;
+              };
+            in {
+              unstable = pkgsOpt (import inputs.nixpkgs-unstable {
+                inherit system;
+                # mirror this evaluation's nixpkgs.config (allowUnfree, permittedInsecurePackages, ...);
+                # HM's nixpkgs.config defaults to null
+                config = if config.nixpkgs.config == null then { } else config.nixpkgs.config;
+              });
+              nur = pkgsOpt inputs.nur.legacyPackages.${system};
+              aln = pkgsOpt inputs.alnpkgs.packages.${system};
+            };
           };
         };
-      };
 
       mkHome =
         { userName, hostName, ... }:
@@ -76,20 +91,14 @@
           modules =
             (alnLib.importRecursive ./home/_modules)
             ++ (alnLib.importRecursive ./home/${userName})
-            ++ [ configModule ]
             ++ [
+              configModule
               {
                 home.username = userName;
 
                 assertions = lib.optional (os != null) {
                   assertion = os.aln.users ? ${userName};
                   message = "home/${userName}/HOST is '${hostName}', but that host has no aln.users.${userName}";
-                };
-
-                _module.args = {
-                  pkgs-unstable = mkPkgs inputs.nixpkgs-unstable system;
-                  pkgs-nur = inputs.nur.legacyPackages.${system};
-                  pkgs-aln = inputs.alnpkgs.legacyPackages.${system};
                 };
               }
             ];
@@ -106,14 +115,9 @@
           modules =
             (alnLib.importRecursive ./host/_modules)
             ++ (alnLib.importRecursive ./host/${hostName})
-            ++ [ configModule ]
             ++ [
+              configModule
               inputs.disko.nixosModules.disko
-              ({ config, ... }: {
-                _module.args = {
-                  pkgs-unstable = mkPkgs inputs.nixpkgs-unstable config.nixpkgs.hostPlatform.system;
-                };
-              })
             ];
         }
       );
