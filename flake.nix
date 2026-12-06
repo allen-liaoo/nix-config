@@ -46,6 +46,16 @@
         }
       ) (subdirs ./home);
 
+      configModule = {
+        options.aln = {
+          lib = lib.mkOption {
+            type = lib.types.anything;
+            default = alnLib;
+            readOnly = true;
+          };
+        };
+      };
+
       mkHome =
         { userName, hostName, ... }:
         let
@@ -61,11 +71,12 @@
         inputs.home-manager.lib.homeManagerConfiguration {
           pkgs = inputs.nixpkgs.legacyPackages.${system}; # configure in modules
           extraSpecialArgs = {
-            inherit inputs alnLib;
+            inherit inputs;
           };
           modules =
             (alnLib.importRecursive ./home/_modules)
             ++ (alnLib.importRecursive ./home/${userName})
+            ++ [ configModule ]
             ++ [
               {
                 home.username = userName;
@@ -89,12 +100,13 @@
         hostName:
         lib.nixosSystem {
           specialArgs = {
-            inherit inputs alnLib;
+            inherit inputs;
           };
           # system comes from each host's nixpkgs.hostPlatform
           modules =
             (alnLib.importRecursive ./host/_modules)
             ++ (alnLib.importRecursive ./host/${hostName})
+            ++ [ configModule ]
             ++ [
               inputs.disko.nixosModules.disko
               ({ config, ... }: {

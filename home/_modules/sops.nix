@@ -2,7 +2,6 @@
   config,
   inputs,
   lib,
-  alnLib,
   ...
 }:
 {
@@ -17,7 +16,7 @@
     # Secret for deploying to this repo
     secrets = lib.mkIf (config.aln.user.canDeployNixConfig) {
       "nix_config_deploy" = {
-        sopsFile = alnLib.relToRoot "secrets/user/common.yaml";
+        sopsFile = config.aln.lib.relToRoot "secrets/user/common.yaml";
         mode = "0400";
         path = "${config.home.homeDirectory}" + "/.ssh/nix_config_deploy";
       };

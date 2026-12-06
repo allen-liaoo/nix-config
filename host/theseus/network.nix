@@ -2,7 +2,6 @@
   lib,
   config,
   pkgs,
-  alnLib,
   ...
 }:
 
@@ -144,7 +143,7 @@ in
       connections
       |> map (key: {
         "passwd_${key}" = {
-          sopsFile = alnLib.relToRoot "secrets/host/wifi_passwd.yaml";
+          sopsFile = config.aln.lib.relToRoot "secrets/host/wifi_passwd.yaml";
           inherit key;
         };
       })
@@ -152,7 +151,7 @@ in
     )
     // {
       theseus_wg_privkey = {
-        sopsFile = alnLib.relToRoot "secrets/host/theseus/common.yaml";
+        sopsFile = config.aln.lib.relToRoot "secrets/host/theseus/common.yaml";
         key = "wg_privkey";
       };
     };

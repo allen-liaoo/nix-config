@@ -1,6 +1,5 @@
 {
   pkgs,
-  alnLib,
   lib,
   config,
   ...
@@ -31,5 +30,5 @@ lib.mkIf config.aln.de.enable {
   };
 
   # user profile picture (used by DMS and detected by accounts service if enabled on system)
-  home.file.".face".source = alnLib.relToRoot "assets/me.jpeg";
+  home.file.".face".source = config.aln.lib.relToRoot "assets/me.jpeg";
 }

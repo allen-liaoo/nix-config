@@ -1,14 +1,13 @@
 {
   pkgs-nur,
   config,
-  alnLib,
   ...
 }:
 
 let
   symlinkHere =
     path:
-    path |> alnLib.outOfStoreRelToRoot config.home.homeDirectory |> config.lib.file.mkOutOfStoreSymlink;
+    path |> config.aln.lib.outOfStoreRelToRoot config.home.homeDirectory |> config.lib.file.mkOutOfStoreSymlink;
   theme_path = "Vieb/colors/custom_theme.css";
 in
 {

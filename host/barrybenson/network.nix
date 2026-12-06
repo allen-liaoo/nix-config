@@ -1,7 +1,6 @@
 {
   pkgs,
   config,
-  alnLib,
   ...
 }:
 
@@ -75,7 +74,7 @@ in
   '';
 
   sops.secrets."passwd_home" = {
-    sopsFile = alnLib.relToRoot "secrets/host/wifi_passwd.yaml";
+    sopsFile = config.aln.lib.relToRoot "secrets/host/wifi_passwd.yaml";
     key = "home_uv";
   };
 }

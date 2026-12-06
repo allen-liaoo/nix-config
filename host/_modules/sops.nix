@@ -1,13 +1,12 @@
 {
   inputs,
   lib,
-  alnLib,
   config,
   ...
 }:
 
 let
-  secretsDir = alnLib.relToRoot "secrets";
+  secretsDir = config.aln.lib.relToRoot "secrets";
   userSopsFile = name: secretsDir + /user/${name}/for_hosts.yaml;
   # users on this host that have host-decryptable secrets
   sopsUsers = lib.filterAttrs (name: _: builtins.pathExists (userSopsFile name)) config.users.users;

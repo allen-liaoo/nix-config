@@ -2,7 +2,6 @@
   lib,
   pkgs,
   config,
-  alnLib,
   ...
 }:
 
@@ -24,7 +23,7 @@ lib.mkIf config.aln.app.enable {
   '';
 
   sops.secrets.jackett_api_key = {
-    sopsFile = alnLib.relToRoot "secrets/user/allenl/common.yaml";
+    sopsFile = config.aln.lib.relToRoot "secrets/user/allenl/common.yaml";
     key = "jackett_api_key";
   };
 }

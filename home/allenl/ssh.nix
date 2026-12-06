@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  alnLib,
   ...
 }:
 
@@ -29,7 +28,7 @@ in
   sops.secrets = lib.mergeAttrsList (
     map (key: {
       "ssh_allenl_${key}" = {
-        sopsFile = alnLib.relToRoot "secrets/user/allenl/ssh.yaml";
+        sopsFile = config.aln.lib.relToRoot "secrets/user/allenl/ssh.yaml";
         mode = "0400";
         path = config.home.homeDirectory + "/.ssh/" + key;
         inherit key;

@@ -3,7 +3,6 @@
   config,
   inputs,
   pkgs,
-  alnLib,
   ...
 }:
 
@@ -71,7 +70,7 @@ in
 
       session = {
         showThirdPartyPlugins = true;
-        wallpaperPath = alnLib.relToRoot "assets/wallpaper/the-wind-rises.jpg";
+        wallpaperPath = config.aln.lib.relToRoot "assets/wallpaper/the-wind-rises.jpg";
       };
 
       plugins = {
@@ -100,7 +99,7 @@ in
       configFile."dms" = {
         enable = true;
         content = ''
-          include "${config.lib.file.mkOutOfStoreSymlink (alnLib.outOfStoreRelToRoot config.home.homeDirectory ./dms.kdl)}"
+          include "${config.lib.file.mkOutOfStoreSymlink (config.aln.lib.outOfStoreRelToRoot config.home.homeDirectory ./dms.kdl)}"
         '';
       };
       # place below in config since the filepath is relative to niri's config.kdl

@@ -120,7 +120,7 @@ host/<hostname>/ - per-host config (default.nix: aln.* toggles and aln.users; co
                    hardware-configuration.nix, network.nix)
 home/_modules/   - opt-in Home-Manager modules (imported for every user)
 home/<username>/ - per-user config (default.nix: aln.* toggles; optional HOST file)
-lib/             - alnLib: importRecursive, out-of-store path helpers
+lib/             - importRecursive, out-of-store path helpers
 secrets/         - sops-nix encrypted secrets, split under host/ and user/
 scripts/         - standalone imperative scripts unrelated to nix modules
 docs/            - install/VM-setup/imperative-post-install notes

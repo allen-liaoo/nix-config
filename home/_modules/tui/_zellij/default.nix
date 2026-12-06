@@ -1,4 +1,7 @@
-{ config, alnLib, ... }:
+{
+  config,
+  ...
+}:
 
 let
   configKdl = "zellij/config.kdl";
@@ -17,7 +20,7 @@ in
   };
 
   xdg.configFile.${configKdl}.source = config.lib.file.mkOutOfStoreSymlink (
-    alnLib.outOfStoreRelToRoot config.home.homeDirectory ./config.kdl
+    config.aln.lib.outOfStoreRelToRoot config.home.homeDirectory ./config.kdl
   );
 
   aln.matugen.template."zellij" = {

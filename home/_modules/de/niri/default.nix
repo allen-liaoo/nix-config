@@ -2,13 +2,12 @@
   lib,
   pkgs,
   config,
-  alnLib,
   ...
 }:
 
 let
   symlinkTo =
-    f: f |> alnLib.outOfStoreRelToRoot config.home.homeDirectory |> config.lib.file.mkOutOfStoreSymlink;
+    f: f |> config.aln.lib.outOfStoreRelToRoot config.home.homeDirectory |> config.lib.file.mkOutOfStoreSymlink;
   configFileModule = (
     { config, name, ... }:
     {
