@@ -1,0 +1,72 @@
+{
+    "matugen-themes": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "matugen-themes",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "InioX",
+            "repo": "matugen-themes",
+            "rev": "81dbb64821cd1716371a7590bfab245c0af0d19a",
+            "sha256": "sha256-0xNvqqEJh633lzbjrvqH3vvz32DfTEY6/XCAtDejOwg=",
+            "sparseCheckout": [
+                "/templates"
+            ],
+            "type": "github"
+        },
+        "version": "81dbb64821cd1716371a7590bfab245c0af0d19a"
+    },
+    "raycast-extensions": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "raycast-extensions",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "raycast",
+            "repo": "extensions",
+            "rev": "199de6cbe20c76908f730c3443856de3889aac3f",
+            "sha256": "sha256-dP9aqPF5XVH4R4DyCaUTFou87ZwI5y63jNsw0FKoZbg=",
+            "sparseCheckout": [
+                "/extensions/gif-search",
+                "/extensions/unicode-symbols"
+            ],
+            "type": "github"
+        },
+        "version": "199de6cbe20c76908f730c3443856de3889aac3f"
+    },
+    "wavefox": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "wavefox",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "QNetITQ",
+            "repo": "WaveFox",
+            "rev": "v1.99.153",
+            "sha256": "sha256-I3VtKN8TBBM9lidCBk/ZqeqqYyCVwgMCr9gVIMjRT+A=",
+            "sparseCheckout": [
+                "/chrome"
+            ],
+            "type": "github"
+        },
+        "version": "v1.99.153"
+    }
+}

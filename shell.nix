@@ -65,6 +65,7 @@ system:
         age
         sops
         ssh-to-age
+        nvfetcher
       ];
     };
   }

@@ -5,22 +5,13 @@
 
 {
   lib,
-  pkgs,
   config,
   ...
 }:
 
 let
   cfg = lib.attrByPath modulePath { } config;
-  wavefox = pkgs.fetchFromGitHub {
-    owner = "QNetITQ";
-    repo = "WaveFox";
-    rev = "v1.9.152";
-    hash = "sha256-4DUGDbk6a8UAxnyKIG8HYfBvXRHoKo2ToOqlW0VGfS4=";
-    sparseCheckout = [
-      "/chrome"
-    ];
-  };
+  wavefox = config.aln.sources.wavefox.src;
   wavefoxModule =
     { config, ... }:
     {

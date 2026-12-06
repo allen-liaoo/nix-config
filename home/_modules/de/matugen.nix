@@ -6,15 +6,7 @@
 }:
 
 let
-  matugenThemes = pkgs.fetchFromGitHub {
-    owner = "InioX";
-    repo = "matugen-themes";
-    rev = "c129e42458ec3dba210f98f26e84e51ae874e8a2";
-    hash = "sha256-2zSQmi8g1uVr0viHPKSuxYDpVDykOYnDtmG6YP+XKMk=";
-    sparseCheckout = [
-      "/templates"
-    ];
-  };
+  matugenThemes = config.aln.sources.matugen-themes.src;
   contentModule = {
     freeformType = lib.types.attrs;
     options = {

@@ -73,6 +73,12 @@
               default = inputs;
               readOnly = true;
             };
+            # nvfetcher-managed sources (nvfetcher.toml -> _sources/), e.g. aln.sources.<name>.src
+            sources = lib.mkOption {
+              type = lib.types.raw;
+              default = pkgs.callPackage ./_sources/generated.nix { };
+              readOnly = true;
+            };
           };
         };
 

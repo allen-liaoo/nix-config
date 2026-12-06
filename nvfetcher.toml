@@ -1,0 +1,29 @@
+# Pinned sources fetched by nix fetchers (not flake inputs, since flake inputs can't sparse checkout).
+# Update with `just update-sources` (regenerates _sources/); access in modules via `config.aln.sources.<name>.src`.
+# Docs: https://github.com/berberman/nvfetcher
+#
+# Versions come from src.cmd (git ls-remote), not src.git/src.github*: src.git also fetches the commit date
+# with a full, non-sparse clone, and src.github* hit the rate-limited GitHub API.
+# The fetch itself (fetch.github + git.sparseCheckout) is still sparse.
+
+[matugen-themes]
+src.cmd = "git ls-remote https://github.com/InioX/matugen-themes HEAD | cut -f1"
+fetch.github = "InioX/matugen-themes"
+git.sparseCheckout = ["/templates"]
+
+# classic WaveFox only (vX.Y.Z tags): the latest GitHub release may be the separate WaveFox-Nova product,
+# and old v1.1xx/v1.2xx tags would otherwise sort as newest
+[wavefox]
+src.cmd = "git ls-remote --tags --refs https://github.com/QNetITQ/WaveFox | cut -d/ -f3 | grep -E '^v[0-9]+\\.[0-9]+\\.[0-9]+$' | sort -V | tail -1"
+fetch.github = "QNetITQ/WaveFox"
+git.sparseCheckout = ["/chrome"]
+
+# Raycast extensions (for vicinae): one shared sparse checkout so updates clone the (huge) repo once.
+# Adding an extension: add its dir here, and its name in home/_modules/app/vicinae.nix.
+[raycast-extensions]
+src.cmd = "git ls-remote https://github.com/raycast/extensions HEAD | cut -f1"
+fetch.github = "raycast/extensions"
+git.sparseCheckout = [
+  "/extensions/gif-search",
+  "/extensions/unicode-symbols",
+]

@@ -6,11 +6,15 @@
 }:
 
 let
-  # Raycast Extensions
-  # https://github.com/raycast/extensions
-  # Do not move to flake input, as we want sparse checkout
+  # Raycast Extensions (https://github.com/raycast/extensions)
+  # Sparse-checked-out source is pinned in nvfetcher.toml (raycast-extensions); add new extensions there too
   # See: https://github.com/vicinaehq/vicinae/blob/main/nix/mkRayCastExtension.nix
-  rcRev = "e1f89bc508756fe5d287571b3d4bae38e309d339";
+  mkRayCastExtension =
+    name:
+    config.aln.inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkRayCastExtension {
+      inherit name;
+      src = config.aln.sources.raycast-extensions.src + "/extensions/${name}";
+    };
   package = config.aln.inputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
@@ -42,28 +46,10 @@ in
           ssh
           #systemd # not supported currently
         ]
-        ++
-          # raycast extensions
-          (
-            [
-              {
-                name = "gif-search";
-                sha = "sha256-aWIYh6tQbdZxT04TRVEc/HmgJUXFl0eMFpIZpCaIQ4U=";
-              }
-              {
-                name = "unicode-symbols";
-                sha = "sha256-JYwlyRGqbJflalPVFdpQTFSoma2owcc0wYYmzBPicgE=";
-              }
-            ]
-            |> map (
-            { name, sha }:
-              config.aln.inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkRayCastExtension {
-                inherit name;
-                rev = rcRev;
-                sha256 = sha;
-              }
-            )
-          );
+        ++ map mkRayCastExtension [
+          "gif-search"
+          "unicode-symbols"
+        ];
 
       settings = {
         theme = {

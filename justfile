@@ -31,6 +31,12 @@ hm-switch name=(current_user + "@" + current_hostname):
 sops-rekey:
 	nix-shell -p sops --run 'cd {{dir}}/secrets && find . -type f \( -name "*.yaml" -o -name "*.json" -o -name "*.env" \) -exec sops updatekeys {} \;'
 
+# Update nvfetcher sources (nvfetcher.toml -> _sources/); pass e.g. `-f wavefox` to update only matching ones
+[group("update")]
+update-sources *args:
+    cd {{dir}} && {{nix_config}} \
+    nix shell --inputs-from {{dir}} nixpkgs#nvfetcher -c nvfetcher {{args}}
+
 # Run nix command with experimental features enabled
 [group("utility")]
 nix +cmd:
