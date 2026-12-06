@@ -106,7 +106,7 @@
         }
       );
 
-      homeConfigurations = lib.listToAttrs (map (e: lib.nameValuePair e.name (mkHome e)) homeEntries);
+      homeConfigurations = homeEntries |> map (e: lib.nameValuePair e.name (mkHome e)) |> lib.listToAttrs;
 
       devShells = forEachSystem (system: import ./shell.nix { inherit inputs lib hostNames homeEntries; } system);
     };

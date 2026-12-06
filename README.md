@@ -39,7 +39,6 @@ secrets/ - sops-nix secrets
 shell.nix - devShells for the repo, including distinct neovim instances and dev env for home/ and host/
 ```
 
-Flake outputs are generated from the directory layout, so no need to touch `flake.nix` when adding a host or user.
 - Every `host/<hostname>/` is a NixOS host (`nixosConfigurations.<hostname>`). Its system/platform comes from `nixpkgs.hostPlatform`.
 - Every `home/<username>/` is a Home-Manager user.
   - With a `HOST` file containing a NixOS host name, the config is `<username>@<host>` and uses that host's platform.
@@ -55,7 +54,7 @@ This allows symlinking out of store files to work correctly, and sidesteps file 
 | Name | Hardware | Type | Note | Status |
 |---|---|---|----|---|
 |theseus|Framework Laptop 13 (Ryzen AI 5 340)|laptop|My daily driver. NixOS + LUKS + everything in dots.|✅|
-|barrybenson|Beelink Mini PC (Ryzen 7 5700U)|server|Headless homeserver with impermanence. Containers setup in progress.|✅|
+|barrybenson|Beelink Mini PC (Ryzen 7 5700U)|server|Headless homeserver with impermanence. |✅|
 
 
 ✅ Setup completed | 
