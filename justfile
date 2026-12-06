@@ -41,7 +41,6 @@ nix +cmd:
 [group("update")]
 os-build host=current_hostname:
     @echo "Running for host: {{host}}"
-    sudo {{nix_config}} \
     nix build {{dir}}{{nix_query_param}}#nixosConfigurations.{{host}}.config.system.build.toplevel --accept-flake-config
 
 # Build a Home Manager config (name: <user>@<host>, or <user> for generic users without a HOST file)
