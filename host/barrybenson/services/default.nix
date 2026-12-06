@@ -1,10 +1,12 @@
-{ inputs, config, lib, ... }:
+{
+  config,
+  lib,
+  ...
+}:
 
 # Media stack, managed by nixarr: it creates the users (static uids), the "media" group,
 # state dirs, media dirs and API key plumbing between services
 {
-  imports = [ inputs.nixarr.nixosModules.default ];
-
   options.barrybenson.services = lib.mkOption {
     type = with lib.types; attrsOf (submodule ({ lib, name, ... }: {
       options.webui = {

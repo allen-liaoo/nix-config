@@ -1,6 +1,5 @@
 {
   lib,
-  inputs,
   config,
   ...
 }:
@@ -27,7 +26,7 @@
       persistent = true;
     };
     # Below snippets make nix path use flake inputs
-    registry = lib.mapAttrs (_: value: { flake = value; }) inputs;
+    registry = lib.mapAttrs (_: value: { flake = value; }) config.aln.inputs;
     nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
     channel.enable = false;
   };

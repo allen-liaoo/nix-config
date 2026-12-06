@@ -3,17 +3,12 @@
 # SHOULD NOT LAUNCH PROGRAMS with xremap; use WM
 # as program launches as same user as xremap (except xremap as system socket service)
 {
-  inputs,
   config,
   ...
 }:
 
 # users of xremap need to be in groups input (read devices) and uinput (write virtual device) and wheel
 {
-  imports = [
-    inputs.xremap.homeManagerModules.default
-  ];
-
   services.xremap = {
     enable = config.aln.de.enable; # not guarding the whole module to prevent warning
     withNiri = true;

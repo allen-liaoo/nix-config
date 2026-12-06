@@ -1,6 +1,5 @@
 {
   lib,
-  inputs,
   pkgs,
   config,
   ...
@@ -12,13 +11,9 @@ let
   # Do not move to flake input, as we want sparse checkout
   # See: https://github.com/vicinaehq/vicinae/blob/main/nix/mkRayCastExtension.nix
   rcRev = "e1f89bc508756fe5d287571b3d4bae38e309d339";
-  package = inputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  package = config.aln.inputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
-  imports = [
-    inputs.vicinae.homeManagerModules.default
-  ];
-
   config = lib.mkIf config.aln.app.enable {
     # vicinae is ride or die for niri
     systemd.user.services.vicinae = {
@@ -40,7 +35,7 @@ in
       };
 
       extensions =
-        with inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system};
+        with config.aln.inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system};
         [
           nix
           process-manager
@@ -62,7 +57,7 @@ in
             ]
             |> map (
             { name, sha }:
-              inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkRayCastExtension {
+              config.aln.inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkRayCastExtension {
                 inherit name;
                 rev = rcRev;
                 sha256 = sha;
@@ -224,7 +219,7 @@ in
     aln.matugen.template."vicinae" = {
       enable = true;
       content = {
-        input_path = inputs.vicinae.outPath + "/extra/matugen.toml";
+        input_path = config.aln.inputs.vicinae.outPath + "/extra/matugen.toml";
         output_path = config.xdg.dataHome + "/vicinae/themes/matugen.toml";
         post_hook = "${lib.getExe config.programs.vicinae.package} theme set matugen";
       };

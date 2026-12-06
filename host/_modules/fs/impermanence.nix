@@ -1,6 +1,5 @@
 {
   lib,
-  inputs,
   options,
   config,
   ...
@@ -24,10 +23,6 @@ let
   forward = lib.modules.mkAliasAndWrapDefsWithPriority (x: x);
 in
 {
-  imports = [
-    inputs.impermanence.nixosModules.impermanence
-  ];
-
   options.aln.impermanence = {
     enable = lib.mkEnableOption "impermanence";
     dirs  = lib.mkOption { type = persistOpts.directories.type; default = [ ]; };

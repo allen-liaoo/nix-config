@@ -1,13 +1,12 @@
 {
   lib,
   pkgs,
-  inputs,
   config,
   ...
 }:
 
 let
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.system};
+  spicePkgs = config.aln.inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.system};
   # sleekCss = pkgs.fetchFromGitHub {
   #   owner = "spicetify";
   #   repo = "spicetify-themes";
@@ -19,9 +18,9 @@ let
   # };
 in
 {
-  imports = [
-    inputs.spicetify-nix.homeManagerModules.spicetify 
-  ];
+  # imports = [
+  #   inputs.spicetify-nix.homeManagerModules.spicetify 
+  # ];
 
   config = lib.mkIf config.aln.app.enable {
     programs.spicetify = {

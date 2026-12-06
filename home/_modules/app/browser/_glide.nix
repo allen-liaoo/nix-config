@@ -1,6 +1,4 @@
 {
-  inputs,
-  lib,
   ...
 }:
 
@@ -12,7 +10,7 @@ let
 in
 {
   imports = [
-    inputs.glide.homeModules.default
+    # inputs.glide.homeModules.default
     (import ./_firefox/mkModule { inherit modulePath; })
     (import ./_firefox/config {
       inherit modulePath;

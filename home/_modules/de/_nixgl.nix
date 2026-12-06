@@ -4,7 +4,6 @@
 # https://github.com/nix-community/nixGL
 {
   lib,
-  inputs,
   pkgs,
   ctx,
   config,
@@ -12,7 +11,7 @@
 }:
 
 let
-  nixgl-pkg = inputs.nixgl.packages.${pkgs.stdenv.hostPlatform.system};
+  nixgl-pkg = config.aln.inputs.nixgl.packages.${pkgs.stdenv.hostPlatform.system};
 in
 lib.mkIf (config.aln.de.enable && ctx.host.is.generic-linux) {
   targets.genericLinux.nixGL = {

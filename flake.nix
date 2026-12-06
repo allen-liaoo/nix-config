@@ -68,6 +68,11 @@
               nur = pkgsOpt inputs.nur.legacyPackages.${system};
               aln = pkgsOpt inputs.alnpkgs.packages.${system};
             };
+            inputs = lib.mkOption {
+              type = lib.types.raw;
+              default = inputs;
+              readOnly = true;
+            };
           };
         };
 
@@ -85,14 +90,16 @@
         in
         inputs.home-manager.lib.homeManagerConfiguration {
           pkgs = inputs.nixpkgs.legacyPackages.${system}; # configure in modules
-          extraSpecialArgs = {
-            inherit inputs;
-          };
           modules =
             (alnLib.importRecursive ./home/_modules)
             ++ (alnLib.importRecursive ./home/${userName})
             ++ [
               configModule
+              inputs.dms.homeModules.dank-material-shell
+              inputs.dms-plugin-registry.homeModules.default
+              inputs.sops-nix.homeManagerModules.sops
+              inputs.vicinae.homeManagerModules.default
+              inputs.xremap.homeManagerModules.default
               {
                 home.username = userName;
 
@@ -108,9 +115,6 @@
       nixosConfigurations = lib.genAttrs hostNames (
         hostName:
         lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-          };
           # system comes from each host's nixpkgs.hostPlatform
           modules =
             (alnLib.importRecursive ./host/_modules)
@@ -118,7 +122,15 @@
             ++ [
               configModule
               inputs.disko.nixosModules.disko
-            ];
+              inputs.impermanence.nixosModules.impermanence
+              inputs.sops-nix.nixosModules.sops
+            ]
+            ++ (lib.optionals (hostName == "theseus") [
+              inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
+            ])
+            ++ (lib.optionals (hostName == "barrybenson") [
+              inputs.nixarr.nixosModules.default
+            ]);
         }
       );
 

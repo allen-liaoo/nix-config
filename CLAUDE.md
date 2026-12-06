@@ -140,9 +140,12 @@ check existing rules there before adding a new secret path. After adding/removin
 
 - `config.aln.pkgs.{unstable,nur,aln}` (read-only options from `configModule` in `flake.nix`) sit alongside
   the default `pkgs` (nixpkgs pinned to the `nixpkgs` input) — reach for these when a package is only in
-  unstable/NUR/the author's own `alnpkgs` flake. `config.aln.lib` likewise holds the repo's lib (`lib/`).
-  They are options, not module args, so they can't be used in `imports`; `inputs` stays in `specialArgs`
-  for that reason.
+  unstable/NUR/the author's own `alnpkgs` flake. `config.aln.lib` likewise holds the repo's lib (`lib/`),
+  and `config.aln.inputs` the flake inputs. There are no `specialArgs`/`extraSpecialArgs`.
+- These are options, so they can't be used in `imports` (infinite recursion). Third-party modules
+  (sops-nix, impermanence, disko, vicinae, xremap, dms, ...) are instead imported for every host/user in
+  `flake.nix` and stay inert until enabled; host-specific ones (nixos-hardware, nixarr) are added per host
+  there too.
 - The Firefox-based-browser modules (`home/_modules/app/browser/firefox/`) are designed to be merged into
   any Firefox-based browser's HM options (`programs.firefox`, `programs.librewolf`, `programs.glide`,
   etc.), not just `programs.firefox` — see README for details.

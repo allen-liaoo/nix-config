@@ -1,21 +1,15 @@
 {
   lib,
   config,
-  inputs,
   pkgs,
   ...
 }:
 
 let
   # wrap in nixGL to fix OpenGL under nix in non-Nixos systems
-  dms-pkg = config.lib.nixGL.wrap inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  dms-pkg = config.lib.nixGL.wrap config.aln.inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
-  imports = [
-    inputs.dms.homeModules.dank-material-shell
-    inputs.dms-plugin-registry.homeModules.default
-  ];
-
   config = lib.mkIf config.aln.de.enable {
 
     programs.dank-material-shell = {

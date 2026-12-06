@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   config,
   ...
@@ -12,10 +11,6 @@ let
   sopsUsers = lib.filterAttrs (name: _: builtins.pathExists (userSopsFile name)) config.users.users;
 in
 {
-  imports = [
-    inputs.sops-nix.nixosModules.sops
-  ];
-
   sops =
     {
       useSystemdActivation = true; # required by services that need to be before/after secrets are decrypted (i.e. impermanence)
