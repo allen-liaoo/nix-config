@@ -8,9 +8,9 @@
   nixflix = {
     enable = true;
     # @media subvolume (see disko.nix)
-    # downloads (torrents/) and library (library/{tv,movies}) on the same fs so *arr hardlinks instead of copying
+    # downloads (downloads/) and library (library/{tv,movies}) on the same fs so *arr hardlinks instead of copying
     mediaDir = "/srv/media/library";
-    downloadsDir = "/srv/media/torrents";
+    downloadsDir = "/srv/media/downloads";
     stateDir = "/var/lib/nixflix";
 
     # LAN reverse proxy: http://<service>.<hostname>.local -> service on localhost (names via mDNS, see mdns.nix)

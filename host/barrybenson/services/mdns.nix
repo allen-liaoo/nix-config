@@ -31,7 +31,13 @@ in
   systemd.services = lib.listToAttrs (
     map (
       name:
-      lib.nameValuePair "avahi-alias-${lib.removeSuffix ".local" name}" {
+      # avahi-alias-<subdomain> for <subdomain>.<hostname>.local, else avahi-alias-<name without .local>
+      lib.nameValuePair "avahi-alias-${
+        lib.pipe name [
+          (lib.removeSuffix ".${config.networking.hostName}.local")
+          (lib.removeSuffix ".local")
+        ]
+      }" {
         description = "Publish ${name} via mDNS";
         wantedBy = [ "multi-user.target" ];
         wants = [ "network-online.target" ];
