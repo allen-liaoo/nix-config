@@ -107,7 +107,7 @@ Accounts managed by this repo are declared per host as `aln.users.<name>` (same 
 not directly in `users.users`. Definitions are forwarded to `users.users` with their priorities intact, but
 `config.aln.users` is evaluated only from those definitions — so `aln.userGroups` (primary + extra groups,
 used to create `users.groups` and to enable i2c/uinput) never reads third-party `users.users` entries.
-Reading groups from `users.users` directly causes infinite recursion (e.g. nixarr sets prowlarr's
+Reading groups from `users.users` directly causes infinite recursion (e.g. a module setting a user's
 `extraGroups` from `config.users.groups`). Other per-account wiring keys off `users.users`:
 `hashedPasswordFile` defaults to the `passwd_<name>` sops secret, sops decrypts secrets for any account with
 `secrets/user/<name>/for_hosts.yaml`, and impermanent hosts persist every created home under `/home/`.
@@ -144,10 +144,10 @@ check existing rules there before adding a new secret path. After adding/removin
   and `config.aln.inputs` the flake inputs. There are no `specialArgs`/`extraSpecialArgs`.
 - These are options, so they can't be used in `imports` (infinite recursion). Third-party modules
   (sops-nix, impermanence, disko, vicinae, xremap, dms, ...) are instead imported for every host/user in
-  `flake.nix` and stay inert until enabled; host-specific ones (nixos-hardware, nixarr) are added per host
+  `flake.nix` and stay inert until enabled; host-specific ones (nixos-hardware, nixflix) are added per host
   there too.
 - The Firefox-based-browser modules (`home/_modules/app/browser/firefox/`) are designed to be merged into
   any Firefox-based browser's HM options (`programs.firefox`, `programs.librewolf`, `programs.glide`,
   etc.), not just `programs.firefox` — see README for details.
-- `barrybenson`'s self-hosted media stack is managed by nixarr (`host/barrybenson/services/`), which
+- `barrybenson`'s self-hosted media stack is managed by nixflix (`host/barrybenson/services/`), which
   creates the service users, the `media` group, and state/media dirs.

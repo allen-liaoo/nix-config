@@ -20,7 +20,7 @@ My NixOS and Home-Manager Configs
 | Video Player | [mpv](https://mpv.io/)[^](/home/_modules/app/mpv.nix) |
 
 
-**Self-Hosted** \*arr stack, Jellyfin services via [nixarr](https://nixarr.com/) [⌃](host/barrybenson/services).
+**Self-Hosted** \*arr stack, Jellyfin services via [nixflix](https://github.com/kiriwalawren/nixflix) [⌃](host/barrybenson/services).
 
 **Nix-Specific**
 - Secrets management via [sops-nix](https://github.com/Mic92/sops-nix) [⌃](host/_modules/sops.nix),[⌃](home/_modules/sops.nix).
