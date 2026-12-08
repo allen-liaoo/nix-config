@@ -2,16 +2,16 @@
 # Update with `just update-sources` (regenerates _sources/); access in modules via `config.aln.sources.<name>.src`.
 # Docs: https://github.com/berberman/nvfetcher
 #
-# Versions come from src.cmd (git ls-remote), not src.git/src.github*: src.git also fetches the commit date
-# with a full, non-sparse clone, and src.github* hit the rate-limited GitHub API.
-# The fetch itself (fetch.github + git.sparseCheckout) is still sparse.
+# Versions come from src.git (latest commit) where possible. src.git also fetches the commit date with a full,
+# non-sparse clone, so huge repos use src.cmd (git ls-remote) instead, as do tag-based versions (src.git has no
+# tags, src.github* hit the rate-limited GitHub API). The fetch itself (fetch.github + git.sparseCheckout) is sparse.
 
 [matugen-themes]
-src.cmd = "git ls-remote https://github.com/InioX/matugen-themes HEAD | cut -f1"
+src.git = "https://github.com/InioX/matugen-themes"
 fetch.github = "InioX/matugen-themes"
 git.sparseCheckout = ["/templates"]
 
-# classic WaveFox only (vX.Y.Z tags): the latest GitHub release may be the separate WaveFox-Nova product,
+# classic WaveFox only (vX.Y.Z tags): main and the latest GitHub release may be the separate WaveFox Nova product,
 # and old v1.1xx/v1.2xx tags would otherwise sort as newest
 [wavefox]
 src.cmd = "git ls-remote --tags --refs https://github.com/QNetITQ/WaveFox | cut -d/ -f3 | grep -E '^v[0-9]+\\.[0-9]+\\.[0-9]+$' | sort -V | tail -1"
