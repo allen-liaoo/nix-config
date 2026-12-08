@@ -135,7 +135,7 @@
               inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
             ])
             ++ (lib.optionals (hostName == "barrybenson") [
-              inputs.nixarr.nixosModules.default
+              inputs.nixflix.nixosModules.default
             ]);
         }
       );
