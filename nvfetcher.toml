@@ -27,3 +27,10 @@ git.sparseCheckout = [
   "/extensions/gif-search",
   "/extensions/unicode-symbols",
 ]
+
+# Jellyfin subtitle plugins (MeiamSub.Assrt/Thunder), for barrybenson's jellyfin. The release repo holds every
+# released plugin zip; the stable manifest (extracted, so it's readable without IFD) gives the latest versions
+[meiamsubtitles]
+src.git = "https://github.com/91270/MeiamSubtitles.Release"
+fetch.github = "91270/MeiamSubtitles.Release"
+extract = ["Plugin/manifest-stable.json"]

@@ -22,6 +22,29 @@
         },
         "version": "81dbb64821cd1716371a7590bfab245c0af0d19a"
     },
+    "meiamsubtitles": {
+        "cargoLock": null,
+        "date": "2026-09-16",
+        "extract": {
+            "Plugin/manifest-stable.json": "sha256-7vzXzBoTf0Ij+vhRQgbtzLTzN09xxdpNK7ba41Tc6aY=/Plugin/manifest-stable.json"
+        },
+        "name": "meiamsubtitles",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "91270",
+            "repo": "MeiamSubtitles.Release",
+            "rev": "33a2ffe54f4a799e9502d8ca811f07ce259d35fe",
+            "sha256": "sha256-7vzXzBoTf0Ij+vhRQgbtzLTzN09xxdpNK7ba41Tc6aY=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "33a2ffe54f4a799e9502d8ca811f07ce259d35fe"
+    },
     "raycast-extensions": {
         "cargoLock": null,
         "date": null,
