@@ -20,6 +20,20 @@
       sha256 = "sha256-0xNvqqEJh633lzbjrvqH3vvz32DfTEY6/XCAtDejOwg=";
     };
   };
+  meiamsubtitles = {
+    pname = "meiamsubtitles";
+    version = "33a2ffe54f4a799e9502d8ca811f07ce259d35fe";
+    src = fetchFromGitHub {
+      owner = "91270";
+      repo = "MeiamSubtitles.Release";
+      rev = "33a2ffe54f4a799e9502d8ca811f07ce259d35fe";
+      fetchSubmodules = false;
+      sha256 = "sha256-7vzXzBoTf0Ij+vhRQgbtzLTzN09xxdpNK7ba41Tc6aY=";
+    };
+    extract = {
+      "Plugin/manifest-stable.json" = ./. + "/sha256-7vzXzBoTf0Ij+vhRQgbtzLTzN09xxdpNK7ba41Tc6aY=/Plugin/manifest-stable.json";
+    };date = "2026-09-16";
+  };
   raycast-extensions = {
     pname = "raycast-extensions";
     version = "199de6cbe20c76908f730c3443856de3889aac3f";
