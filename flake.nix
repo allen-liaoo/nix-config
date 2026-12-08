@@ -181,8 +181,8 @@
       inputs.home-manager.follows = "nixpkgs";
     };
 
-    nixarr = {
-      url = "github:nix-media-server/nixarr";
+    nixflix = {
+      url = "github:kiriwalawren/nixflix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
