@@ -13,11 +13,8 @@
     downloadsDir = "/srv/media/downloads";
     stateDir = "/var/lib/nixflix";
 
-    # LAN reverse proxy: http://<service>.<hostname>.local -> service on localhost (names via mDNS, see mdns.nix)
-    caddy = {
-      enable = true;
-      domain = "${config.networking.hostName}.local";
-    };
+    # LAN reverse proxy: http://<service>.<hostname>.lan -> service on localhost (domain and names: dns.nix)
+    caddy.enable = true;
   };
   networking.firewall.allowedTCPPorts = [ 80 ];
 

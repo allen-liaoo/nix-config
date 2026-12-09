@@ -58,6 +58,13 @@ in
 
     # 8096 (web/apps, smart TVs by IP), 8920, UDP 1900/7359 (client auto-discovery on LAN)
     openFirewall = true;
+    network = {
+      # all addresses, not only 127.0.0.1 (nixflix's default, for caddy), so LAN clients can use 8096 directly
+      localNetworkAddresses = [ ];
+      # address sent in auto-discovery replies (otherwise 127.0.0.1); by IP, for clients that ignore the LAN DNS
+      # (e.g. Android TV); the IP is reserved in the router, see dns.nix
+      publishedServerUriBySubnet = [ "all=http://192.168.0.174:8096" ];
+    };
 
     # AMD gpu transcoding. Lucienne (Vega) VCN, per `vainfo`: no AV1, no VP8, no VP9 10-bit.
     # nixflix rewrites encoding.xml on every start (dashboard transcoding changes don't persist)

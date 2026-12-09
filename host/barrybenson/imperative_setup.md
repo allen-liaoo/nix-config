@@ -1,6 +1,8 @@
 ## Network
-+ Reserve barrybenson's IP in the router's DHCP settings.
-+ mDNS names: `http://<service>.barrybenson.local`. Linux clients using nss-mdns `mdns4_minimal`.
++ Reserve barrybenson's IP (`192.168.0.174`, hardcoded in `services/dns.nix`) in the router's DHCP settings.
++ Set barrybenson's IP as the router's DHCP primary DNS server and leave the secondary empty: clients don't treat
+  the secondary as a fallback, and one that doesn't know the local names makes them fail at random.
++ Service names: `http://<service>.barrybenson.lan` (dnsmasq, `services/dns.nix`).
 
 ## Media services
 Managed by nixflix (`services/`), which also configures the services and links them to each other through their
