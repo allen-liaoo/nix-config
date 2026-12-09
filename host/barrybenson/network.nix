@@ -1,8 +1,4 @@
-{
-  pkgs,
-  config,
-  ...
-}:
+{ config, ... }:
 
 let
   ssid = "TP-Link_CF39";
@@ -36,37 +32,9 @@ in
     };
   };
 
-  # Services (caddy, mDNS aliases) order after network-online
+  # Services order after network-online
   systemd.targets.network-online.wantedBy = [ "multi-user.target" ];
 
-  # Advertise barrybenson.local on the LAN (mDNS), so clients don't need its DHCP ip
-  services.avahi = {
-    enable = true;
-    openFirewall = true; # udp 5353
-    settings = {
-      publish = {
-        "disable-publishing" = false;
-        "disable-user-service-publishing" = false; # allow publishing over D-Bus, needed by avahi-publish (services/rproxy.nix aliases)
-        "publish-addresses" = true;
-      };
-    };
-  };
-
-  # Re-publish aliases when the ip may have changed (new DHCP lease, reconnect)
-  networking.networkmanager.dispatcherScripts = [
-    {
-      source = pkgs.writeShellScript "restart-avahi-aliases" ''
-        case "$2" in
-          up|dhcp4-change)
-            ${config.systemd.package}/bin/systemctl try-restart 'avahi-alias-*.service' ;;
-        esac
-      '';
-    }
-  ];
-
-
-  # Firewall: ssh (sshd.nix), mDNS (avahi) and http (services/rproxy.nix) open themselves;
-  # services only listen behind the reverse proxy and don't open their own ports
   networking.firewall.enable = true;
 
   sops.templates."nm-secrets-env".content = ''

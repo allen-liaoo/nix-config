@@ -1,3 +1,4 @@
+# unreliable, disabled
 {
   config,
   lib,
@@ -28,6 +29,31 @@ let
   ];
 in
 {
+  # Advertise on the LAN
+  services.avahi = {
+    enable = true;
+    openFirewall = true; # udp 5353
+    settings = {
+      publish = {
+        "disable-publishing" = false;
+        "disable-user-service-publishing" = false; # allow publishing over D-Bus, needed by avahi-publish (aliases below)
+        "publish-addresses" = true;
+      };
+    };
+  };
+
+  # Re-publish aliases when the ip may have changed (new DHCP lease, reconnect)
+  networking.networkmanager.dispatcherScripts = [
+    {
+      source = pkgs.writeShellScript "restart-avahi-aliases" ''
+        case "$2" in
+          up|dhcp4-change)
+            ${config.systemd.package}/bin/systemctl try-restart 'avahi-alias-*.service' ;;
+        esac
+      '';
+    }
+  ];
+
   systemd.services = lib.listToAttrs (
     map (
       name:
