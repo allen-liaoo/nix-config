@@ -16,6 +16,8 @@ in
     };
   };
 
+  aln.impermanence.dirs = [ config.nixflix.radarr.dataDir ]; # part of nixflix.stateDir
+
   # read by root (systemd credentials, nixflix's *-config oneshots)
   sops.secrets.radarr_api_key = { inherit sopsFile; };
 }
