@@ -49,6 +49,28 @@
       sha256 = "sha256-dP9aqPF5XVH4R4DyCaUTFou87ZwI5y63jNsw0FKoZbg=";
     };
   };
+  subsync-sidecar = {
+    pname = "subsync-sidecar";
+    version = "v4.1.1.3";
+    src = fetchFromGitHub {
+      owner = "Marnalas";
+      repo = "jellyfin-subsync";
+      rev = "v4.1.1.3";
+      fetchSubmodules = false;
+      deepClone = false;
+      leaveDotGit = false;
+      sparseCheckout = [ "/subsync-sidecar" ];
+      sha256 = "sha256-7QHZZ7RQ2woUW/WpTqYuVCu7xHBo8a/Hq/AHvJ+Qc4A=";
+    };
+  };
+  subsync-starter = {
+    pname = "subsync-starter";
+    version = "4.1.1.3";
+    src = fetchurl {
+      url = "https://github.com/Marnalas/jellyfin-subsync/releases/download/v4.1.1.3/SubsyncStarter_4.1.1.3.zip";
+      sha256 = "sha256-vHWe90OlOSQtaF3hP4crhDl/6FXU06Oy647cijcJjho=";
+    };
+  };
   wavefox = {
     pname = "wavefox";
     version = "v1.99.153";
