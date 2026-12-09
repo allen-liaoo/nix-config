@@ -6,3 +6,4 @@ result-*
 
 **.swp
 **.swo
+__pycache__

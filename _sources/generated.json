@@ -69,6 +69,44 @@
         },
         "version": "199de6cbe20c76908f730c3443856de3889aac3f"
     },
+    "subsync-sidecar": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "subsync-sidecar",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "Marnalas",
+            "repo": "jellyfin-subsync",
+            "rev": "v4.1.1.3",
+            "sha256": "sha256-7QHZZ7RQ2woUW/WpTqYuVCu7xHBo8a/Hq/AHvJ+Qc4A=",
+            "sparseCheckout": [
+                "/subsync-sidecar"
+            ],
+            "type": "github"
+        },
+        "version": "v4.1.1.3"
+    },
+    "subsync-starter": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "subsync-starter",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-vHWe90OlOSQtaF3hP4crhDl/6FXU06Oy647cijcJjho=",
+            "type": "url",
+            "url": "https://github.com/Marnalas/jellyfin-subsync/releases/download/v4.1.1.3/SubsyncStarter_4.1.1.3.zip"
+        },
+        "version": "4.1.1.3"
+    },
     "wavefox": {
         "cargoLock": null,
         "date": null,

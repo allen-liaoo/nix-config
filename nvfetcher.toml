@@ -34,3 +34,13 @@ git.sparseCheckout = [
 src.git = "https://github.com/91270/MeiamSubtitles.Release"
 fetch.github = "91270/MeiamSubtitles.Release"
 extract = ["Plugin/manifest-stable.json"]
+
+# Same release tag for both; the zip is named without the tag's "v"
+[subsync-starter]
+src.cmd = "git ls-remote --tags --refs https://github.com/Marnalas/jellyfin-subsync | cut -d/ -f3 | grep -E '^v[0-9.]+$' | sort -V | tail -1 | cut -c2-"
+fetch.url = "https://github.com/Marnalas/jellyfin-subsync/releases/download/v$ver/SubsyncStarter_$ver.zip"
+
+[subsync-sidecar]
+src.cmd = "git ls-remote --tags --refs https://github.com/Marnalas/jellyfin-subsync | cut -d/ -f3 | grep -E '^v[0-9.]+$' | sort -V | tail -1"
+fetch.github = "Marnalas/jellyfin-subsync"
+git.sparseCheckout = ["/subsync-sidecar"]
