@@ -99,8 +99,11 @@ in
 
   hardware.graphics.enable = true;
 
-  # outside nixflix.stateDir (nixflix's default); artwork/metadata, slow to refetch
-  aln.impermanence.dirs = [ config.nixflix.jellyfin.system.metadataPath ];
+  aln.impermanence.dirs = [
+    config.nixflix.jellyfin.dataDir # part of nixflix.stateDir
+    # outside nixflix.stateDir (nixflix's default); artwork/metadata, slow to refetch
+    config.nixflix.jellyfin.system.metadataPath
+  ];
 
   # read by root (nixflix's jellyfin-* oneshots, which inject the API key and configure jellyfin through its API)
   sops.secrets.jellyfin_api_key = { inherit sopsFile; };

@@ -11,6 +11,8 @@ in
     apiKey._secret = config.sops.secrets.seerr_api_key.path;
   };
 
+  aln.impermanence.dirs = [ config.nixflix.seerr.dataDir ]; # part of nixflix.stateDir
+
   # read by root (the environment file setup, nixflix's seerr-* oneshots)
   sops.secrets.seerr_api_key = { inherit sopsFile; };
 }

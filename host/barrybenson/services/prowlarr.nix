@@ -55,6 +55,8 @@ in
     startLimitBurst = 4;
   };
 
+  aln.impermanence.dirs = [ config.nixflix.prowlarr.dataDir ]; # part of nixflix.stateDir
+
   # read by root (systemd credentials, nixflix's *-config oneshots)
   sops.secrets.prowlarr_api_key = { inherit sopsFile; };
 }
