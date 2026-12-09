@@ -23,7 +23,6 @@ in
           "Nyaa.si"
           "The Pirate Bay"
           "TorrentDownload"
-          "Torrent Downloads"
           "YTS"
         ]
         # behind cloudflare: go through the FlareSolverr proxy (tagged "flaresolverr" by nixflix)
@@ -35,12 +34,26 @@ in
           [
             "1337x"
             "kickasstorrents.to"
-            "Magnet Cat"
+            # "Magnet Cat" # failing cloudflare
           ];
     };
   };
 
   nixflix.flaresolverr.enable = true;
+
+  # Prowlarr tests an indexer when it's created (even with forceSave), so tagged indexers fail if created before
+  # nixflix adds the FlareSolverr proxy (not ordered upstream). Cloudflare also sometimes rejects FlareSolverr,
+  # so retry a few times before giving up
+  systemd.services.prowlarr-indexers = {
+    after = [ "prowlarr-indexer-proxies.service" ];
+    requires = [ "prowlarr-indexer-proxies.service" ];
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "1min";
+    };
+    startLimitIntervalSec = 10 * 60;
+    startLimitBurst = 4;
+  };
 
   # read by root (systemd credentials, nixflix's *-config oneshots)
   sops.secrets.prowlarr_api_key = { inherit sopsFile; };
