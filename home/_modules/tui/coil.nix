@@ -6,8 +6,9 @@
 }:
 
 let
-  inherit (config.aln.shell.package.configuration.tools) nvimx coil;
-  termfilechooser = nvimx.config.plugins.coil.termfilechooser.package;
+  inherit (config.aln.shell.package.configuration) tools;
+  coil = tools.coil.package;
+  termfilechooser = tools.nvimx.package.config.plugins.coil.termfilechooser.package;
 in
 {
   aln.de.mimeApps.default.fileManager = coil;

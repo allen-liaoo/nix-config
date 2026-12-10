@@ -8,11 +8,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1796929918,
-        "narHash": "sha256-X2d2bV5ByeKvx7nJkhaGZAjygsKLtZsziF7JVp6pIyI=",
+        "lastModified": 1796940941,
+        "narHash": "sha256-UNHYU51/z2lHWZsSxox9TW9SXkkKf6LOfUzJbUzCgLI=",
         "owner": "allen-liaoo",
         "repo": "alnpkgs",
-        "rev": "4668a6b9a261163fb19a3d786a30d41c3418eefd",
+        "rev": "8b358a6cb354115b8ce8302a6d998011cd40763c",
         "type": "github"
       },
       "original": {

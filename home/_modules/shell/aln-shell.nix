@@ -16,7 +16,8 @@ in
       type = lib.types.deferredModule;
       default = { };
       description = ''
-        Module applied with `config.aln.pkgs.aln.shell.wrap`: replace `tools`, add `integrations`, etc.
+        Module applied with `config.aln.pkgs.aln.shell.wrap`: customize `tools.<name>.module`, replace or
+        remove `tools.<name>.package`, add `integrations`, etc.
         Any module may define it, e.g. `integrations.zellij.abbreviations.zj = "zellij";`.
       '';
     };
@@ -24,7 +25,7 @@ in
       type = lib.types.package;
       readOnly = true;
       default = config.aln.pkgs.aln.shell.wrap cfg.module;
-      description = "The final shell. Its tools are at `.configuration.tools`.";
+      description = "The final shell. Its tools are at `.configuration.tools.<name>.package`.";
     };
   };
 
@@ -33,9 +34,13 @@ in
     home.packages = [
       cfg.package
     ]
-    ++ lib.attrValues (lib.filterAttrs (_: t: t != null) cfg.package.configuration.tools);
+    ++ lib.pipe cfg.package.configuration.tools [
+      (lib.mapAttrs (_: t: t.package))
+      (lib.filterAttrs (_: p: p != null))
+      lib.attrValues
+    ];
 
-    aln.de.mimeApps.default.textEditor = cfg.package.configuration.tools.nvimx;
+    aln.de.mimeApps.default.textEditor = cfg.package.configuration.tools.nvimx.package;
 
     # fish as login shell breaks system, so use bash and launch fish if parent process is not fish
     # see: https://nixos.wiki/wiki/Fish#Setting_fish_as_your_shell
