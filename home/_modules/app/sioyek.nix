@@ -31,4 +31,6 @@ lib.mkIf config.aln.app.enable {
       "overview_link" = "o";
     };
   };
+
+  aln.de.mimeApps.default.docViewer = config.programs.sioyek.package;
 }

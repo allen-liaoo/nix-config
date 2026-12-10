@@ -35,6 +35,8 @@ in
     ]
     ++ lib.attrValues (lib.filterAttrs (_: t: t != null) cfg.package.configuration.tools);
 
+    aln.de.mimeApps.default.textEditor = cfg.package.configuration.tools.nvimx;
+
     # fish as login shell breaks system, so use bash and launch fish if parent process is not fish
     # see: https://nixos.wiki/wiki/Fish#Setting_fish_as_your_shell
     programs.bash.enable = true;

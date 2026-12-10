@@ -6,9 +6,11 @@
 }:
 
 lib.mkIf config.aln.app.enable {
-  home.packages = with pkgs; [
-    qbittorrent
-  ];
+  aln.de.mimeApps.custom.qbittorrent = {
+    package = pkgs.qbittorrent;
+    desktop = "org.qbittorrent.qBittorrent.desktop";
+    mimeTypes = [ "x-scheme-handler/magnet" ];
+  };
 
   xdg.dataFile."qBittorrent/nova3/engines/jackett.json".source =
     config.lib.file.mkOutOfStoreSymlink config.sops.templates.qbit_jackett_settings.path;

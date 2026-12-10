@@ -38,6 +38,10 @@ in
       config.home.homeDirectory + "/.cache/wal/dank-pywalfox.json"
     );
 
+    aln.de.mimeApps.default.browser = {
+      package = config.programs.firefox.finalPackage;
+    };
+
     aln.niri.configFile."firefox" = {
       enable = true;
       content = ''

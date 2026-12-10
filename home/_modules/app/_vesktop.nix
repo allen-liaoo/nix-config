@@ -22,7 +22,13 @@ lib.mkIf config.aln.app.enable {
       ];
     };
   };
+
   programs.dank-material-shell.settings.matugenTemplateVesktop = true;
+
+  aln.de.mimeApps.custom.vesktop = {
+    package = config.programs.vesktop.package;
+    mimeTypes = [ "x-scheme-handler/discord" ];
+  };
 
   # force vesktop to respect settings
   xdg.configFile."vesktop/state.json" = {
