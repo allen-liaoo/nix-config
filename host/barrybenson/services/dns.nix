@@ -2,7 +2,7 @@
 
 let
   inherit (config.aln.host) ip;
-  domain = "bb.lan"; # "${config.networking.hostName}.lan";
+  domain = "bb.lan";
 in
 {
   services.dnsmasq = {

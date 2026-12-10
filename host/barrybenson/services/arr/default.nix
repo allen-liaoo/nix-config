@@ -1,9 +1,5 @@
 { config, ... }:
 
-# Media stack, managed by nixflix: it creates the users (static uids), the "media" group,
-# state dirs, media dirs, reverse proxy vhosts, and configures the services (and their links to each other)
-# through their APIs.
-# API keys/passwords are sops secrets in secrets/host/barrybenson/nixflix.yaml (see each service)
 {
   nixflix = {
     enable = true;

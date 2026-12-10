@@ -8,8 +8,7 @@
 let
   sopsFile = config.aln.lib.relToRoot "secrets/host/barrybenson/nixflix.yaml";
 
-  # fallback fonts for ASS/SSA subtitles in the web client, see `encoding`. TC: Taiwan glyph forms, for the
-  # Traditional copies (every Noto CJK face has all CJK characters, Simplified included)
+  # fallback fonts for ASS/SSA subtitles in the web client, see `encoding`
   fallbackFonts =
     pkgs.runCommand "jellyfin-fallback-fonts"
       {
@@ -29,12 +28,11 @@ let
         font = next(f for f in TTCollection(os.environ["ttc"]) if f["name"].getDebugName(6) == sys.argv[1])
         font.flavor = "woff2"
         font.save(os.environ["out"] + "/" + sys.argv[1] + ".woff2")
-        ' NotoSansCJKtc-Regular
+        ' NotoSansCJKtc-Regular # tc = taiwan glyphs, includes traditional and simplified
       '';
 
 in
 {
-  # derived from nixflix's settings, for the subtitle jobs (subtitle/)
   options.aln.jellyfin = {
     # for local clients of jellyfin's API; built like nixflix's own oneshots build it
     url = lib.mkOption {
@@ -101,7 +99,7 @@ in
 
       plugins = {
         "Intro Skipper".enable = true;
-        # "File Transformation".enable = true; # required by Intro Skipper
+        # "File Transformation".enable = true; # required by Intro Skipper # currently not packaged right
       };
     };
 
@@ -113,7 +111,6 @@ in
       config.nixflix.jellyfin.system.metadataPath
     ];
 
-    # read by root (nixflix's jellyfin-* oneshots, which inject the API key and configure jellyfin through its API)
     sops.secrets.jellyfin_api_key = { inherit sopsFile; };
     sops.secrets.jellyfin_admin_password = { inherit sopsFile; };
   };

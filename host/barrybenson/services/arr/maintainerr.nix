@@ -1,11 +1,7 @@
 { config, ... }:
 
-# Removes media by rules: it collects matching items into a Jellyfin collection ("Leaving soon"), then has
-# Sonarr/Radarr delete them after `collection.deleteAfterDays`.
-# Sonarr, Radarr, Jellyfin and Seerr are linked automatically (their API keys).
-# Rules are declarative only: rule groups not in `nixflix.maintainerr.rules` (e.g. made in the web UI) are deleted
 let
-  # rule property ids ([application, property]) from Maintainerr's rules.constants.ts (v3.32.0)
+  # rule property ids ([application, property]) from Maintainerr's rules.constants.ts
   jellyfin = {
     dateAdded = [ 6 0 ];
     viewedBy = [ 6 1 ]; # movies: usernames
@@ -61,8 +57,8 @@ let
   };
   none.action = "NOT_EXISTS";
 
-  # in the "Leaving soon" collection for 14 days before deletion
-  group = g: g // { collection.deleteAfterDays = 14; };
+  # in the "Leaving soon" collection for n days before deletion
+  group = g: g // { collection.deleteAfterDays = 7; };
 in
 {
   nixflix.maintainerr = {
@@ -70,10 +66,6 @@ in
     # hide shows whose seasons have all been deleted (folder left behind while Sonarr still has the show)
     settings.forceJellyfinToIgnoreEmptyMediaFolders = true;
 
-    # Multiple users, requesting through Seerr: an item is removed once everyone who requested it has watched it
-    # (not requested: once someone has), nobody has played it for 30 days, and it's been on the server 60+ days.
-    # So a requester who never watches can't keep it forever, it's also removed once nobody has played it for
-    # 180 days
     rules = map group [
       {
         name = "Watched movies";
