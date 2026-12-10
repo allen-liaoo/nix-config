@@ -1,4 +1,4 @@
-# subtitle plugins
+# subtitle fetcher plugins
 {
   config,
   lib,

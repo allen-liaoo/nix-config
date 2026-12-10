@@ -6,11 +6,10 @@
   ...
 }:
 
-# mDNS names for caddy vhosts (e.g. nixflix's http://<subdomain>.<hostname>.local, see default.nix): avahi
-# publishes the hostname itself, and we publish an extra address record for every other *.local vhost name
-# (avahi-alias-<name>)
+# mDNS names for caddy vhosts: 
+# avahi publishes the hostname itself, and we publish an extra address record for every other vhost name
 let
-  # caddy site address(es) -> hostnames, e.g. "http://a.local:80, b.local" -> [ "a.local" "b.local" ], ":80" -> [ ]
+  # caddy site address(es) -> hostnames, e.g. "http://a.lan:80, b.lan" -> [ "a.lan" "b.lan" ], ":80" -> [ ]
   hostsOf =
     address:
     lib.pipe address [
@@ -24,7 +23,7 @@ let
     (lib.mapAttrsToList (name: vhost: [ name ] ++ vhost.serverAliases))
     lib.concatLists
     (lib.concatMap hostsOf)
-    (lib.filter (h: lib.hasSuffix ".local" h && h != "${config.networking.hostName}.local"))
+    (lib.filter (h: lib.hasSuffix ".lan" h && h != "${config.networking.hostName}.lan"))
     lib.unique
   ];
 in
@@ -57,11 +56,11 @@ in
   systemd.services = lib.listToAttrs (
     map (
       name:
-      # avahi-alias-<subdomain> for <subdomain>.<hostname>.local, else avahi-alias-<name without .local>
+      # avahi-alias-<subdomain> for <subdomain>.<hostname>.lan, else avahi-alias-<name without .lan>
       lib.nameValuePair "avahi-alias-${
         lib.pipe name [
-          (lib.removeSuffix ".${config.networking.hostName}.local")
-          (lib.removeSuffix ".local")
+          (lib.removeSuffix ".${config.networking.hostName}.lan")
+          (lib.removeSuffix ".lan")
         ]
       }" {
         description = "Publish ${name} via mDNS";

@@ -1,6 +1,5 @@
 { config, ... }:
 
-# Sonarr/Radarr are added as Prowlarr apps automatically (nixflix.prowlarr.config.applications default)
 let
   sopsFile = config.aln.lib.relToRoot "secrets/host/barrybenson/nixflix.yaml";
 in
@@ -9,12 +8,11 @@ in
     enable = true;
     config = {
       apiKey._secret = config.sops.secrets.prowlarr_api_key.path;
-      # no login: listens on 127.0.0.1, so only reachable through caddy (see default.nix)
+      # no login: listens on 127.0.0.1, so only reachable through caddy
       hostConfig = {
         authenticationMethod = "external";
         username = null;
       };
-      # public torrent indexers, by schema (display) name, see the command at the bottom
       indexers =
         map (name: { inherit name; }) [
           "Anime Tosho"
@@ -25,7 +23,7 @@ in
           "TorrentDownload"
           "YTS"
         ]
-        # behind cloudflare: go through the FlareSolverr proxy (tagged "flaresolverr" by nixflix)
+        # go through the FlareSolverr proxy
         ++ map
           (name: {
             inherit name;
@@ -42,8 +40,7 @@ in
   nixflix.flaresolverr.enable = true;
 
   # Prowlarr tests an indexer when it's created (even with forceSave), so tagged indexers fail if created before
-  # nixflix adds the FlareSolverr proxy (not ordered upstream). Cloudflare also sometimes rejects FlareSolverr,
-  # so retry a few times before giving up
+  # nixflix adds the FlareSolverr proxy (not ordered upstream). 
   systemd.services.prowlarr-indexers = {
     after = [ "prowlarr-indexer-proxies.service" ];
     requires = [ "prowlarr-indexer-proxies.service" ];
@@ -52,12 +49,11 @@ in
       RestartSec = "1min";
     };
     startLimitIntervalSec = 10 * 60;
-    startLimitBurst = 4;
+    startLimitBurst = 4; # retry a few times
   };
 
   aln.impermanence.dirs = [ config.nixflix.prowlarr.dataDir ]; # part of nixflix.stateDir
 
-  # read by root (systemd credentials, nixflix's *-config oneshots)
   sops.secrets.prowlarr_api_key = { inherit sopsFile; };
 }
 

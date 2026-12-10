@@ -18,6 +18,5 @@ in
 
   aln.impermanence.dirs = [ config.nixflix.sonarr.dataDir ]; # part of nixflix.stateDir
 
-  # read by root (systemd credentials, nixflix's *-config oneshots)
   sops.secrets.sonarr_api_key = { inherit sopsFile; };
 }

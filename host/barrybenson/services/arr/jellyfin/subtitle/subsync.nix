@@ -8,8 +8,8 @@
 
 let
 
-  # nixflix's own SubsyncStarter package is 1.0.0.0, too old (filename-guessing sweep); this one is the latest
-  # release. Its zip's meta.json is `null`, so it gets one like nixflix writes for its packages
+  # nixflix's own SubsyncStarter package is 1.0.0.0, too old, so packaging here
+  # Its zip's meta.json is `null`, so it gets one like nixflix writes for its packages
   subsync = config.aln.sources.subsync-starter;
   subsyncPlugin = pkgs.stdenvNoCC.mkDerivation {
     pname = "SubsyncStarter"; # also the plugin dir name (<pname>_<version>)
@@ -109,7 +109,7 @@ in
       };
     };
 
-  # Subsync's sweep (normally daily), started by jellyfin-subtitle-watch when subtitles change, after
+  # Subsync's sweep, started by jellyfin-subtitle-watch when subtitles change, after
   # jellyfin-s2t so new Traditional copies are made from the unsynced source first (a synced source then gets its
   # copy rewritten, which needs no sync of its own). Cheap: the sweep skips subtitles it already synced
   systemd.services.jellyfin-subsync-sweep =

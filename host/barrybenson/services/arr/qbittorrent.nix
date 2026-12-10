@@ -5,10 +5,6 @@
   ...
 }:
 
-# Downloads land in <downloadsDir>/torrent/<category>; Sonarr/Radarr then import (hardlink, same fs) them
-# into library/{tv,movies}, which jellyfin watches. Once imported and the torrent has stopped seeding,
-# *arr removes the torrent from qBittorrent (`removeCompletedDownloads` below).
-# nixflix's downloadarr adds qBittorrent as the download client of every *arr (category = service name)
 {
   nixflix.torrentClients.qbittorrent.enable = true;
   # outside nixflix.stateDir (nixpkgs' default)
