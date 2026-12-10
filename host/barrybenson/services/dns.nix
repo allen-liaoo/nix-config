@@ -1,8 +1,8 @@
 { config, ... }:
 
 let
-  ip = "192.168.0.174"; # reserved in the router's DHCP settings
-  domain = "bb.lan"; #"${config.networking.hostName}.lan";
+  inherit (config.aln.host) ip;
+  domain = "bb.lan"; # "${config.networking.hostName}.lan";
 in
 {
   services.dnsmasq = {

@@ -1,5 +1,5 @@
 ## Network
-+ Reserve barrybenson's IP (`192.168.0.174`, hardcoded in `services/dns.nix`) in the router's DHCP settings.
++ Reserve barrybenson's IP (`192.168.0.174`, `aln.host.ip` in `default.nix`) in the router's DHCP settings.
 + Set barrybenson's IP as the router's DHCP primary DNS server and leave the secondary empty: clients don't treat
   the secondary as a fallback, and one that doesn't know the local names makes them fail at random.
 + Service names: `http://<service>.barrybenson.lan` (dnsmasq, `services/dns.nix`).
