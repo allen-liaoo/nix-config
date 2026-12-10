@@ -29,10 +29,15 @@ let
     };
 
   subtitles = {
-    subtitleDownloadLanguages = [ "eng" ]; # for chinese sub, use MeiamSub manually
+    subtitleDownloadLanguages = [
+      "eng"
+      "chi"
+    ];
+    # automatic downloads take the first result of the first fetcher that finds any 
+    # Assrt first: its first result is reliably right for Chinese (English falls through to subbuzz)
     subtitleFetcherOrder = [
-      "subbuzz"
       "MeiamSub.Assrt"
+      "subbuzz"
       "MeiamSub.Thunder"
     ];
     # otherwise only subtitles matched by file hash are downloaded, which few providers have
