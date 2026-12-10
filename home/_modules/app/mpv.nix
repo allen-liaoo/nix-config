@@ -25,6 +25,11 @@ lib.mkIf config.aln.app.enable {
     };
   };
 
+  aln.de.mimeApps.default = {
+    vidViewer = config.programs.mpv.finalPackage;
+    audioPlayer = config.programs.mpv.finalPackage;
+  };
+
   aln.niri.configFile."mpv" = {
     enable = true;
     content = ''
@@ -39,5 +44,4 @@ lib.mkIf config.aln.app.enable {
   # home.packages = [
   #   pkgs.mpv-handler
   # ];
-  # TODO: add mime types
 }

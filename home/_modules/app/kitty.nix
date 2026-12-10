@@ -50,6 +50,8 @@ lib.mkIf config.aln.app.enable {
 
   programs.dank-material-shell.settings.matugenTemplateKitty = true;
 
+  aln.de.terminal = config.programs.kitty.package;
+
   aln.niri.configFile."kitty" = {
     enable = true;
     content = ''

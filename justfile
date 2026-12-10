@@ -65,6 +65,16 @@ os-gc:
 hm-gc:
     nix-collect-garbage -d
 
+# Edit a sops secret (path relative to the repo) with this host's key, e.g. host secrets as a user
+# (the root-only SSH host key is converted to an age key in memory, via sudo)
+[group("update")]
+sops-edit-as-host file:
+    sudo -v
+    cd {{dir}} && {{nix_config}} \
+    nix develop {{dir}}{{nix_query_param}}#sops -c bash -c \
+        'SOPS_AGE_KEY_CMD="sudo $(command -v ssh-to-age) -private-key -i {{host_key_path}}" sops edit {{file}} \
+        || [ $? -eq 200 ]' # 200: file unchanged
+
 # Initial targets
 # Dont infer host/user when config has not been applied
 

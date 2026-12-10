@@ -19,6 +19,7 @@
       sparseCheckout = [ "/templates" ];
       sha256 = "sha256-0xNvqqEJh633lzbjrvqH3vvz32DfTEY6/XCAtDejOwg=";
     };
+    date = "2026-11-01";
   };
   meiamsubtitles = {
     pname = "meiamsubtitles";

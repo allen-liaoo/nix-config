@@ -7,7 +7,7 @@
 let
   # out of store (a string, not a path) so matugen can rewrite it
   theme = "${config.xdg.stateHome}/matugen/tmux-colors.conf";
-  tmux = lib.getExe config.aln.shell.package.configuration.tools.tmux;
+  tmux = lib.getExe config.aln.shell.package.configuration.tools.tmux.package;
 in
 {
   # disabled below to not use matugen theme (I dont like the colors)
@@ -26,7 +26,7 @@ in
 
   # tmux server started before a switch still opens the current (changed) shell in new panes
   # note: use mainProgram (symlink) so tmux package doesn't need to change on changes to shell
-  aln.shell.module.tools.tmux = config.aln.pkgs.aln.tmux.wrap {
+  aln.shell.module.tools.tmux.module = {
     configAfter = ''
       set -g default-shell ${config.home.profileDirectory}/bin/${config.aln.pkgs.aln.shell.meta.mainProgram}
     '';

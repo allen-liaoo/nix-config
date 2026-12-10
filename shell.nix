@@ -60,7 +60,7 @@ system:
   nixosShells
   // homeShells
   // {
-    sops = pkgs.mkShell {
+    default = pkgs.mkShell {
       packages = with pkgs; [
         age
         sops
