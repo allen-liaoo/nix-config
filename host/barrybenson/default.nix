@@ -1,5 +1,6 @@
 {
   aln.host.name = "barrybenson";
+  aln.host.domain = "allenl.xyz";
   aln.host.ip = "192.168.0.174"; # reserved in the router's DHCP settings
   aln.impermanence.enable = true;
   aln.fs.btrfs.rootVolume.subvolume = {
