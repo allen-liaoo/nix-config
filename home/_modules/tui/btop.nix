@@ -18,7 +18,7 @@ in
     };
   };
 
-  aln.shell.module = lib.mkIf config.aln.de.enable {
-    tools.btop = config.aln.pkgs.aln.btop.wrap { inherit theme; };
+  aln.shell.module.tools.btop.module = lib.mkIf config.aln.de.enable {
+    inherit theme;
   };
 }
