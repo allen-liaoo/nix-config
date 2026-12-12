@@ -5,6 +5,7 @@
     greeter.configFollowsUser = "allenl";
   };
   aln.io.enable = true;
+  aln.wireguard.enable = true; # client
   aln.fs.btrfs.rootVolume.subvolume = {
     "@" = { };
     "@home" = { };

@@ -28,30 +28,8 @@ in
       # 802-11-wireless-security = wifi-security
       # (nm setting key = .nmconnection key)
       # NOTE: trailing ":" is important in "list of ..." fields
+      # WireGuard tunnel to barrybenson: aln.wireguard (host/_modules/wireguard)
       profiles = {
-        # home server (DNS)
-        # wg_hs_dns =
-        #   {
-        #     connection = {
-        #       id = "wg_hs_dns";
-        #       type = "wireguard";
-        #       interface-name = "wg_hs";
-        #       autoconnect = false;
-        #     };
-        #     wireguard.private-key = "$WG_PRIVKEY";
-        #     # TODO: Centralize keys and ips
-        #     "wireguard-peer.${ionobro.wg_pubkey}" = {
-        #       endpoint = "${ionobro.ip}:${ionobro.wg_port}";
-        #       allowed-ips = "${ionobro.wg_ip}/24;";
-        #       persistent-keepalive = 25;
-        #     };
-        #     ipv4 = {
-        #       address1 = "${wg_ip}/32";
-        #       dns = "${ionobro.wg_ip};"; # trailing ";"!
-        #       method = "manual";
-        #     };
-        #     ipv6.method = "disabled";
-        #   };
         # phone
         a16n = {
           connection = {
@@ -139,31 +117,18 @@ in
   '';
 
   sops.secrets =
-    (
-      connections
-      |> map (key: {
-        "passwd_${key}" = {
-          sopsFile = config.aln.lib.relToRoot "secrets/host/wifi_passwd.yaml";
-          inherit key;
-        };
-      })
-      |> lib.mergeAttrsList
-    )
-    // {
-      theseus_wg_privkey = {
-        sopsFile = config.aln.lib.relToRoot "secrets/host/theseus/common.yaml";
-        key = "wg_privkey";
+    connections
+    |> map (key: {
+      "passwd_${key}" = {
+        sopsFile = config.aln.lib.relToRoot "secrets/host/wifi_passwd.yaml";
+        inherit key;
       };
-    };
+    })
+    |> lib.mergeAttrsList;
 
   sops.templates."nm-secrets-env".content =
-    (
-      connections
-      |> map (key: "PASSWD_${lib.toUpper key}=${config.sops.placeholder."passwd_${key}"}")
-      |> lib.concatMapStrings (s: s + "\n")
-    )
-    + ''
-      WG_PRIVKEY=${config.sops.placeholder.theseus_wg_privkey}
-    '';
+    connections
+    |> map (key: "PASSWD_${lib.toUpper key}=${config.sops.placeholder."passwd_${key}"}")
+    |> lib.concatMapStrings (s: s + "\n");
 
 }
