@@ -16,7 +16,7 @@
   clients = {
     theseus = {
       ip = "10.100.0.2";
-      publicKey = null;
+      publicKey = "yc7h4BJQtOntyn4Hfg14U8mqXuP0ZMnmi+0pitmc0SU=";
     };
   };
 }
