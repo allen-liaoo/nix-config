@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 
@@ -12,11 +13,15 @@ let
   isServer = hostName == server.host;
   self = if isServer then server else clients.${hostName};
 
-  # keys still to be set in _peers.nix
-  missingKeys = lib.attrNames (
-    lib.filterAttrs (_: p: p.publicKey == null) (clients // { ${server.host} = server; })
-  );
-  ready = missingKeys == [ ];
+  # a host only needs the other end's public key: the server always listens, with the clients that have
+  # one as peers; a client needs the server's
+  keyedClients = lib.filterAttrs (_: c: c.publicKey != null) clients;
+  missingKeys =
+    if isServer then
+      lib.attrNames (lib.filterAttrs (_: c: c.publicKey == null) clients)
+    else
+      lib.optional (server.publicKey == null) server.host;
+  ready = isServer || server.publicKey != null;
 
   # NM keyfile peer section, see nm-settings-nmcli(5) "wireguard peer"
   peerSection =
@@ -40,10 +45,12 @@ in
             message = "aln.wireguard: ${hostName} is neither the server nor a client in host/_modules/wireguard/_peers.nix";
           }
         ];
-        warnings = lib.optional (!ready) (
-          "aln.wireguard: inactive until publicKey is set for ${lib.concatStringsSep ", " missingKeys} "
-          + "in host/_modules/wireguard/_peers.nix"
+        warnings = lib.optional (missingKeys != [ ]) (
+          "aln.wireguard: ${if ready then "leaving out peers" else "inactive"} until publicKey is set for "
+          + "${lib.concatStringsSep ", " missingKeys} in host/_modules/wireguard/_peers.nix"
         );
+
+        environment.systemPackages = [ pkgs.wireguard-tools ]; # wg show, for debugging
       }
 
       (lib.mkIf ready {
@@ -79,7 +86,7 @@ in
           }
           // lib.listToAttrs (
             if isServer then
-              lib.mapAttrsToList (_: c: peerSection c { allowed-ips = [ "${c.ip}/32" ]; }) clients
+              lib.mapAttrsToList (_: c: peerSection c { allowed-ips = [ "${c.ip}/32" ]; }) keyedClients
             else
               [
                 (peerSection server {
