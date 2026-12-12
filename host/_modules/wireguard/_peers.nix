@@ -10,7 +10,7 @@
     lanIp = "192.168.0.174"; # what *.bb.lan resolves to (aln.host.ip), routed through the tunnel too
     endpoint = "allenl.xyz"; # aln.host.domain, kept pointed at the home IP by cloudflare-ddns
     port = 51820; # router forwards UDP 51820 to the server
-    publicKey = null;
+    publicKey = "m3Qh4j2PLnkshOKRjUhFxWUTfzUBh6WlU4710BOToAw=";
   };
 
   clients = {

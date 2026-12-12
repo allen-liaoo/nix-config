@@ -3,6 +3,7 @@
   aln.host.domain = "allenl.xyz";
   aln.host.ip = "192.168.0.174"; # reserved in the router's DHCP settings
   aln.impermanence.enable = true;
+  aln.wireguard.enable = true; # server
   aln.fs.btrfs.rootVolume.subvolume = {
     "@containers" = { };
   };
