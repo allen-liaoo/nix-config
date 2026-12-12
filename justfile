@@ -71,7 +71,7 @@ hm-gc:
 sops-edit-as-host file:
     sudo -v
     cd {{dir}} && {{nix_config}} \
-    nix develop {{dir}}{{nix_query_param}}#sops -c bash -c \
+    nix develop {{dir}}{{nix_query_param}} -c bash -c \
         'SOPS_AGE_KEY_CMD="sudo $(command -v ssh-to-age) -private-key -i {{host_key_path}}" sops edit {{file}} \
         || [ $? -eq 200 ]' # 200: file unchanged
 
