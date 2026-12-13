@@ -33,7 +33,8 @@ in
 {
   options.aln.wireguard.enable = lib.mkEnableOption ''
     this host's end of the WireGuard network in _peers.nix: the server listens for every client;
-    a client gets an on-demand tunnel (`nmcli connection up ${interface}`) to the server
+    a client gets an on-demand split tunnel (`nmcli connection up ${interface}`) to the server that carries
+    only the server's LAN domain (DNS and traffic); everything else stays direct
   '';
 
   config = lib.mkIf cfg.enable (
@@ -76,10 +77,10 @@ in
                 else
                   {
                     address1 = "${self.ip}/32";
-                    # barrybenson's dnsmasq: resolves *.bb.lan, forwards the rest. Ahead of other connections'
-                    # DNS (default priority 100) while the tunnel is up
+                    # split DNS: only *.<lanDomain> goes to barrybenson's dnsmasq ("~" = routing-only domain in
+                    # systemd-resolved, not a search suffix); other names keep the other connections' DNS
                     dns = "${server.ip};";
-                    dns-priority = "10";
+                    dns-search = "~${server.lanDomain};";
                   }
               );
             ipv6.method = "disabled";
@@ -112,6 +113,16 @@ in
         '';
 
         networking.firewall.allowedUDPPorts = lib.mkIf isServer [ server.port ];
+      })
+
+      # per-link DNS, so the tunnel's server answers only its own domain. NM's default mode writes one global
+      # resolv.conf instead, which would send every lookup through the tunnel while it's up
+      (lib.mkIf (ready && !isServer) {
+        services.resolved = {
+          enable = true;
+          settings.Resolve.MulticastDNS = false; # not used; leaves UDP 5353 to avahi where printing enables it
+        };
+        networking.networkmanager.dns = "systemd-resolved";
       })
     ]
   );
