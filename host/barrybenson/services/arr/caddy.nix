@@ -1,13 +1,21 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
-# Caddy in its own namespace: Jellyfin and Seerr are public over HTTPS, the rest
-# (http://<service>.bb.lan) only for WireGuard peers
+# Caddy in its own namespace: Jellyfin and Seerr over HTTPS (https://<service>.<domain>), the rest over HTTP
+# (http://<service>.bb.lan); WireGuard peers only, unless `public`
 # Also managed by nixflix
 let
   ns = config.aln.netns.namespaces;
   wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
   inherit (config.aln.host) domain;
   inherit (config.nixflix) jellyfin seerr;
+  # true: also reachable from outside (forward TCP 443 on the router to aln.host.ip); false: WireGuard peers only
+  public = false;
+  publicNames = map (s: "${s.subdomain}.${domain}") [ jellyfin seerr ];
 in
 {
   aln.netns.namespaces.caddy = {
@@ -28,35 +36,45 @@ in
   };
   systemd.services.caddy.networkNamespace = "caddy";
 
-  # public: the router forwards 443 to the host. Not masqueraded, so caddy sees real client addresses
-  networking.namespaces.caddy.portForwards = [
+  # public only: the router forwards 443 to the host. Not masqueraded, so caddy sees real client addresses
+  networking.namespaces.caddy.portForwards = lib.optionals public [
     {
       port = 443;
       masquerade = false;
     }
   ];
 
-  # WireGuard peers: port 80 at the host's own addresses (where *.bb.lan points)
+  # WireGuard peers: ports 80 and 443 at the host's own addresses (where *.bb.lan and publicNames point for them)
   networking.nftables.tables.caddy-wireguard = {
     family = "ip";
     content = ''
       chain pre {
         type nat hook prerouting priority dstnat; policy accept;
-        iifname "${wg.interface}" fib daddr type local tcp dport 80 dnat to ${ns.caddy.address}
+        iifname "${wg.interface}" fib daddr type local tcp dport { 80, 443 } dnat to ${ns.caddy.address}
       }
     '';
   };
 
   services.caddy.virtualHosts = lib.mkMerge [
-    # certificates from Let's Encrypt (TLS-ALPN on 443)
+    # one wildcard certificate (hostnames stay out of CT logs), by DNS-01 through Cloudflare: no inbound port
     (lib.mkIf (domain != null) {
-      "${jellyfin.subdomain}.${domain}".extraConfig = ''
-        reverse_proxy ${jellyfin.connectionAddress}:${toString jellyfin.network.internalHttpPort} {
-          flush_interval -1
+      "*.${domain}".extraConfig = ''
+        tls {
+          dns cloudflare {env.CLOUDFLARE_API_TOKEN}
         }
-      '';
-      "${seerr.subdomain}.${domain}".extraConfig = ''
-        reverse_proxy ${seerr.connectionAddress}:${toString seerr.port}
+        @jellyfin host ${jellyfin.subdomain}.${domain}
+        handle @jellyfin {
+          reverse_proxy ${jellyfin.connectionAddress}:${toString jellyfin.network.internalHttpPort} {
+            flush_interval -1
+          }
+        }
+        @seerr host ${seerr.subdomain}.${domain}
+        handle @seerr {
+          reverse_proxy ${seerr.connectionAddress}:${toString seerr.port}
+        }
+        handle {
+          abort
+        }
       '';
     })
 
@@ -69,6 +87,22 @@ in
       '';
     }
   ];
+
+  # WireGuard peers (the only dnsmasq clients) reach the public names over the tunnel
+  services.dnsmasq.settings.address = lib.mkIf (domain != null) (map (n: "/${n}/${config.aln.host.ip}") publicNames);
+
+  services.caddy = {
+    package = pkgs.caddy.withPlugins {
+      # version: nvfetcher (caddy-dns-cloudflare). After a bump, set hash from the mismatch error of a build
+      plugins = [ "github.com/caddy-dns/cloudflare@${config.aln.sources.caddy-dns-cloudflare.version}" ];
+      hash = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
+    };
+    environmentFile = config.sops.templates."caddy.env".path;
+  };
+  # the ddns token (Zone:DNS:Edit) also creates the DNS-01 TXT records
+  sops.templates."caddy.env".content = ''
+    CLOUDFLARE_API_TOKEN=${config.sops.placeholder.cloudflare_api_token}
+  '';
 
   aln.impermanence.dirs = [ config.services.caddy.dataDir ]; # certificates, ACME account
 }

@@ -44,3 +44,10 @@ fetch.url = "https://github.com/Marnalas/jellyfin-subsync/releases/download/v$ve
 src.cmd = "git ls-remote --tags --refs https://github.com/Marnalas/jellyfin-subsync | cut -d/ -f3 | grep -E '^v[0-9.]+$' | sort -V | tail -1"
 fetch.github = "Marnalas/jellyfin-subsync"
 git.sparseCheckout = ["/subsync-sidecar"]
+
+# Caddy DNS-01 through Cloudflare, for barrybenson's caddy. Only the version (a release tag: caddy.withPlugins checks
+# it against the built plugin) is used; withPlugins vendors the modules itself, so its hash is updated by hand
+# after a bump (see caddy.nix)
+[caddy-dns-cloudflare]
+src.cmd = "git ls-remote --tags --refs https://github.com/caddy-dns/cloudflare | cut -d/ -f3 | sort -V | tail -1"
+fetch.github = "caddy-dns/cloudflare"

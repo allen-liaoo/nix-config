@@ -1,8 +1,19 @@
 ## Network
 + Reserve barrybenson's IP (`192.168.0.174`, `aln.host.ip` in `default.nix`) in the router's DHCP settings.
-+ Set barrybenson's IP as the router's DHCP primary DNS server and leave the secondary empty: clients don't treat
-  the secondary as a fallback, and one that doesn't know the local names makes them fail at random.
-+ Service names: `http://<service>.barrybenson.lan` (dnsmasq, `services/dns.nix`).
++ Don't hand out barrybenson as a DNS server in the router's DHCP settings: its dnsmasq (`services/dns.nix`) only
+  answers WireGuard peers.
++ Forward UDP 51820 (WireGuard) on the router to barrybenson. Nothing else is forwarded: every service is only
+  reachable over WireGuard.
++ WireGuard peers: set `DNS = 10.100.0.1` (barrybenson's dnsmasq) while the tunnel is up, for the names below.
+  NixOS clients get this from `aln.wireguard`.
++ Service names, for WireGuard peers only:
+  + `http://<service>.bb.lan` for every service
+  + `https://jellyfin.allenl.xyz`, `https://seerr.allenl.xyz`: a wildcard certificate from Let's Encrypt by
+    DNS-01 through Cloudflare (the ddns token), so no port is forwarded for it
+
+### Going public
+To make Jellyfin and Seerr reachable from the internet: forward TCP 443 on the router to barrybenson, and set
+`public = true` in `services/arr/caddy.nix`. The certificate and URLs stay the same.
 
 ## Media services
 Managed by nixflix (`services/`), which also configures the services and links them to each other through their
