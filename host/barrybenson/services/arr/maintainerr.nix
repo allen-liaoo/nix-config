@@ -1,6 +1,7 @@
 { config, ... }:
 
 let
+  ns = config.aln.netns.namespaces;
   # rule property ids ([application, property]) from Maintainerr's rules.constants.ts
   jellyfin = {
     dateAdded = [ 6 0 ];
@@ -63,6 +64,7 @@ in
 {
   nixflix.maintainerr = {
     enable = true;
+    bindAddress = ns.maintainerr.address;
     # hide shows whose seasons have all been deleted (folder left behind while Sonarr still has the show)
     settings.forceJellyfinToIgnoreEmptyMediaFolders = true;
 
@@ -129,6 +131,18 @@ in
       }
     ];
   };
+
+  aln.netns.namespaces.maintainerr = {
+    id = 8;
+    tcpPorts = [ config.nixflix.maintainerr.port ];
+    talksTo = [
+      "jellyfin"
+      "seerr"
+      "sonarr"
+      "radarr"
+    ];
+  };
+  systemd.services.maintainerr.networkNamespace = "maintainerr";
 
   aln.impermanence.dirs = [ config.nixflix.maintainerr.dataDir ]; # part of nixflix.stateDir
 }

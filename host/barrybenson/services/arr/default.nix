@@ -1,8 +1,5 @@
 { config, ... }:
 
-let
-  wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
-in
 {
   nixflix = {
     enable = true;
@@ -12,11 +9,11 @@ in
     downloadsDir = "/srv/media/downloads";
     stateDir = "/var/lib/nixflix";
 
-    # LAN reverse proxy: http://<service>.<hostname>.lan -> service on localhost (domain and names: dns.nix)
+    # reverse proxy: http://<service>.bb.lan -> service, for WireGuard peers (caddy.nix; domain and names: dns.nix)
     caddy.enable = true;
   };
-  # *.bb.lan only for WireGuard peers
-  networking.firewall.interfaces.${wg.interface}.allowedTCPPorts = [ 80 ];
+  # each service in its own network namespace (aln.netns: <service>.nix, caddy.nix)
+  aln.netns.enable = true;
 
   # nixflix's tmpfiles set the owner/mode of each service's state dir inside
   # /srv/media should NOT be listed: it's its own top-level subvolume (already persistent), and a persist bind

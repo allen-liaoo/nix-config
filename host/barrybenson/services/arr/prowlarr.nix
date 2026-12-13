@@ -1,6 +1,7 @@
 { config, ... }:
 
 let
+  ns = config.aln.netns.namespaces;
   sopsFile = config.aln.lib.relToRoot "secrets/host/barrybenson/nixflix.yaml";
 in
 {
@@ -8,8 +9,10 @@ in
     enable = true;
     config = {
       apiKey._secret = config.sops.secrets.prowlarr_api_key.path;
-      # no login: listens on 127.0.0.1, so only reachable through caddy
+      # no login: only reachable through caddy and the namespaces that talk to it (aln.netns)
       hostConfig = {
+        bindAddress = ns.prowlarr.address;
+        trustedNetworks = ns.caddy.address; # X-Forwarded-For
         authenticationMethod = "external";
         username = null;
       };
@@ -38,6 +41,22 @@ in
   };
 
   nixflix.flaresolverr.enable = true;
+
+  aln.netns.namespaces.prowlarr = {
+    id = 6;
+    tcpPorts = [ config.nixflix.prowlarr.config.hostConfig.port ];
+    talksTo = [
+      "sonarr"
+      "radarr"
+      "qbittorrent" # grabs from its own search (download client, from nixflix)
+    ];
+  };
+  systemd.services.prowlarr = {
+    networkNamespace = "prowlarr";
+    environment.PROWLARR__SERVER__BINDADDRESS = ns.prowlarr.address; # see sonarr.nix
+  };
+  # with prowlarr: nixflix points it at 127.0.0.1
+  systemd.services.flaresolverr.networkNamespace = "prowlarr";
 
   # Prowlarr tests an indexer when it's created (even with forceSave), so tagged indexers fail if created before
   # nixflix adds the FlareSolverr proxy (not ordered upstream). 
