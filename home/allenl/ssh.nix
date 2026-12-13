@@ -12,13 +12,10 @@ let
 in
 {
   programs.ssh.settings = {
-    "ionobro" = {
-      hostname = "allenl.me";
-      user = "allenliao"; # TODO: Change to al
-    };
-    "barrybenson" = {
-      hostname = "barrybenson.local"; # mDNS, same LAN
+    "bb" = {
+      hostname = "allenl.xyz";
       user = "al";
+      port = 50022;
       serverAliveInterval = 60;
       serverAliveCountMax = 10;
     };
