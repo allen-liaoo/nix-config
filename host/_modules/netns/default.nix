@@ -234,7 +234,9 @@ in
               ''
             ) cfg.namespaces
           )}
-          drop
+
+          # reject rather than drop, so a connection that isn't allowed fails at once instead of timing out
+          reject with icmpx admin-prohibited
         }
 
         # namespaces can't reach services on the host
