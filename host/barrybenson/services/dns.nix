@@ -3,6 +3,7 @@
 let
   inherit (config.aln.host) ip;
   domain = "bb.lan";
+  wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
 in
 {
   services.dnsmasq = {
@@ -25,8 +26,11 @@ in
       cache-size = 1000;
     };
   };
-  networking.firewall.allowedUDPPorts = [ 53 ];
-  networking.firewall.allowedTCPPorts = [ 53 ];
+  # only for WireGuard peers
+  networking.firewall.interfaces.${wg.interface} = {
+    allowedUDPPorts = [ 53 ];
+    allowedTCPPorts = [ 53 ];
+  };
 
   nixflix.caddy.domain = domain;
 }
