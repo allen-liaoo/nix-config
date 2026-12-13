@@ -10,14 +10,19 @@
 let
   cfg = config.aln.netns;
 
-  # not "the internet": private, CGNAT, loopback, link-local, multicast
+  # any ipv4 not "the internet"
   private = [
+    # private
     "10.0.0.0/8"
-    "100.64.0.0/10"
-    "127.0.0.0/8"
-    "169.254.0.0/16"
     "172.16.0.0/12"
     "192.168.0.0/16"
+    # CGNAT
+    "100.64.0.0/10"
+    # loopback
+    "127.0.0.0/8"
+    # link-local
+    "169.254.0.0/16"
+    # multicast
     "224.0.0.0/4"
   ];
 
