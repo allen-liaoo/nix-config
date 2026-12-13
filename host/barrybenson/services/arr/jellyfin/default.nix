@@ -6,6 +6,8 @@
 }:
 
 let
+  ns = config.aln.netns.namespaces;
+  wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
   sopsFile = config.aln.lib.relToRoot "secrets/host/barrybenson/nixflix.yaml";
 
   # fallback fonts for ASS/SSA subtitles in the web client, see `encoding`
@@ -64,16 +66,14 @@ in
         policy.isAdministrator = true;
       };
 
-      # 8096 (web/apps, smart TVs by IP), 8920, UDP 1900/7359 (client auto-discovery on LAN)
-      openFirewall = true;
+      # no LAN access: reached only through caddy (aln.netns)
       network = {
-        # all addresses, not only 127.0.0.1 (nixflix's default, for caddy), so LAN clients can use 8096 directly
-        localNetworkAddresses = [ ];
-        # address sent in auto-discovery replies (otherwise 127.0.0.1); by IP, for clients that ignore the LAN DNS
-        # (e.g. Android TV); the IP is reserved in the router (aln.host.ip)
-        publishedServerUriBySubnet = [
-          "all=http://${config.aln.host.ip}:${toString config.nixflix.jellyfin.network.internalHttpPort}"
-        ];
+        localNetworkAddresses = [ ns.jellyfin.address ];
+        knownProxies = [ ns.caddy.address ]; # X-Forwarded-For
+        localNetworkSubnets = [ wg.subnet ]; # WireGuard peers are local, the rest remote
+        autoDiscovery = false;
+        # address sent to clients (otherwise the namespace address)
+        publishedServerUriBySubnet = [ "all=https://${config.nixflix.jellyfin.subdomain}.${config.aln.host.domain}" ];
       };
 
       # AMD gpu transcoding. Lucienne (Vega) VCN, per `vainfo`: no AV1, no VP8, no VP9 10-bit.
@@ -102,6 +102,12 @@ in
         # "File Transformation".enable = true; # required by Intro Skipper # currently not packaged right
       };
     };
+
+    aln.netns.namespaces.jellyfin = {
+      id = 2;
+      tcpPorts = [ config.nixflix.jellyfin.network.internalHttpPort ];
+    };
+    systemd.services.jellyfin.networkNamespace = "jellyfin";
 
     hardware.graphics.enable = true;
 

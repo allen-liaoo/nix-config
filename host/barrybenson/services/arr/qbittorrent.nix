@@ -5,10 +5,23 @@
   ...
 }:
 
+let
+  ns = config.aln.netns.namespaces;
+  wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
+in
 {
-  nixflix.torrentClients.qbittorrent.enable = true;
+  nixflix.torrentClients.qbittorrent = {
+    enable = true;
+    serverConfig.Preferences.WebUI.Address = ns.qbittorrent.address;
+  };
   # outside nixflix.stateDir (nixpkgs' default)
   aln.impermanence.dirs = [ config.services.qbittorrent.profileDir ];
+
+  aln.netns.namespaces.qbittorrent = {
+    id = 7;
+    tcpPorts = [ config.nixflix.torrentClients.qbittorrent.webuiPort ];
+  };
+  systemd.services.qbittorrent.networkNamespace = "qbittorrent";
 
   # nixflix means to pin the uid, but its `mkForce { ... } // { uid = ...; }` puts uid outside the override, so
   # it's dropped (and dynamically allocated). Same priority as nixflix's mkForce, so both get merged
@@ -24,14 +37,23 @@
       GlobalMaxInactiveSeedingMinutes = 30;
     };
 
-    # No login from localhost (*arr) or the LAN; caddy is a trusted proxy, so requests through it are
-    # checked against the real client ip (X-Forwarded-For) instead of 127.0.0.1
+    # outbound only: UPnP/NAT-PMP can't reach the router from the namespace, and nothing is forwarded
+    Network.PortForwardingEnabled = false;
+
+    # No login for *arr and prowlarr (connecting from their namespaces) or WireGuard peers; caddy is a trusted proxy, so
+    # requests through it are checked against the real client ip (X-Forwarded-For)
     Preferences.WebUI = {
       LocalHostAuth = false;
       AuthSubnetWhitelistEnabled = true;
-      AuthSubnetWhitelist = "192.168.0.0/16, 10.0.0.0/8";
+      AuthSubnetWhitelist = lib.concatStringsSep ", " [
+        wg.subnet
+        ns.sonarr.address
+        ns.radarr.address
+        ns.prowlarr.address
+      ];
       ReverseProxySupportEnabled = true;
-      TrustedReverseProxiesList = "127.0.0.1";
+      TrustedReverseProxiesList = ns.caddy.address;
+      UseUPnP = false;
 
       AlternativeUIEnabled = true; # nicer webui
       RootFolder = "${pkgs.vuetorrent}/share/vuetorrent";

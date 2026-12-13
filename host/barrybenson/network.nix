@@ -36,6 +36,9 @@ in
   systemd.targets.network-online.wantedBy = [ "multi-user.target" ];
 
   networking.firewall.enable = true;
+  networking.nftables.enable = true; # aln.netns
+  networking.firewall.filterForward = true; # forward only what's allowed (aln.netns, port forwards)
+  networking.nat.externalInterface = "wlo1"; # uplink for aln.netns egress and port forwards
 
   sops.templates."nm-secrets-env".content = ''
     PASSWD_HOME_UV=${config.sops.placeholder."passwd_home"}

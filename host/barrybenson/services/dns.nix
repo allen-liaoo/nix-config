@@ -3,13 +3,14 @@
 let
   inherit (config.aln.host) ip;
   domain = "bb.lan";
+  wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
 in
 {
   services.dnsmasq = {
     enable = true;
     resolveLocalQueries = false; # barrybenson itself keeps the upstream servers from network.nix
     settings = {
-      address = "/${domain}/${ip}"; # the host and every *.<domain>
+      address = [ "/${domain}/${ip}" ];
       local = [
         "/lan/" # other .lan names: answer NXDOMAIN, never forward
         "/${domain}/" # AAAA for <domain> names: "no IPv6 address" instead of NXDOMAIN (inherited from /lan/)
@@ -25,8 +26,11 @@ in
       cache-size = 1000;
     };
   };
-  networking.firewall.allowedUDPPorts = [ 53 ];
-  networking.firewall.allowedTCPPorts = [ 53 ];
+  # only for WireGuard peers
+  networking.firewall.interfaces.${wg.interface} = {
+    allowedUDPPorts = [ 53 ];
+    allowedTCPPorts = [ 53 ];
+  };
 
   nixflix.caddy.domain = domain;
 }

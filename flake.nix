@@ -130,6 +130,7 @@
               inputs.disko.nixosModules.disko
               inputs.impermanence.nixosModules.impermanence
               inputs.sops-nix.nixosModules.sops
+              inputs.netns-nixos.nixosModules.netns-extras
             ]
             ++ (lib.optionals (hostName == "theseus") [
               inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
@@ -179,6 +180,11 @@
       url = "github:nix-community/impermanence";
       inputs.nixpkgs.follows = "home-manager"; # dependency not needed for use
       inputs.home-manager.follows = "nixpkgs";
+    };
+
+    netns-nixos = {
+      url = "github:allen-liaoo/netns-nixos";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixflix = {

@@ -68,6 +68,7 @@ in
     in
     {
       description = "ffsubsync service for Jellyfin's Subsync plugin";
+      networkNamespace = "jellyfin"; # the plugin calls it on 127.0.0.1
       before = [ config.systemd.services.jellyfin.name ];
       wantedBy = [ "multi-user.target" ];
       path = [
@@ -149,6 +150,7 @@ in
     in
     {
       description = "Start Subsync's subtitle sync sweep in Jellyfin";
+      networkNamespace = "jellyfin"; # calls jellyfin as a non-root user (aln.netns.hostOriginUsers)
       after = [
         config.systemd.services.jellyfin.name
         config.systemd.services.jellyfin-s2t.name

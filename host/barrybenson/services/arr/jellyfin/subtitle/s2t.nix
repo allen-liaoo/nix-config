@@ -25,6 +25,7 @@ in
   # when Chinese subtitles change, and when it starts (catching up on changes made while it wasn't running)
   systemd.services.jellyfin-s2t = {
     description = "Traditional Chinese copies of Jellyfin's Chinese subtitles";
+    networkNamespace = "jellyfin"; # calls jellyfin as a non-root user (aln.netns.hostOriginUsers)
     after = [ config.systemd.services.jellyfin.name ];
     serviceConfig = {
       Type = "oneshot";

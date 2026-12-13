@@ -6,6 +6,17 @@
   dockerTools,
 }:
 {
+  caddy-dns-cloudflare = {
+    pname = "caddy-dns-cloudflare";
+    version = "v0.2.4";
+    src = fetchFromGitHub {
+      owner = "caddy-dns";
+      repo = "cloudflare";
+      rev = "v0.2.4";
+      fetchSubmodules = false;
+      sha256 = "sha256-0Csi6WmyoGj7bXeo2Lrnwr0SCoV6c/niymtOp5DdiT4=";
+    };
+  };
   matugen-themes = {
     pname = "matugen-themes";
     version = "81dbb64821cd1716371a7590bfab245c0af0d19a";
