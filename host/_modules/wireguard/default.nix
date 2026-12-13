@@ -80,7 +80,7 @@ in
                     # split DNS: only *.<lanDomain> goes to barrybenson's dnsmasq ("~" = routing-only domain in
                     # systemd-resolved, not a search suffix); other names keep the other connections' DNS
                     dns = "${server.ip};";
-                    dns-search = "~${server.lanDomain};";
+                    dns-search =  lib.concatMapStrings (d: "~${d};") [ server.lanDomain server.endpoint ]; # trailing ";"!
                   }
               );
             ipv6.method = "disabled";
