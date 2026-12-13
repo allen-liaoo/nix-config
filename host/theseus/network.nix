@@ -109,12 +109,13 @@ in
     ];
   };
 
-  # nss-mdns only resolves 2-label names (host.local) by default; allow multi-label
-  # names (e.g. sonarr.barrybenson.local) via the trailing full `mdns4` nss module
-  environment.etc."mdns.allow".text = ''
-    .local.
-    .local
-  '';
+  # disabled: barrybenson's services are reached as *.bb.lan (dnsmasq, over the WireGuard tunnel), not mDNS
+  # # nss-mdns only resolves 2-label names (host.local) by default; allow multi-label
+  # # names (e.g. sonarr.barrybenson.local) via the trailing full `mdns4` nss module
+  # environment.etc."mdns.allow".text = ''
+  #   .local.
+  #   .local
+  # '';
 
   sops.secrets =
     connections
