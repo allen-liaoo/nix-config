@@ -57,6 +57,10 @@
   # amdgpu (Krackan) intermittently fails to restore gfx/MES after hibernate with async device resume
   # ("resume of IP block <gfx_v11_0> failed -110", "PM: failed to restore async"); resume devices serially
   systemd.tmpfiles.rules = [ "w /sys/power/pm_async - - - - 0" ];
+  # pm_async=0 alone didn't fix it: resume still hangs after the luks prompt. With amdgpu in the initrd the boot
+  # kernel initializes the gpu (to draw the prompt) and then hands it to the restored image half-initialized;
+  # keep it out of the initrd so the image restores the gpu from the state firmware left it in
+  hardware.amdgpu.initrd.enable = false;
   # allow all magic SysRq keys so a hung resume can be recovered with Alt+SysRq+S/U/B instead of a hard power-off
   boot.kernel.sysctl."kernel.sysrq" = 1;
 
