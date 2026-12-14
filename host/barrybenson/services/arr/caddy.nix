@@ -6,7 +6,7 @@
 }:
 
 # Caddy in its own namespace: Jellyfin and Seerr over HTTPS (https://<service>.<domain>), the rest over HTTP
-# (http://<service>.<lanDomain>); WireGuard peers only, unless `public`
+# (http://<service>.<wireguard.domain>); WireGuard peers only, unless `public`
 # Also managed by nixflix
 let
   ns = config.aln.netns.namespaces;
@@ -44,7 +44,7 @@ in
     }
   ];
 
-  # WireGuard peers: ports 80 and 443 at the host's own addresses (where *.<lanDomain> and publicNames point)
+  # WireGuard peers: ports 80 and 443 at the host's own addresses (where *.<wireguard.domain> and publicNames point)
   networking.nftables.tables.caddy-wireguard = {
     family = "ip";
     content = ''

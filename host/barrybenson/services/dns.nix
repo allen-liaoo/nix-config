@@ -1,8 +1,9 @@
+# resolves wireguard server's domain to its wireguard ip
 { config, ... }:
 
 let
   inherit (config.aln.topology) self wireguard;
-  domain = self.lanDomain;
+  inherit (wireguard) domain;
 in
 {
   services.dnsmasq = {

@@ -90,7 +90,7 @@ in
                     dns = "${server.ip};";
                     dns-search = lib.concatMapStrings (d: "~${d};") (
                       lib.filter (d: d != null) [
-                        serverHost.lanDomain
+                        topo.wireguard.domain
                         serverHost.domain
                       ]
                     ); # trailing ";"!

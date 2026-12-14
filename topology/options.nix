@@ -55,7 +55,6 @@ let
         };
       }) "The host's fixed LAN address, if it has one";
       domain = nullOpt types.str "Public domain whose apex and subdomains point at the host's public IP";
-      lanDomain = nullOpt types.str "Domain whose names the host's own DNS server resolves to wireguard.ip";
       wireguard = nullOpt (types.submodule {
         options = {
           ip = opt ipv4 "The host's address in wireguard.subnet";
@@ -68,6 +67,7 @@ let
   wireguard = types.submodule {
     options = {
       server = opt types.str "The host (in `hosts`) every other WireGuard host connects to";
+      domain = nullOpt types.str "Domain whose names the server's own DNS server resolves, for clients, to its wireguard.ip";
       subnet = opt cidr "The WireGuard network";
       interface = opt types.str "Interface name, on every WireGuard host";
       port = opt types.port "UDP port the server listens on";

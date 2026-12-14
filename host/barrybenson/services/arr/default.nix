@@ -9,7 +9,7 @@
     downloadsDir = "/srv/media/downloads";
     stateDir = "/var/lib/nixflix";
 
-    # reverse proxy: http://<service>.<lanDomain> -> service, for WireGuard peers (caddy.nix; domain and names: dns.nix)
+    # reverse proxy: http://<service>.<wireguard.domain> -> service, for WireGuard peers (caddy.nix; domain and names: dns.nix)
     caddy.enable = true;
   };
   # each service in its own network namespace (aln.netns: <service>.nix, caddy.nix)
