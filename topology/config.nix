@@ -2,13 +2,27 @@
 # no imports); read it through config.aln.topology (options.nix types it, default.nix checks it), and derive
 # everything else from it rather than restating it in modules.
 {
+  # by name, which is also the NetworkManager profile name of its wifi (host/_modules/wifi.nix).
+  # wifi.psk: the password's key in secrets/host/wifi_passwd.yaml; null for an open network
   networks = {
-    home.subnet = "192.168.0.0/24"; # the router's LAN
+    home = {
+      subnet = "192.168.0.0/24"; # the router's LAN
+      wifi = {
+        ssid = "TP-Link_CF39";
+        psk = "home_uv";
+      };
+    };
+    a16n.wifi = {
+      # phone hotspot
+      ssid = "a16n";
+      psk = "hotspot_a16n";
+    };
   };
 
   # NixOS hosts (host/<name>/); every field is optional
   hosts = {
     barrybenson = {
+      wifi = [ "home" ];
       lan = {
         network = "home";
         ip = "192.168.0.174"; # reserved in the router's DHCP settings
@@ -23,6 +37,10 @@
     };
 
     theseus = {
+      wifi = [
+        "home"
+        "a16n"
+      ]; # eduroam is managed imperatively, by scripts/securew2-joinnow
       wireguard = {
         ip = "10.100.0.2";
         publicKey = "yc7h4BJQtOntyn4Hfg14U8mqXuP0ZMnmi+0pitmc0SU=";

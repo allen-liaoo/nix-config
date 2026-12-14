@@ -30,11 +30,24 @@ let
     };
 
   network = types.submodule {
-    options.subnet = opt cidr "The network's IPv4 subnet (CIDR)";
+    options = {
+      subnet = nullOpt cidr "The network's IPv4 subnet (CIDR), if known";
+      wifi = nullOpt (types.submodule {
+        options = {
+          ssid = opt types.str "The network's SSID";
+          psk = nullOpt types.str "Key of its password in secrets/host/wifi_passwd.yaml; null for an open network";
+        };
+      }) "The network's wifi, if it has one";
+    };
   };
 
   host = types.submodule {
     options = {
+      wifi = lib.mkOption {
+        type = types.listOf types.str;
+        default = [ ];
+        description = "Networks (in `networks`, with wifi) the host connects to over wifi";
+      };
       lan = nullOpt (types.submodule {
         options = {
           network = opt types.str "The network (in `networks`) the host is on";

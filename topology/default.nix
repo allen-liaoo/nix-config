@@ -14,10 +14,21 @@ in
     aln.topology = import ./config.nix;
 
     assertions =
-      lib.mapAttrsToList (n: h: {
-        assertion = h.lan == null || cfg.networks ? ${h.lan.network};
-        message = "aln.topology: hosts.${n}.lan.network names no network in topology/config.nix";
-      }) cfg.hosts
+      lib.concatLists (
+        lib.mapAttrsToList (
+          n: h:
+          [
+            {
+              assertion = h.lan == null || (cfg.networks.${h.lan.network}.subnet or null) != null;
+              message = "aln.topology: hosts.${n}.lan.network must name a network with a subnet in topology/config.nix";
+            }
+          ]
+          ++ map (w: {
+            assertion = (cfg.networks.${w}.wifi or null) != null;
+            message = "aln.topology: hosts.${n}.wifi: ${w} isn't a network with wifi in topology/config.nix";
+          }) h.wifi
+        ) cfg.hosts
+      )
       ++ [
         {
           assertion = wgServer != null && wgServer.wireguard != null && wgServer.domain != null;

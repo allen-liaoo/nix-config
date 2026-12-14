@@ -149,7 +149,8 @@ check existing rules there before adding a new secret path. After adding/removin
 - The Firefox-based-browser modules (`home/_modules/app/browser/firefox/`) are designed to be merged into
   any Firefox-based browser's HM options (`programs.firefox`, `programs.librewolf`, `programs.glide`,
   etc.), not just `programs.firefox` — see README for details.
-- Network topology (LANs, each host's LAN address and domains, the WireGuard network) lives only in
+- Network topology (LANs and their wifi, each host's LAN address, domains and wifi networks, the WireGuard
+  network) lives only in
   `topology/config.nix`, as plain data. NixOS and Home-Manager modules alike read it through the read-only
   `config.aln.topology` (declared in `topology/options.nix`, set and checked in `topology/default.nix`, imported
   by `configModule`; `aln.topology.self` is the entry of the config's host, null for generic users) and derive
