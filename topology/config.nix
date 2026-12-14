@@ -47,10 +47,10 @@
       };
     };
 
-		a16n.wireguard = {
-			ip = "10.100.0.3";
-			publicKey = "5/AHyalzOWBtCpzk/GFFa4n37FbOCTelaAUx7KHweUo=";
-		};
+    a16n.wireguard = {
+      ip = "10.100.0.3";
+      publicKey = "5/AHyalzOWBtCpzk/GFFa4n37FbOCTelaAUx7KHweUo=";
+    };
   };
 
   # one server; every other host with a wireguard address is a client of it (host/_modules/wireguard).
