@@ -63,7 +63,7 @@
       # splits and new windows keep the current directory
       bind | split-window -h -c "#{pane_current_path}"
       bind - split-window -v -c "#{pane_current_path}"
-      bind c new-window -a "#{pane_current_path}"
+      bind c new-window -a -c "#{pane_current_path}"
 
       # vim-like pane navigation; h/l fall through to the adjacent window at the edge, H/L always switch window
       bind h if -F "#{pane_at_left}" previous-window "select-pane -L"
