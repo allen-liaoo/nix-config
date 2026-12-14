@@ -1,16 +1,15 @@
 { config, ... }:
 
 let
-  inherit (config.aln.host) ip;
-  domain = "bb.lan";
-  wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
+  inherit (config.aln.topology) self wireguard;
+  domain = self.lanDomain;
 in
 {
   services.dnsmasq = {
     enable = true;
     resolveLocalQueries = false; # barrybenson itself keeps the upstream servers from network.nix
     settings = {
-      address = [ "/${domain}/${ip}" ];
+      address = [ "/${domain}/${self.lan.ip}" ];
       local = [
         "/lan/" # other .lan names: answer NXDOMAIN, never forward
         "/${domain}/" # AAAA for <domain> names: "no IPv6 address" instead of NXDOMAIN (inherited from /lan/)
@@ -27,7 +26,7 @@ in
     };
   };
   # only for WireGuard peers
-  networking.firewall.interfaces.${wg.interface} = {
+  networking.firewall.interfaces.${wireguard.interface} = {
     allowedUDPPorts = [ 53 ];
     allowedTCPPorts = [ 53 ];
   };

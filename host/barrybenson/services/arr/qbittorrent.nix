@@ -7,7 +7,7 @@
 
 let
   ns = config.aln.netns.namespaces;
-  wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
+  inherit (config.aln.topology) wireguard;
 in
 {
   nixflix.torrentClients.qbittorrent = {
@@ -46,7 +46,7 @@ in
       LocalHostAuth = false;
       AuthSubnetWhitelistEnabled = true;
       AuthSubnetWhitelist = lib.concatStringsSep ", " [
-        wg.subnet
+        wireguard.subnet
         ns.sonarr.address
         ns.radarr.address
         ns.prowlarr.address

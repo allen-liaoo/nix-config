@@ -6,14 +6,14 @@
 }:
 
 # Caddy in its own namespace: Jellyfin and Seerr over HTTPS (https://<service>.<domain>), the rest over HTTP
-# (http://<service>.bb.lan); WireGuard peers only, unless `public`
+# (http://<service>.<lanDomain>); WireGuard peers only, unless `public`
 # Also managed by nixflix
 let
   ns = config.aln.netns.namespaces;
-  wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
-  inherit (config.aln.host) domain;
+  inherit (config.aln.topology) self wireguard;
+  inherit (self) domain;
   inherit (config.nixflix) jellyfin seerr;
-  # true: also reachable from outside (forward TCP 443 on the router to aln.host.ip); false: WireGuard peers only
+  # true: also reachable from outside (forward TCP 443 on the router to self.lan.ip); false: WireGuard peers only
   public = false;
   publicNames = map (s: "${s.subdomain}.${domain}") [ jellyfin seerr ];
 in
@@ -44,13 +44,13 @@ in
     }
   ];
 
-  # WireGuard peers: ports 80 and 443 at the host's own addresses (where *.bb.lan and publicNames point for them)
+  # WireGuard peers: ports 80 and 443 at the host's own addresses (where *.<lanDomain> and publicNames point for them)
   networking.nftables.tables.caddy-wireguard = {
     family = "ip";
     content = ''
       chain pre {
         type nat hook prerouting priority dstnat; policy accept;
-        iifname "${wg.interface}" fib daddr type local tcp dport { 80, 443 } dnat to ${ns.caddy.address}
+        iifname "${wireguard.interface}" fib daddr type local tcp dport { 80, 443 } dnat to ${ns.caddy.address}
       }
     '';
   };
@@ -89,7 +89,7 @@ in
   ];
 
   # WireGuard peers (the only dnsmasq clients) reach the public names over the tunnel
-  services.dnsmasq.settings.address = lib.mkIf (domain != null) (map (n: "/${n}/${config.aln.host.ip}") publicNames);
+  services.dnsmasq.settings.address = lib.mkIf (domain != null) (map (n: "/${n}/${self.lan.ip}") publicNames);
 
   services.caddy = {
     package = pkgs.caddy.withPlugins {

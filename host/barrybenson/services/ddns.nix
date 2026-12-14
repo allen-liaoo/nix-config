@@ -1,7 +1,7 @@
 { config, lib, ... }:
 
 let
-  inherit (config.aln.host) domain;
+  inherit (config.aln.topology.self) domain;
   # cloudflare_api_token: Zone:DNS:Edit on this domain's zone only
   sopsFile = config.aln.lib.relToRoot "secrets/host/barrybenson/ddns.yaml";
 in

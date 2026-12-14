@@ -40,12 +40,18 @@
         }
       ) (subdirs ./home);
 
+      # hostName: the NixOS host the config belongs to (a Home-Manager user's HOST), or null
       configModule =
+        hostName:
         { config, pkgs, ... }:
         let
           system = pkgs.stdenv.hostPlatform.system;
         in
         {
+          # config.aln.topology: the network (topology/config.nix)
+          imports = [ ./topology ];
+          config.aln.topology = { inherit hostName; };
+
           options.aln = {
             lib = lib.mkOption {
               type = lib.types.raw;
@@ -100,7 +106,7 @@
             (alnLib.importRecursive ./home/_modules)
             ++ (alnLib.importRecursive ./home/${userName})
             ++ [
-              configModule
+              (configModule hostName)
               inputs.dms.homeModules.dank-material-shell
               inputs.dms-plugin-registry.homeModules.default
               inputs.sops-nix.homeManagerModules.sops
@@ -126,7 +132,7 @@
             (alnLib.importRecursive ./host/_modules)
             ++ (alnLib.importRecursive ./host/${hostName})
             ++ [
-              configModule
+              (configModule hostName)
               inputs.disko.nixosModules.disko
               inputs.impermanence.nixosModules.impermanence
               inputs.sops-nix.nixosModules.sops

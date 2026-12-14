@@ -1,10 +1,10 @@
 ## Network
-+ Reserve barrybenson's IP (`192.168.0.174`, `aln.host.ip` in `default.nix`) in the router's DHCP settings.
++ Reserve barrybenson's IP (`hosts.barrybenson.lan.ip` in `topology/config.nix`) in the router's DHCP settings.
 + Don't hand out barrybenson as a DNS server in the router's DHCP settings: its dnsmasq (`services/dns.nix`) only
   answers WireGuard peers.
 + Forward UDP 51820 (WireGuard) on the router to barrybenson. Nothing else is forwarded: every service is only
   reachable over WireGuard.
-+ WireGuard peers: set `DNS = 10.100.0.1` (barrybenson's dnsmasq) while the tunnel is up, for the names below.
++ WireGuard peers: set `DNS = <hosts.barrybenson.wireguard.ip>` (barrybenson's dnsmasq) while the tunnel is up, for the names below.
   NixOS clients get this from `aln.wireguard`.
 + Service names, for WireGuard peers only:
   + `http://<service>.bb.lan` for every service

@@ -1,0 +1,41 @@
+# The network as data: what's where, and how hosts reach each other. Plain data only (no config, no functions,
+# no imports); read it through config.aln.topology (options.nix types it, default.nix checks it), and derive
+# everything else from it rather than restating it in modules.
+{
+  networks = {
+    home.subnet = "192.168.0.0/24"; # the router's LAN
+  };
+
+  # NixOS hosts (host/<name>/); every field is optional
+  hosts = {
+    barrybenson = {
+      lan = {
+        network = "home";
+        ip = "192.168.0.174"; # reserved in the router's DHCP settings
+      };
+      domain = "allenl.xyz"; # apex and every subdomain kept pointed at the home IP by cloudflare-ddns
+      lanDomain = "bb.lan"; # served by its dnsmasq (services/dns.nix), resolving to lan.ip
+      wireguard = {
+        ip = "10.100.0.1";
+        # `wg pubkey` of the host's wg_privkey (secrets/host/<host>/common.yaml); null until set
+        publicKey = "m3Qh4j2PLnkshOKRjUhFxWUTfzUBh6WlU4710BOToAw=";
+      };
+    };
+
+    theseus = {
+      wireguard = {
+        ip = "10.100.0.2";
+        publicKey = "yc7h4BJQtOntyn4Hfg14U8mqXuP0ZMnmi+0pitmc0SU=";
+      };
+    };
+  };
+
+  # one server; every other host with a wireguard address is a client of it (host/_modules/wireguard).
+  # Clients reach the server at its domain, and route the subnet and the server's lan.ip through the tunnel
+  wireguard = {
+    server = "barrybenson";
+    subnet = "10.100.0.0/24";
+    interface = "wg0";
+    port = 51820; # the router forwards UDP 51820 to the server
+  };
+}

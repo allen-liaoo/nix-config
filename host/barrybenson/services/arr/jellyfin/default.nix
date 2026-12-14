@@ -7,8 +7,9 @@
 
 let
   ns = config.aln.netns.namespaces;
-  wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
-  lanSubnet = "192.168.0.0/24"; # the router's LAN (aln.host.ip's subnet)
+  topo = config.aln.topology;
+  inherit (topo) self;
+  lanSubnet = topo.networks.${self.lan.network}.subnet;
   port = config.nixflix.jellyfin.network.internalHttpPort;
   sopsFile = config.aln.lib.relToRoot "secrets/host/barrybenson/nixflix.yaml";
 
@@ -68,20 +69,20 @@ in
         policy.isAdministrator = true;
       };
 
-      # WireGuard peers through caddy (aln.netns), LAN clients directly at http://<aln.host.ip>:<port>
+      # WireGuard peers through caddy (aln.netns), LAN clients directly at http://<self.lan.ip>:<port>
       network = {
         localNetworkAddresses = [ ns.jellyfin.address ];
         knownProxies = [ ns.caddy.address ]; # X-Forwarded-For
         # WireGuard peers and LAN clients are local, the rest remote
         localNetworkSubnets = [
-          wg.subnet
+          topo.wireguard.subnet
           lanSubnet
         ];
         autoDiscovery = false; # broadcasts don't reach the namespace
         # address sent to clients (otherwise the namespace address); first matching entry wins
         publishedServerUriBySubnet = [
-          "${lanSubnet}=http://${config.aln.host.ip}:${toString port}"
-          "all=https://${config.nixflix.jellyfin.subdomain}.${config.aln.host.domain}"
+          "${lanSubnet}=http://${self.lan.ip}:${toString port}"
+          "all=https://${config.nixflix.jellyfin.subdomain}.${self.domain}"
         ];
       };
 
