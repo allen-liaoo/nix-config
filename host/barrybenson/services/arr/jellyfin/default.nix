@@ -8,6 +8,8 @@
 let
   ns = config.aln.netns.namespaces;
   wg = import (config.aln.lib.relToRoot "host/_modules/wireguard/_peers.nix");
+  lanSubnet = "192.168.0.0/24"; # the router's LAN (aln.host.ip's subnet)
+  port = config.nixflix.jellyfin.network.internalHttpPort;
   sopsFile = config.aln.lib.relToRoot "secrets/host/barrybenson/nixflix.yaml";
 
   # fallback fonts for ASS/SSA subtitles in the web client, see `encoding`
@@ -66,14 +68,21 @@ in
         policy.isAdministrator = true;
       };
 
-      # no LAN access: reached only through caddy (aln.netns)
+      # WireGuard peers through caddy (aln.netns), LAN clients directly at http://<aln.host.ip>:<port>
       network = {
         localNetworkAddresses = [ ns.jellyfin.address ];
         knownProxies = [ ns.caddy.address ]; # X-Forwarded-For
-        localNetworkSubnets = [ wg.subnet ]; # WireGuard peers are local, the rest remote
-        autoDiscovery = false;
-        # address sent to clients (otherwise the namespace address)
-        publishedServerUriBySubnet = [ "all=https://${config.nixflix.jellyfin.subdomain}.${config.aln.host.domain}" ];
+        # WireGuard peers and LAN clients are local, the rest remote
+        localNetworkSubnets = [
+          wg.subnet
+          lanSubnet
+        ];
+        autoDiscovery = false; # broadcasts don't reach the namespace
+        # address sent to clients (otherwise the namespace address); first matching entry wins
+        publishedServerUriBySubnet = [
+          "${lanSubnet}=http://${config.aln.host.ip}:${toString port}"
+          "all=https://${config.nixflix.jellyfin.subdomain}.${config.aln.host.domain}"
+        ];
       };
 
       # AMD gpu transcoding. Lucienne (Vega) VCN, per `vainfo`: no AV1, no VP8, no VP9 10-bit.
@@ -105,8 +114,17 @@ in
 
     aln.netns.namespaces.jellyfin = {
       id = 2;
-      tcpPorts = [ config.nixflix.jellyfin.network.internalHttpPort ];
+      tcpPorts = [ port ];
     };
+    # LAN: the host's port forwarded in from the uplink (networking.nat.externalInterface) only. Not
+    # masqueraded, so jellyfin sees LAN addresses (local, per localNetworkSubnets)
+    networking.namespaces.jellyfin.portForwards = [
+      {
+        inherit port;
+        hostPort = port;
+        masquerade = false;
+      }
+    ];
     systemd.services.jellyfin.networkNamespace = "jellyfin";
 
     hardware.graphics.enable = true;
