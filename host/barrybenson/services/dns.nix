@@ -9,7 +9,7 @@ in
     enable = true;
     resolveLocalQueries = false; # barrybenson itself keeps the upstream servers from network.nix
     settings = {
-      address = [ "/${domain}/${self.lan.ip}" ];
+      address = [ "/${domain}/${self.wireguard.ip}" ]; # its tunnel address: peers need only the subnet routed
       local = [
         "/lan/" # other .lan names: answer NXDOMAIN, never forward
         "/${domain}/" # AAAA for <domain> names: "no IPv6 address" instead of NXDOMAIN (inherited from /lan/)

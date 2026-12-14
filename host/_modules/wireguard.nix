@@ -11,7 +11,7 @@ let
   inherit (topo.wireguard) interface subnet port;
   hostName = config.aln.host.name;
   serverName = topo.wireguard.server;
-  serverHost = topo.hosts.${serverName}; # its lan/domain/lanDomain
+  serverHost = topo.hosts.${serverName};
   server = serverHost.wireguard;
   # every other host on the WireGuard network
   clients = lib.mapAttrs (_: h: h.wireguard) (
@@ -105,8 +105,8 @@ in
               [
                 (peerSection server {
                   endpoint = "${serverHost.domain}:${toString port}";
-                  # split tunnel: the WireGuard subnet and the server's LAN address (where its lanDomain points)
-                  allowed-ips = [ subnet ] ++ lib.optional (serverHost.lan != null) "${serverHost.lan.ip}/32";
+                  # split tunnel: only the WireGuard subnet (the server's names resolve to its wireguard.ip)
+                  allowed-ips = [ subnet ];
                   persistent-keepalive = "25"; # keep the NAT mapping open
                 })
               ]

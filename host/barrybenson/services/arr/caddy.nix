@@ -44,7 +44,7 @@ in
     }
   ];
 
-  # WireGuard peers: ports 80 and 443 at the host's own addresses (where *.<lanDomain> and publicNames point for them)
+  # WireGuard peers: ports 80 and 443 at the host's own addresses (where *.<lanDomain> and publicNames point)
   networking.nftables.tables.caddy-wireguard = {
     family = "ip";
     content = ''
@@ -89,7 +89,7 @@ in
   ];
 
   # WireGuard peers (the only dnsmasq clients) reach the public names over the tunnel
-  services.dnsmasq.settings.address = lib.mkIf (domain != null) (map (n: "/${n}/${self.lan.ip}") publicNames);
+  services.dnsmasq.settings.address = lib.mkIf (domain != null) (map (n: "/${n}/${self.wireguard.ip}") publicNames);
 
   services.caddy = {
     package = pkgs.caddy.withPlugins {

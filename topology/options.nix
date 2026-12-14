@@ -55,7 +55,7 @@ let
         };
       }) "The host's fixed LAN address, if it has one";
       domain = nullOpt types.str "Public domain whose apex and subdomains point at the host's public IP";
-      lanDomain = nullOpt types.str "Domain whose names the host's own DNS server resolves to lan.ip";
+      lanDomain = nullOpt types.str "Domain whose names the host's own DNS server resolves to wireguard.ip";
       wireguard = nullOpt (types.submodule {
         options = {
           ip = opt ipv4 "The host's address in wireguard.subnet";

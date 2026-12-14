@@ -28,7 +28,7 @@
         ip = "192.168.0.174"; # reserved in the router's DHCP settings
       };
       domain = "allenl.xyz"; # apex and every subdomain kept pointed at the home IP by cloudflare-ddns
-      lanDomain = "bb.lan"; # served by its dnsmasq (services/dns.nix), resolving to lan.ip
+      lanDomain = "bb.lan"; # served by its dnsmasq (services/dns.nix), resolving to wireguard.ip
       wireguard = {
         ip = "10.100.0.1";
         # `wg pubkey` of the host's wg_privkey (secrets/host/<host>/common.yaml); null until set
@@ -54,7 +54,7 @@
   };
 
   # one server; every other host with a wireguard address is a client of it (host/_modules/wireguard).
-  # Clients reach the server at its domain, and route the subnet and the server's lan.ip through the tunnel
+  # Clients reach the server at its domain, and route only the subnet through the tunnel
   wireguard = {
     server = "barrybenson";
     subnet = "10.100.0.0/24";
