@@ -1,6 +1,6 @@
 ## Network
 + Reserve barrybenson's IP (`hosts.barrybenson.lan.ip` in `topology/config.nix`) in the router's DHCP settings.
-+ Don't hand out barrybenson as a DNS server in the router's DHCP settings: its dnsmasq (`services/dns.nix`) only
++ Don't hand out barrybenson as a DNS server in the router's DHCP settings: its dnsmasq (`host/_modules/wireguard/dns.nix`) only
   answers WireGuard peers.
 + Forward UDP 51820 (WireGuard) on the router to barrybenson. Nothing else is forwarded: every service is only
   reachable over WireGuard.

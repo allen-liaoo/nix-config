@@ -35,6 +35,7 @@ in
     ];
   };
   systemd.services.caddy.networkNamespace = "caddy";
+  nixflix.caddy.domain = wireguard.domain; # make nixflix serve all its services on http://<service>.<wireguard.domain> (thru its caddy configs)
 
   # public only: the router forwards 443 to the host. Not masqueraded, so caddy sees real client addresses
   networking.namespaces.caddy.portForwards = lib.optionals public [

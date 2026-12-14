@@ -56,7 +56,7 @@
   # Clients reach the server at its domain, and route only the subnet through the tunnel
   wireguard = {
     server = "barrybenson";
-    domain = "bb.lan"; # served to peers by its dnsmasq (host/barrybenson/services/dns.nix), resolving to its wireguard.ip
+    domain = "bb.lan"; # served to peers by its dnsmasq (host/_modules/wireguard/dns.nix), resolving to its wireguard.ip
     subnet = "10.100.0.0/24";
     interface = "wg0";
     port = 51820; # the router forwards UDP 51820 to the server
