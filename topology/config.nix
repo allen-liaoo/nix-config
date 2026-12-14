@@ -19,7 +19,7 @@
     };
   };
 
-  # NixOS hosts (host/<name>/); every field is optional
+  # known hosts; every field is optional
   hosts = {
     barrybenson = {
       wifi = [ "home" ];
@@ -46,6 +46,11 @@
         publicKey = "yc7h4BJQtOntyn4Hfg14U8mqXuP0ZMnmi+0pitmc0SU=";
       };
     };
+
+		a16n.wireguard = {
+			ip = "10.100.0.3";
+			publicKey = "5/AHyalzOWBtCpzk/GFFa4n37FbOCTelaAUx7KHweUo=";
+		};
   };
 
   # one server; every other host with a wireguard address is a client of it (host/_modules/wireguard).
