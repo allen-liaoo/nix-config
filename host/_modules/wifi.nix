@@ -16,7 +16,7 @@
 # 802-11-wireless = wifi
 # 802-11-wireless-security = wifi-security
 # (nm setting key = .nmconnection key)
-# NOTE: trailing ":" is important in "list of ..." fields
+# NOTE: trailing ";" is important in "list of ..." fields
 let
   topo = config.aln.topology;
   networks = lib.genAttrs (topo.hosts.${topo.hostName}.wifi or [ ]) (n: topo.networks.${n}.wifi);
