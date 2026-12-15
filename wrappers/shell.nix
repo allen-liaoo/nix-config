@@ -36,9 +36,12 @@ in
         television
         tmux
         ;
+
       inherit nvimx;
+
       # coil.nvim's standalone cli from nvimx's coil plugin
       coil = nvimx.config.plugins.coil.cli.package;
+
       inherit (pkgs)
         bat
         fd
@@ -61,4 +64,34 @@ in
         };
     }
   ];
+
+  # plain packages have no fishIntegration, so declare theirs here
+  integrations = {
+    bat.shellAliases.cat = "bat";
+    just.abbreviations.js = "just";
+    nvimx.env = {
+      EDITOR = "nvim";
+      VISUAL = "nvim";
+    };
+    nvimx.shellAliases = {
+      v = "nvim";
+      vi = "nvim";
+      vim = "nvim";
+    };
+    # coil, then cd to its last directory on exit
+    coil.init = ''
+      function cl
+        set tmp (mktemp -t "coil-cwd.XXXXXX")
+        ${lib.getExe config.tools.coil.package} --cwd-file "$tmp" $argv
+        if read -z cwd < "$tmp"; and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
+          builtin cd -- "$cwd"
+        end
+        rm -f -- "$tmp"
+      end
+    '';
+    coil.shellAliases = {
+      c = "coil";
+    };
+    nix-your-shell.interactiveInit = "${lib.getExe config.tools.nix-your-shell.package} fish | source";
+  };
 }

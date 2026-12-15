@@ -82,33 +82,6 @@ in
       # tools that carry their own integration
       (lib.mapAttrs (_: t: lib.mkIf (t ? fishIntegration) t.fishIntegration) tools)
 
-      # plain packages have no fishIntegration, so declare theirs here
-      {
-        bat.shellAliases.cat = "bat";
-        just.abbreviations.js = "just";
-        nvimx.env = {
-          EDITOR = "nvim";
-          VISUAL = "nvim";
-        };
-        nvimx.shellAliases = {
-          v = "nvim";
-          vi = "nvim";
-          vim = "nvim";
-        };
-        # coil, then cd to its last directory on exit
-        coil.init = ''
-          function cl
-            set tmp (mktemp -t "coil-cwd.XXXXXX")
-            ${lib.getExe tools.coil} --cwd-file "$tmp" $argv
-            if read -z cwd < "$tmp"; and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
-              builtin cd -- "$cwd"
-            end
-            rm -f -- "$tmp"
-          end
-        '';
-        nix-your-shell.interactiveInit = "${lib.getExe tools.nix-your-shell} fish | source";
-      }
-
       # a tool set to null turns its integration off; integrations for programs
       # outside `tools` (e.g. ones from home-manager) stay on
       (lib.genAttrs (lib.attrNames config.tools) (n: {
