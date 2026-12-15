@@ -20,7 +20,8 @@ My NixOS and Home-Manager Configs
 | Video Player | [mpv](https://mpv.io/)[^](/home/_modules/app/mpv.nix) |
 
 
-**Self-Hosted** \*arr stack, Jellyfin services via [nixflix](https://github.com/kiriwalawren/nixflix) [⌃](host/barrybenson/services).
+**Self-Hosted** \*arr stack, Jellyfin services via [nixflix](https://github.com/kiriwalawren/nixflix) [⌃](host/barrybenson/services). 
+Each service is hardened (nixflix's default systemd hardening) and lives in its own network namespace (via [netns-nixos](https://github.com/allen-liaoo/netns-nixos)[^](host/_modules/netns.nix)).
 
 **Nix-Specific**
 - Secrets management via [sops-nix](https://github.com/Mic92/sops-nix) [⌃](host/_modules/sops.nix),[⌃](home/_modules/sops.nix).
@@ -62,6 +63,10 @@ This allows symlinking out of store files to work correctly, and sidesteps file 
 📝 Planning
 
 ## Details
+
+### Network Topology
+Inter-Host network topology is represented as a module under `topology/`, loaded into both NixOS and standalone HM modules (read only). 
+NixOS host's wifi, dns, and wireguard setup can be declartively configurd via the module.
 
 ### Secrets
 - Each NixOS host generates a ssh host key on initial install, which is used to derive the host age key (on boot). The age key is then used to decrypt host secrets. 
