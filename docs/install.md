@@ -10,10 +10,11 @@ Assuming that the host machine is booted with NixOS minimal ISO, and an admin ma
     b. (host) Set password on host with `passwd`  
     c. SSH in: `ssh nixos@<ip>`
 3. (host) Setup temporary git repository
-```
+```sh
 git clone --recurse-submodules https://github.com/allen-liaoo/nix-config.git
 cd nix-config
 nix-shell -p just
+# or: nix --extra-experimental-features "nix-command flakes" shell --inputs-from . nixpkgs#just
 ```
 
 #### Partition disks
@@ -42,13 +43,13 @@ age-keygen -o ~/tmp_key.txt
 
 ```
 To create a new secret file:
-```
+```sh
 # Enter dev shell which installs sops
 just dev 
 sops secrets/<path/to/secret/file>
 ```
    c. Update secret encryption and push changes
-```
+```sh
 just sops-rekey
 ```
 8. Copy hardware configuration to admin
@@ -56,7 +57,7 @@ just sops-rekey
 
 #### Install
 10. Install and reboot. Note that if using impermanence, second param shoud be true.
-```
+```sh
 just os-install <hostname> <impermanent>
 sudo reboot now
 ```
@@ -66,11 +67,11 @@ sudo reboot now
 After installing NixOS and rebooting, the users with passwords should be created. We just need to install their home manager modules.
 1. Clone repository
 2. Switch home manager (builds `homeConfigurations.<user>@<hostname>`)
-```
+```sh
 just hm-switch
 ```
 3. Switch repository to ssh (ssh keys to push to repo should automatically be detected)
-```
+```sh
 just repo-switch-ssh
 ```
 
@@ -84,7 +85,7 @@ just repo-switch-ssh
 
 #### xremap
 Need to have sudo priviledge, or user is in `input` group, uinput kernel module is loaded, and `input` group has `uaccess`
-```
+```sh
 sudo gpasswd -a YOUR_USER input
 echo 'KERNEL=="uinput", GROUP="input", TAG+="uaccess", MODE:="0660", OPTIONS+="static_node=uinput"' | sudo tee /etc/udev/rules.d/99-input.rules
 ```

@@ -17,8 +17,8 @@ All common operations go through `just` (see `justfile`). Run `just` with no arg
 
 ```sh
 # Apply configs (defaults: host=$(hostname -s), name=$(whoami)@$(hostname -s))
-just os-switch [host]        # nixos-rebuild switch
-just hm-switch [name]        # home-manager switch; name is <user>@<host>, or <user> for generic users
+just os-switch [host]        # nh os switch
+just hm-switch [name]        # nh home switch; name is <user>@<host>, or <user> for generic users
 
 # Build without applying (useful to verify a change compiles)
 just os-build [host]

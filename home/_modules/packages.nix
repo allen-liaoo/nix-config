@@ -4,7 +4,8 @@
 }:
 
 {
-  home.packages = [
-    pkgs.wl-clipboard
+  home.packages = with pkgs; [
+    nh
+    wl-clipboard
   ];
 }
