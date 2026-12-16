@@ -9,21 +9,21 @@ My NixOS, Home-Manager, and Wrapper Module Configs
 |---|---|
 | Shell | [Fish](https://fishshell.com)\*, [Starship](https://starship.rs)\* |
 | Editor | [Neovim](https://neovim.io) [(nvimx)](https://github.com/allen-liaoo/nvimx) |
-| WM | [Niri](https://niri-wm.github.io/niri/)[⌃](/home/_modules/de/niri) |
-| Desktop Shell | [Dux Modular Shell](https://duxlabs.dev/)[⌃](/home/_modules/de/dms) |
-| Theming | [Matugen](https://iniox.github.io/#matugen)[⌃](/home/_modules/matugen.nix) |
-| Terminal | [Kitty](https://sw.kovidgoyal.net/kitty/)[⌃](/home/_modules/app/kitty.nix), [tmux](https://tmux.app/)\* |
-| Launcher | [Vicinae](https://www.vicinae.com/)[⌃](/home/_modules/app/vicinae.nix) |
-| Browser | [Firefox](https://www.firefox.com)[⌃](#firefox-based-browsers) |
+| WM | [Niri](https://niri-wm.github.io/niri/) [⌃](/home/_modules/de/niri) |
+| Desktop Shell | [Dux Modular Shell](https://duxlabs.dev/) [⌃](/home/_modules/de/dms) |
+| Theming | [Matugen](https://iniox.github.io/#matugen) [⌃](/home/_modules/de/matugen.nix) |
+| Terminal | [Kitty](https://sw.kovidgoyal.net/kitty/) [⌃](/home/_modules/app/kitty.nix), [tmux](https://tmux.app/)\* |
+| Launcher | [Vicinae](https://www.vicinae.com/) [⌃](/home/_modules/app/vicinae.nix) |
+| Browser | [Firefox](https://www.firefox.com) [⌃](#firefox-based-browsers) |
 | File Manager | [Coil.nvim](https://github.com/allen-liaoo/coil.nvim)\* |
-| PDF Viewer | [Sioyek](https://sioyek.info/)[^](/home/_modules/app/sioyek.nix) |
-| Video Player | [mpv](https://mpv.io/)[^](/home/_modules/app/mpv.nix) |
+| PDF Viewer | [Sioyek](https://sioyek.info/) [⌃](/home/_modules/app/sioyek.nix) |
+| Video Player | [mpv](https://mpv.io/) [⌃](/home/_modules/app/mpv.nix) |
 
 
-**Portable Shell and its Utilities**, configured via [nix-wrapper-modules](https://nix-community.github.io/nix-wrapper-modules/)[^](wrappers/).
+**Portable Shell and its Utilities**, configured via [nix-wrapper-modules](https://nix-community.github.io/nix-wrapper-modules/) [⌃](wrappers/).
 
-**Self-Hosted** \*arr stack, Jellyfin services via [nixflix](https://github.com/kiriwalawren/nixflix) [⌃](host/barrybenson/services). 
-Each service is hardened (nixflix's default systemd hardening) and lives in its own network namespace (via [netns-nixos](https://github.com/allen-liaoo/netns-nixos)[^](host/_modules/netns.nix)).
+**Self-Hosted** \*arr stack, Jellyfin services via [nixflix](https://github.com/kiriwalawren/nixflix) [⌃](host/barrybenson/services/arr). 
+Each service is hardened (nixflix's default systemd hardening) and lives in its own network namespace (via [netns-nixos](https://github.com/allen-liaoo/netns-nixos) [⌃](host/_modules/netns.nix)).
 
 **Nix-Specific**
 - Secrets management via [sops-nix](https://github.com/Mic92/sops-nix) [⌃](host/_modules/sops.nix),[⌃](home/_modules/sops.nix).
@@ -72,8 +72,8 @@ This allows symlinking out of store files to work correctly, and sidesteps file 
 ## Details
 
 ### Network Topology
-Inter-Host network topology is represented as a module under `topology/`, loaded into both NixOS and standalone HM modules (read only). 
-NixOS host's wifi, dns, and wireguard setup can be declartively configurd via the module.
+Inter-Host network topology is represented as a module under [topology/](topology/), loaded into both NixOS and standalone HM modules (read only). 
+NixOS host's [wifi](host/_modules/wifi.nix), [dns](host/_modules/wireguard/dns.nix), and [wireguard](host/_modules/wireguard/default.nix) setup can be declartively configurd via the module.
 
 ### Secrets
 - Each NixOS host generates a ssh host key on initial install, which is used to derive the host age key (on boot). The age key is then used to decrypt host secrets. 
@@ -84,8 +84,8 @@ NixOS host's wifi, dns, and wireguard setup can be declartively configurd via th
 My firefox (HM) module configs can be applied to any firefox-based browser, such as `floorp`, `librewolf`, or even `glide` (from external flake). 
 For examples, see [firefox.nix](home/_modules/app/browser/firefox.nix) and [glide.nix](home/_modules/app/browser/_glide.nix).
 Both share these centralized configs: 
-- [firefox/config](home/_modules/app/browser/firefox/config) - Shared policies, settings, extensions, and my custom module configs
-- [firefox/mkModule](home/_modules/app/browser/firefox/mkModule) - My custom modules, which includes:
+- [firefox/config](home/_modules/app/browser/_firefox/config) - Shared policies, settings, extensions, and my custom module configs
+- [firefox/mkModule](home/_modules/app/browser/_firefox/mkModule) - My custom modules, which includes:
   - `pywalfox.nix`- for setting up [pywalfox](https://github.com/Frewacom/pywalfox) (colors and system theming) native messaging host and extension
   - `wavefox.nix` - for setting up [WaveFox](https://github.com/QNetITQ/WaveFox) (ui styling)
 
