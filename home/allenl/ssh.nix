@@ -19,7 +19,7 @@ in
       serverAliveInterval = 60;
       serverAliveCountMax = 10;
       RequestTTY = "yes";
-      RemoteCommand = "tmux attach";
+      RemoteCommand = "tmux attach-session || tmux new-session";
     };
     "*".identityFile = (map (key: config.sops.secrets."ssh_allenl_${key}".path) keys);
   };
