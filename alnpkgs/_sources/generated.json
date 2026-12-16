@@ -1,0 +1,59 @@
+{
+    "dux-cast": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "dux-cast",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "Conava",
+            "repo": "dux-cast",
+            "rev": "v0.2.1",
+            "sha256": "sha256-kzW6+kjkoSUq1tMTnmg8iHSZpd1kxJYYA0+FjROh0EA=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v0.2.1"
+    },
+    "mcp": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "mcp",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Jj37cAVAtybAk/DD4EP2at7Qcw0LUfBOsKPrkAVf5Js=",
+            "type": "url",
+            "url": "https://pypi.org/packages/source/m/mcp/mcp-1.8.0.tar.gz"
+        },
+        "version": "1.8.0"
+    },
+    "typst-mcp": {
+        "cargoLock": null,
+        "date": "2026-04-18",
+        "extract": null,
+        "name": "typst-mcp",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "johannesbrandenburger",
+            "repo": "typst-mcp",
+            "rev": "c9a1d897712540db5d7a4147f0d648504b4fc246",
+            "sha256": "sha256-9hvPdQZfYlHyJS8ACLnPG1n5Yxf6+tv6L0RokVVMXKY=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "c9a1d897712540db5d7a4147f0d648504b4fc246"
+    }
+}
