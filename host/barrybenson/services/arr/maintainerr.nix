@@ -143,6 +143,7 @@ in
     ];
   };
   systemd.services.maintainerr.networkNamespace = "maintainerr";
+  systemd.services.maintainerr-settings.after = [ "jellyfin.service" ]; # prevent race condition with jellyfin
 
   aln.impermanence.dirs = [ config.nixflix.maintainerr.dataDir ]; # part of nixflix.stateDir
 }
