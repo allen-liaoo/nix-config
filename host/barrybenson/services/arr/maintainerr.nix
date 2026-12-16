@@ -8,19 +8,26 @@ let
     viewedBy = [ 6 1 ]; # movies: usernames
     watchedEveryEpisode = [ 6 12 ]; # seasons: usernames
     favoritedBy = [ 6 39 ]; # movies
+    showFavoritedBy = [ 6 40 ]; # shows
     favoritedByInclParents = [ 6 41 ]; # seasons (show or season favorited)
-    lastPlayed = [ 6 47 ]; # including unfinished
-    newestEpisodeViewed = [ 6 13 ];
-    playAttempts = [ 6 30 ];
+    # latest play by anyone, including unfinished; for shows and seasons, of any episode
+    lastPlayed = [ 6 47 ];
+    # unused: view date of the highest-numbered finished episode (not the latest activity), missing until one is
+    # finished. Use lastPlayed
+    # newestEpisodeViewed = [ 6 13 ];
+    # unused: use lastPlayed none for "never played"
+    # playAttempts = [ 6 30 ];
   };
   seerr = {
     requestedBy = [ 3 0 ]; # usernames (for seasons: requests covering that season), [] if not requested
     isRequested = [ 3 6 ];
   };
-  radarr.remainingDiskGB = [ 1 23 ];
+  radarr.remainingDiskGB = [ 1 23 ]; # movies only
   sonarr = {
     showEnded = [ 2 7 ];
     latestSeason = [ 2 13 ];
+    monitored = [ 2 9 ]; # seasons: the season's own flag
+    remainingDiskGB = [ 2 28 ];
   };
 
   # Each section is evaluated left to right: an OR rule adds matching items, an AND rule drops the rest.
@@ -56,7 +63,16 @@ let
     action = "CONTAINS_ALL";
     inherit lastVal;
   };
+  exists.action = "EXISTS"; # lists: not empty
   none.action = "NOT_EXISTS";
+
+  # seasons that can go (joined to the result so far by `join`): not the latest season of a running show (its
+  # next episodes are still coming), or the show ended, or the season is unmonitored (e.g. "Abandoned shows")
+  seasonCandidates = join: [
+    (join sonarr.latestSeason (is false))
+    (orRule sonarr.showEnded (is true))
+    (orRule sonarr.monitored (is false))
+  ];
 
   # in the "Leaving soon" collection for n days before deletion
   group = g: g // { collection.deleteAfterDays = 7; };
@@ -70,8 +86,8 @@ in
 
     rules = map group [
       {
-        name = "Watched movies";
-        description = "Watched by everyone who requested it (or anyone, if not requested), not played in 30 days, on the server 60+ days; or not played by anyone in 180 days; not a favorite";
+        name = "Leaving Soon: Watched movies";
+        description = "Watched by everyone who requested it (or anyone, if not requested), not played in 7 days, on the server 14+ days; or not played by anyone in 30 days; not a favorite";
         library = "Movies";
         dataType = "movie";
         radarrServerName = "Radarr";
@@ -79,55 +95,102 @@ in
         rules =
           section 0 [
             (first seerr.isRequested (is false))
-            (orRule jellyfin.viewedBy (includesAllOf seerr.requestedBy))
-            (andRule jellyfin.dateAdded (olderThan 60))
-            (andRule jellyfin.lastPlayed (olderThan 30))
+            (andRule jellyfin.viewedBy exists) # finished by someone (lastPlayed counts unfinished)
+            (orRule jellyfin.viewedBy (includesAllOf seerr.requestedBy)) # [] (not requested) never matches
+            (andRule jellyfin.dateAdded (olderThan 14))
+            (andRule jellyfin.lastPlayed (olderThan 7))
             (andRule jellyfin.favoritedBy none)
           ]
           ++ section 1 [
-            (orRule jellyfin.lastPlayed (olderThan 180))
+            (orRule jellyfin.lastPlayed (olderThan 30))
             (andRule jellyfin.favoritedBy none)
           ];
       }
       {
-        name = "Watched seasons";
-        description = "Not the latest season of a running show, and: fully watched by everyone who requested it (or anyone, if not requested), not watched in 30 days, on the server 60+ days; or not watched by anyone in 180 days; not a favorite";
+        name = "Leaving Soon: Watched seasons";
+        description = "Not the latest season of a running show (unless unmonitored), and: fully watched by everyone who requested it (or anyone, if not requested), not played in 7 days, on the server 14+ days; or not played by anyone in 30 days; not a favorite";
         library = "Shows";
         dataType = "season";
         sonarrServerName = "Sonarr";
         arrAction = "UNMONITOR_DELETE_EXISTING"; # season unmonitored and its files deleted, the show stays
         rules =
-          section 0 [
-            (first sonarr.latestSeason (is false))
-            (orRule sonarr.showEnded (is true))
-          ]
+          section 0 (seasonCandidates first)
           ++ section 1 [
             (andRule seerr.isRequested (is false))
+            (andRule jellyfin.watchedEveryEpisode exists) # fully watched by someone
             (orRule jellyfin.watchedEveryEpisode (includesAllOf seerr.requestedBy))
-            (andRule jellyfin.dateAdded (olderThan 60))
-            (andRule jellyfin.newestEpisodeViewed (olderThan 30))
+            (andRule jellyfin.dateAdded (olderThan 14))
+            (andRule jellyfin.lastPlayed (olderThan 7))
             (andRule jellyfin.favoritedByInclParents none)
           ]
-          ++ section 2 [
-            (orRule sonarr.latestSeason (is false))
-            (orRule sonarr.showEnded (is true))
-            (andRule jellyfin.newestEpisodeViewed (olderThan 180))
-            (andRule jellyfin.favoritedByInclParents none)
-          ];
+          ++ section 2 (
+            seasonCandidates orRule
+            ++ [
+              (andRule jellyfin.lastPlayed (olderThan 30))
+              (andRule jellyfin.favoritedByInclParents none)
+            ]
+          );
       }
+      # Low space (less than 100 GB free): the first section is the disk check, the next ones join it with AND
       {
-        name = "Unwatched movies (low space)";
-        description = "Never played, on the server 180+ days, only while less than 100 GB is free";
+        name = "Leaving Soon: Unwatched movies (low space)";
+        description = "Only while less than 100 GB is free: never played and on the server 40+ days, or not played by anyone (even partly) in 14 days; not a favorite";
         library = "Movies";
         dataType = "movie";
         radarrServerName = "Radarr";
         arrAction = "DELETE";
-        rules = section 0 [
-          (first radarr.remainingDiskGB (number "SMALLER" 100))
-          (andRule jellyfin.dateAdded (olderThan 180))
-          (andRule jellyfin.playAttempts (number "EQUALS" 0))
-          (andRule jellyfin.favoritedBy none)
-        ];
+        rules =
+          section 0 [
+            (first radarr.remainingDiskGB (number "SMALLER" 100))
+          ]
+          ++ section 1 [
+            (andRule jellyfin.lastPlayed none) # never started...
+            (andRule jellyfin.dateAdded (olderThan 40)) # ...and here 40+ days
+            (orRule jellyfin.lastPlayed (olderThan 14)) # or abandoned
+            (andRule jellyfin.favoritedBy none)
+          ];
+      }
+      {
+        name = "Leaving Soon: Unwatched seasons (low space)";
+        description = "Only while less than 100 GB is free, not the latest season of a running show (unless unmonitored): never played and on the server 40+ days, or not played by anyone (even partly) in 14 days; not a favorite";
+        library = "Shows";
+        dataType = "season";
+        sonarrServerName = "Sonarr";
+        arrAction = "UNMONITOR_DELETE_EXISTING";
+        rules =
+          section 0 [
+            (first sonarr.remainingDiskGB (number "SMALLER" 100))
+          ]
+          ++ section 1 (seasonCandidates andRule)
+          ++ section 2 [
+            (andRule jellyfin.lastPlayed none)
+            (andRule jellyfin.dateAdded (olderThan 40))
+            (orRule jellyfin.lastPlayed (olderThan 14))
+            (andRule jellyfin.favoritedByInclParents none)
+          ];
+      }
+
+      # Stops Sonarr downloading shows nobody follows; their seasons' files are then left to the season groups
+      # above, which take unmonitored seasons too. A show someone is caught up on (waiting for new episodes) is
+      # kept, but one whose new season sat unwatched for 90 days goes: favorite a show to keep following it
+      {
+        name = "Leaving Soon: Abandoned shows";
+        description = "Running show nobody is caught up on, not played by anyone in 90 days (or never, on the server 90+ days); not a favorite. Unmonitored (no more downloads), files kept";
+        library = "Shows";
+        dataType = "show";
+        sonarrServerName = "Sonarr";
+        arrAction = "UNMONITOR";
+        rules =
+          section 0 [
+            (first sonarr.showEnded (is false)) # ended shows don't download anything new
+            (andRule jellyfin.dateAdded (olderThan 90))
+            (andRule jellyfin.watchedEveryEpisode none) # nobody has watched every episode
+            (andRule jellyfin.showFavoritedBy none)
+          ]
+          ++ section 1 [
+            (andRule jellyfin.lastPlayed none)
+            (orRule jellyfin.lastPlayed (olderThan 90))
+          ];
       }
     ];
   };
