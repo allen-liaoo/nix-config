@@ -1,14 +1,14 @@
 # Nix-Config
-My NixOS and Home-Manager Configs
+My NixOS, Home-Manager, and Wrapper Module Configs
 
 ![cover](assets/cover.png)
 
 ## Features
-**Standalone** home-manager modules (*: config is [external](#related)).
+**Standalone** home-manager modules (*: wrapper modules).
 | Feature | Component |
 |---|---|
 | Shell | [Fish](https://fishshell.com)\*, [Starship](https://starship.rs)\* |
-| Editor | [Neovim](https://neovim.io)\* |
+| Editor | [Neovim](https://neovim.io) [(nvimx)](https://github.com/allen-liaoo/nvimx) |
 | WM | [Niri](https://niri-wm.github.io/niri/)[⌃](/home/_modules/de/niri) |
 | Desktop Shell | [Dux Modular Shell](https://duxlabs.dev/)[⌃](/home/_modules/de/dms) |
 | Theming | [Matugen](https://iniox.github.io/#matugen)[⌃](/home/_modules/matugen.nix) |
@@ -19,6 +19,8 @@ My NixOS and Home-Manager Configs
 | PDF Viewer | [Sioyek](https://sioyek.info/)[^](/home/_modules/app/sioyek.nix) |
 | Video Player | [mpv](https://mpv.io/)[^](/home/_modules/app/mpv.nix) |
 
+
+**Portable Shell and its Utilities**, configured via [nix-wrapper-modules](https://nix-community.github.io/nix-wrapper-modules/)[^](wrappers/).
 
 **Self-Hosted** \*arr stack, Jellyfin services via [nixflix](https://github.com/kiriwalawren/nixflix) [⌃](host/barrybenson/services). 
 Each service is hardened (nixflix's default systemd hardening) and lives in its own network namespace (via [netns-nixos](https://github.com/allen-liaoo/netns-nixos)[^](host/_modules/netns.nix)).
@@ -36,6 +38,11 @@ home/
 host/
   _modules/ - modules for nixos
   <hostname>/ - nixos hosts
+pkgs/ - my packages
+topology/ - metadata of hosts, see below
+wrappers/
+  _modules/ - my modules for nix-wrapper-modules
+  * - wrapper configs
 secrets/ - sops-nix secrets
 shell.nix - devShells for the repo, including distinct neovim instances and dev env for home/ and host/
 ```
@@ -83,7 +90,3 @@ Both share these centralized configs:
   - `wavefox.nix` - for setting up [WaveFox](https://github.com/QNetITQ/WaveFox) (ui styling)
 
 The shared configs and custom modules are meant to be merged with firefox-based browser modules such as `programs.firefox`, `programs.librewolf`, etc.
-
-## Related
-- [nvimx](https://github.com/allen-liaoo/nvimx) - My modular Neovim distribution via NixVim.
-- [alnpkgs](https://github.com/allen-liaoo/alnpkgs) - My nix packages and wrapper modules (I use it to package my [shell](/home/_modules/shell/aln-shell.nix) and its dependencies).
