@@ -35,7 +35,6 @@ let
         font.save(os.environ["out"] + "/" + sys.argv[1] + ".woff2")
         ' NotoSansCJKtc-Regular # tc = taiwan glyphs, includes traditional and simplified
       '';
-
 in
 {
   options.aln.jellyfin = {
@@ -65,8 +64,12 @@ in
       apiKey._secret = config.sops.secrets.jellyfin_api_key.path;
       # created by the setup wizard on first start; hidden from the login screen (type the name)
       users.admin = {
+        mutable = false;
         password._secret = config.sops.secrets.jellyfin_admin_password.path;
-        policy.isAdministrator = true;
+        policy = {
+          isAdministrator = true;
+          enableRemoteAccess = false; # IMPORTANT: only allows connecting from localNetworkSubnets
+        };
       };
 
       # WireGuard peers through caddy (aln.netns), LAN clients directly at http://<self.lan.ip>:<port>
