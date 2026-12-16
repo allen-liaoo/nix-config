@@ -1,4 +1,9 @@
-{ config, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   ns = config.aln.netns.namespaces;
@@ -22,6 +27,34 @@ in
     ];
   };
   systemd.services.seerr.networkNamespace = "seerr";
+  systemd.services.seerr.after = [ "jellyfin.service" ]; # prevent race condition with jellyfin
+
+  # fail2ban: Seerr is reached only through caddy (no port forward into its namespace), so it needs "Enable
+  # Proxy Support" (settings.json network.trustProxy; nixflix has no option for it) to log X-Forwarded-For
+  # instead of caddy's address. Caddy overwrites any client-sent X-Forwarded-For, so it can't be spoofed.
+  # Set before every start: Seerr reads it only at startup. The file is missing until Seerr's first start.
+  # https://docs.seerr.dev/extending-seerr/fail2ban/
+  systemd.services.seerr.preStart = ''
+    f=${cfg.dataDir}/settings.json
+    if [ -f "$f" ]; then
+      ${lib.getExe pkgs.jq} '.network.trustProxy = true' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+    fi
+  '';
+  # failed sign-ins are logged at warn, debug is Seerr's default
+  systemd.services.seerr.environment.LOG_LEVEL = "info"; 
+  services.fail2ban.jails.seerr = {
+    # the journal has the console log, colorized: `[\e[33mwarn\e[39m]`
+    filter.Definition.failregex = ''\[(?:\x1b\[\d+m)?warn(?:\x1b\[\d+m)?\]\[(?:API|Auth)\]: Failed sign-in attempt.*"ip":"<HOST>"'';
+    settings = {
+      backend = "systemd";
+      journalmatch = "_SYSTEMD_UNIT=seerr.service";
+      maxretry = 3;
+      findtime = 43200; # 12h
+      bantime = 86400; # 24h
+      # clients reach caddy's namespace through the host's forward path (see the jellyfin jail)
+      action = "nftables-allports[name=seerr, chain=f2b-seerr, chain_hook=forward]";
+    };
+  };
 
   aln.impermanence.dirs = [ cfg.dataDir ]; # part of nixflix.stateDir
 

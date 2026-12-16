@@ -130,6 +130,24 @@ in
 
     hardware.graphics.enable = true;
 
+    # https://jellyfin.org/docs/general/post-install/networking/advanced/fail2ban
+    systemd.services.jellyfin.environment.JELLYFIN_Serilog__MinimumLevel__Default = "Information"; # logging level to info for fail2ban
+    services.fail2ban.jails.jellyfin = {
+      # Jellyfin sees real client addresses: address not masqueraded and caddy is a known proxy (X-Forwarded-For) to jellyfin
+      # failed logins log `(IP: 1.2.3.4)`; the docs' regex expects the address quoted, so the quotes are optional here
+      filter.Definition.failregex = ''Authentication request for .* has been denied \(IP: "?<ADDR>"?\)\.'';
+      settings = {
+        backend = "systemd"; # reads the journal instead of log files so no reload timer (for rotating log files) needed
+        journalmatch = "_SYSTEMD_UNIT=jellyfin.service";
+        maxretry = 3;
+        findtime = 43200; # 12h
+        bantime = 86400; # 24h
+        # clients reach Jellyfin (and caddy) in their namespaces through the host's forward path (DNAT), not
+        # input, which the default banaction hooks. Own chain: the default f2b-chain is already on the input hook
+        action = "nftables-allports[name=jellyfin, chain=f2b-jellyfin, chain_hook=forward]";
+      };
+    };
+
     aln.impermanence.dirs = [
       config.nixflix.jellyfin.dataDir # part of nixflix.stateDir
       # outside nixflix.stateDir (nixflix's default); artwork/metadata, slow to refetch
