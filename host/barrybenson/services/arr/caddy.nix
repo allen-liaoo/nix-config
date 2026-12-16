@@ -14,7 +14,7 @@ let
   inherit (self) domain;
   inherit (config.nixflix) jellyfin seerr;
   # true: also reachable from outside (forward TCP 443 on the router to self.lan.ip); false: WireGuard peers only
-  public = false;
+  public = true;
   publicNames = map (s: "${s.subdomain}.${domain}") [ jellyfin seerr ];
 in
 {
