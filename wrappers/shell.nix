@@ -33,7 +33,6 @@ in
         git
         lazygit
         starship
-        television
         tmux
         ;
 
