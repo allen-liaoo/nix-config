@@ -3,6 +3,7 @@
   lib,
   hostNames,
   homeEntries,
+  alnPkgs,
 }:
 system:
 (
@@ -28,7 +29,7 @@ system:
           nvimx.preset.configs.enable = true;
         };
 
-        nixvimPkg = inputs.alnpkgs.inputs.nvimx.makeNvimxWithModule system nvimxModule;
+        nixvimPkg = inputs.nvimx.makeNvimxWithModule system nvimxModule;
       in
       pkgs.mkShell {
         packages = [ nixvimPkg ];
@@ -60,13 +61,22 @@ system:
   nixosShells
   // homeShells
   // {
-    default = pkgs.mkShell {
+    secrets = pkgs.mkShell {
       packages = with pkgs; [
         age
         sops
         ssh-to-age
-        nvfetcher
       ];
+    };
+    shell = pkgs.mkShell {
+      # bundled tools on PATH
+      packages = with lib; pipe alnPkgs.hell.configuration.tools [
+        (mapAttrs (_: t: t.package))
+        (filterAttrs (_: p: p != null))
+        attrValues
+      ];
+      # only when interactive, so `nix develop -c <cmd>` still runs <cmd>
+      shellHook = "[[ $- == *i* ]] && exec ${lib.getExe alnPkgs.shell}";
     };
   }
 )

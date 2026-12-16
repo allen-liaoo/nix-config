@@ -72,7 +72,7 @@
                 config = if config.nixpkgs.config == null then { } else config.nixpkgs.config;
               });
               nur = pkgsOpt inputs.nur.legacyPackages.${system};
-              aln = pkgsOpt inputs.alnpkgs.packages.${system};
+              aln = pkgsOpt (pkgsPerSystem system);
             };
             inputs = lib.mkOption {
               type = lib.types.raw;
@@ -122,6 +122,34 @@
               }
             ];
         };
+
+      # all packages (including wrapeprs) shipped here
+      pkgsPerSystem = (
+        system:
+        let
+          pkgs = import inputs.nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          };
+          lib = pkgs.lib;
+          # fixpoint: packages can reference each other through alnPkgs
+          alnPkgs =
+            (import ./wrappers {
+              inherit
+                pkgs
+                lib
+                alnPkgs
+                inputs
+                ;
+              wrappers = inputs.wrappers;
+            })
+            // (import ./pkgs { inherit pkgs lib; })
+            // {
+              comma = inputs.nix-index-database.packages.${system}.comma-with-db;
+            };
+        in
+        alnPkgs
+      );
     in
     {
       nixosConfigurations = lib.genAttrs hostNames (
@@ -149,7 +177,28 @@
 
       homeConfigurations = homeEntries |> map (e: lib.nameValuePair e.name (mkHome e)) |> lib.listToAttrs;
 
-      devShells = forEachSystem (system: import ./shell.nix { inherit inputs lib hostNames homeEntries; } system);
+      packages = forEachSystem pkgsPerSystem;
+      apps = forEachSystem (
+        system:
+        (
+          lib.pipe system [
+            pkgsPerSystem
+            (lib.filterAttrs (_: p: p ? meta && p.meta ? mainProgram))
+            (lib.mapAttrs (
+              n: p: {
+                type = "app";
+                program = "${p}/bin/${p.meta.mainProgram}";
+              }
+            ))
+          ]
+        )
+      );
+
+      devShells = forEachSystem (system: 
+        import ./shell.nix {
+          inherit inputs lib hostNames homeEntries; 
+          alnPkgs = pkgsPerSystem system;
+        } system);
     };
 
   nixConfig = {
@@ -158,10 +207,6 @@
   };
 
   inputs = {
-    # also provides my nixvim config (alnpkgs.inputs.nvimx)
-    # dont set nixpkgs follows, nixvim tend to break
-    alnpkgs.url = "github:allen-liaoo/alnpkgs";
-
     dms = {
       url = "github:AvengeMedia/DankMaterialShell/stable";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -193,6 +238,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixflix = {
       url = "github:kiriwalawren/nixflix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -217,6 +267,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nvimx = {
+      url = "github:allen-liaoo/nvimx";
+    };
+
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -229,6 +283,11 @@
       url = "github:vicinaehq/extensions";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.vicinae.follows = "vicinae";
+    };
+
+    wrappers = {
+      url = "github:BirdeeHub/nix-wrapper-modules";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     xremap = {

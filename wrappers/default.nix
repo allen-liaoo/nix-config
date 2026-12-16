@@ -16,11 +16,11 @@ lib.pipe ./. [
     n: _:
     let
       wrapperName = lib.removeSuffix ".nix" n;
-      # upstream wrapper module if it exists, else our own in ../modules
+      # upstream wrapper module if it exists, else our own in ./_modules
       # (which, like upstream modules, imports its own base, e.g. wlib.modules.default)
       baseWrapper =
         wrappers.wrappers.${wrapperName}
-          or (wrappers.lib.evalModule ../modules/${wrapperName}.nix).config;
+          or (wrappers.lib.evalModule ./_modules/${wrapperName}.nix).config;
       # a wrapper file is a module, or `{ alnPkgs?, inputs? }: <module>` if it needs
       # other packages here or flake inputs; it gets only the args it names
       myWrapper =
@@ -39,7 +39,7 @@ lib.pipe ./. [
       value =
         (baseWrapper.apply {
           imports = [
-            ../modules/fish-integration.nix
+            ./_modules/fish-integration.nix
             myWrapper
           ];
         }).wrap
