@@ -17,6 +17,17 @@
       sha256 = "sha256-0Csi6WmyoGj7bXeo2Lrnwr0SCoV6c/niymtOp5DdiT4=";
     };
   };
+  dux-cast = {
+    pname = "dux-cast";
+    version = "v0.3.0";
+    src = fetchFromGitHub {
+      owner = "Conava";
+      repo = "dux-cast";
+      rev = "v0.3.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-lsPSWADE8roWUPTzm5gy/6NbKFSDCqo4ng5LYI5i4BY=";
+    };
+  };
   matugen-themes = {
     pname = "matugen-themes";
     version = "81dbb64821cd1716371a7590bfab245c0af0d19a";
@@ -31,6 +42,14 @@
       sha256 = "sha256-0xNvqqEJh633lzbjrvqH3vvz32DfTEY6/XCAtDejOwg=";
     };
     date = "2026-11-01";
+  };
+  mcp = {
+    pname = "mcp";
+    version = "1.8.0";
+    src = fetchurl {
+      url = "https://pypi.org/packages/source/m/mcp/mcp-1.8.0.tar.gz";
+      sha256 = "sha256-Jj37cAVAtybAk/DD4EP2at7Qcw0LUfBOsKPrkAVf5Js=";
+    };
   };
   meiamsubtitles = {
     pname = "meiamsubtitles";
@@ -48,16 +67,16 @@
   };
   raycast-extensions = {
     pname = "raycast-extensions";
-    version = "199de6cbe20c76908f730c3443856de3889aac3f";
+    version = "3423431838764853c3116649be1e068a1cc270db";
     src = fetchFromGitHub {
       owner = "raycast";
       repo = "extensions";
-      rev = "199de6cbe20c76908f730c3443856de3889aac3f";
+      rev = "3423431838764853c3116649be1e068a1cc270db";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ "/extensions/gif-search" "/extensions/unicode-symbols" ];
-      sha256 = "sha256-dP9aqPF5XVH4R4DyCaUTFou87ZwI5y63jNsw0FKoZbg=";
+      sha256 = "sha256-yD//mB7hjdagM70OG79sCcHGn0dnPcnFJ98kH0wTqO4=";
     };
   };
   subsync-sidecar = {
@@ -81,6 +100,18 @@
       url = "https://github.com/Marnalas/jellyfin-subsync/releases/download/v4.1.1.3/SubsyncStarter_4.1.1.3.zip";
       sha256 = "sha256-vHWe90OlOSQtaF3hP4crhDl/6FXU06Oy647cijcJjho=";
     };
+  };
+  typst-mcp = {
+    pname = "typst-mcp";
+    version = "c9a1d897712540db5d7a4147f0d648504b4fc246";
+    src = fetchFromGitHub {
+      owner = "johannesbrandenburger";
+      repo = "typst-mcp";
+      rev = "c9a1d897712540db5d7a4147f0d648504b4fc246";
+      fetchSubmodules = false;
+      sha256 = "sha256-9hvPdQZfYlHyJS8ACLnPG1n5Yxf6+tv6L0RokVVMXKY=";
+    };
+    date = "2026-04-18";
   };
   wavefox = {
     pname = "wavefox";

@@ -51,3 +51,17 @@ git.sparseCheckout = ["/subsync-sidecar"]
 [caddy-dns-cloudflare]
 src.cmd = "git ls-remote --tags --refs https://github.com/caddy-dns/cloudflare | cut -d/ -f3 | sort -V | tail -1"
 fetch.github = "caddy-dns/cloudflare"
+
+# vendorHash in pkgs/dux-cast.nix is not managed here: if the build fails after an update, copy the new hash
+[dux-cast]
+src.github_tag = "Conava/dux-cast"
+fetch.github = "Conava/dux-cast"
+
+# pinned for typst-mcp (nixpkgs has 2.x); bump by editing src.manual
+[mcp]
+src.manual = "1.8.0"
+fetch.pypi = "mcp"
+
+[typst-mcp]
+src.git = "https://github.com/johannesbrandenburger/typst-mcp"
+fetch.github = "johannesbrandenburger/typst-mcp"
