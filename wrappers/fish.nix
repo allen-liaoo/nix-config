@@ -20,6 +20,16 @@
     function fish_command_not_found; end
 
     fish_default_key_bindings
+
+    # Alt+h/l/s and Alt+arrows taken by terminal multiplexer; have them on Alt+Shift
+    bind alt-H __fish_man_page
+    bind alt-L __fish_list_current_token
+    bind alt-S 'for cmd in sudo doas please run0; if command -q $cmd; fish_commandline_prepend $cmd; break; end; end'
+    bind alt-shift-left prevd-or-backward-word
+    bind alt-shift-right nextd-or-forward-word
+    bind alt-shift-up history-token-search-backward
+    bind alt-shift-down history-token-search-forward
+
     set fish_cursor_default block
     set fish_cursor_insert block blink
 
