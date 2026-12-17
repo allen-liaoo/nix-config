@@ -57,7 +57,7 @@
       # pass modified keys (e.g. C-S-h) through to apps as CSI u instead of collapsing them to C-h
       set -s extended-keys on
       set -s extended-keys-format csi-u
-      set -as terminal-features ',*alacritty*:extkeys'
+      set -as terminal-features ',*kitty*:extkeys'
 
       set -g prefix None
 
@@ -136,7 +136,7 @@
       bind -n -N "Last window" \
         M-Tab last-window
       bind -n -N "Move window before window N" \
-        M-m command-prompt -p "move before window:" { move-window -b -t ":=%%" }
+        M-m command-prompt -p "move before window:" { move-window -b -t "%%" }
       bind -n -N "Rename window" \
         M-, command-prompt -I "#W" { rename-window -- "%%" }
       bind -n -N "Window picker" \
@@ -214,6 +214,10 @@
       # sensible's prefix R reloads ~/.tmux.conf; reload the packaged config instead
       bind -n -N "Reload config" \
         M-R source-file ${config.constructFiles.generatedConfig.path} \; display "Reloaded tmux config (immutable)"
+
+      # unnamed (all-digit) sessions are killed once nothing is attached; renaming one aren't
+      set-hook -g session-created 'set -F destroy-unattached "#{?#{s/[0-9]//:session_name},off,on}"'
+      set-hook -g session-renamed 'set -F destroy-unattached "#{?#{s/[0-9]//:session_name},off,on}"'
     '';
 
     configAfter =
