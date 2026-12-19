@@ -80,6 +80,10 @@ in
         localNetworkSubnets = [
           topo.wireguard.subnet
           lanSubnet
+          # without this, seerr is treated as remote and one cannot 
+          # login as admin on seerr (even lan version of seerr)
+          # however, one will be able to login as admin to seerr on its public (remote) page
+          "${ns.seerr.address}/32"
         ];
         autoDiscovery = false; # broadcasts don't reach the namespace
         # address sent to clients (otherwise the namespace address); first matching entry wins
@@ -148,6 +152,9 @@ in
         # clients reach Jellyfin (and caddy) in their namespaces through the host's forward path (DNAT), not
         # input, which the default banaction hooks. Own chain: the default f2b-chain is already on the input hook
         action = "nftables-allports[name=jellyfin, chain=f2b-jellyfin, chain_hook=forward]";
+        # Seerr signs its users in against Jellyfin, so their failed logins come from Seerr's address; banning
+        # it cuts Seerr off from Jellyfin. The seerr jail bans the real client instead. Replaces DEFAULT's list
+        ignoreip = "${config.services.fail2ban.jails.DEFAULT.settings.ignoreip} ${ns.seerr.address}";
       };
     };
 

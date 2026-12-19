@@ -44,7 +44,13 @@ in
   systemd.services.seerr.environment.LOG_LEVEL = "info"; 
   services.fail2ban.jails.seerr = {
     # the journal has the console log, colorized: `[\e[33mwarn\e[39m]`
-    filter.Definition.failregex = ''\[(?:\x1b\[\d+m)?warn(?:\x1b\[\d+m)?\]\[(?:API|Auth)\]: Failed sign-in attempt.*"ip":"<HOST>"'';
+    # Jellyfin rejecting a sign-in with 403 (account disabled, e.g. locked out after failed logins, or remote
+    # access disabled, e.g. admin) isn't logged as a failed sign-in, only as the Jellyfin API error: guessing
+    # those accounts' passwords would otherwise go unnoticed
+    filter.Definition.failregex = lib.concatStringsSep "\n    " [
+      ''\[(?:\x1b\[\d+m)?warn(?:\x1b\[\d+m)?\]\[(?:API|Auth)\]: Failed sign-in attempt.*"ip":"<HOST>"''
+      ''\[(?:\x1b\[\d+m)?error(?:\x1b\[\d+m)?\]\[Jellyfin API\]: Something went wrong while authenticating with the Jellyfin server: Request failed with status code 403 .*"ip":"<HOST>"''
+    ];
     settings = {
       backend = "systemd";
       journalmatch = "_SYSTEMD_UNIT=seerr.service";
