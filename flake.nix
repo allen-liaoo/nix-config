@@ -1,13 +1,7 @@
 {
   description = "allen-liaoo's NixOS, Home Manager, and Wrapper Modules Configuration";
 
-  outputs = { self, ... }@args:
-    let
-      inputs = (import ./.tack) {
-        overrides = args.tackOverrides or { };
-        flakeInputs = args;
-      };
-    in import ./. { inherit inputs; };
+  outputs = _: import ./. { };
 
   nixConfig = {
     extra-substituters = [ "https://vicinae.cachix.org" ];

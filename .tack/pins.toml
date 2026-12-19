@@ -41,12 +41,14 @@ follows.home-manager = "home-manager"
 
 [inputs.netns-nixos]
 url = "github:allen-liaoo/netns-nixos"
+frozen = "0c7afaaec36b2dfb5a613f4b2c936bda9df10047"
 
 [inputs.nix-index-database]
 url = "github:nix-community/nix-index-database"
 
 [inputs.nixflix]
 url = "github:kiriwalawren/nixflix"
+exclude_follow = [ "treefmt-nix" ]
 
 [inputs.nixos-hardware]
 url = "github:NixOS/nixos-hardware/master"
@@ -75,7 +77,7 @@ exclude_follow = [ "nixpkgs" ]
 url = "github:vicinaehq/extensions"
 follows.vicinae = "vicinae"
 
-[inputs.wrappers]
+[inputs.nix-wrapper-modules]
 url = "github:BirdeeHub/nix-wrapper-modules"
 
 [inputs.xremap]
