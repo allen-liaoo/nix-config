@@ -522,11 +522,11 @@
         "winresize": "winresize"
       },
       "locked": {
-        "lastModified": 1796929812,
-        "narHash": "sha256-vckBYshPzotWjLl79e/4Ls4sVp0UnUygO4ecuB8G51c=",
+        "lastModified": 1797531143,
+        "narHash": "sha256-ffgiMZkuSIczWxRTMU1oSs4NYlUIfu/rT3y/SgvR9Ks=",
         "owner": "allen-liaoo",
         "repo": "nvimx",
-        "rev": "3b3d14c70a65c8295ed4914192bf882768a7694e",
+        "rev": "43a57ea9a495ee43b0893536ff8733716fcee833",
         "type": "github"
       },
       "original": {
