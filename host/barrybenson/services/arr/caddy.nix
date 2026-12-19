@@ -45,17 +45,7 @@ in
     }
   ];
 
-  # WireGuard peers: ports 80 and 443 at the host's own addresses (where *.<wireguard.domain> and publicNames point)
-  networking.nftables.tables.caddy-wireguard = {
-    family = "ip";
-    content = ''
-      chain pre {
-        type nat hook prerouting priority dstnat; policy accept;
-        iifname "${wireguard.interface}" fib daddr type local tcp dport { 80, 443 } dnat to ${ns.caddy.address}
-      }
-    '';
-  };
-
+  # Add public virtual hosts (jellyfin, seerr): https://<subdomain>.<public_domain>
   services.caddy.virtualHosts = lib.mkMerge [
     # one wildcard certificate (hostnames stay out of CT logs), by DNS-01 through Cloudflare: no inbound port
     (lib.mkIf (domain != null) {
@@ -88,6 +78,17 @@ in
       '';
     }
   ];
+
+  # WireGuard peers: ports 80 and 443 at the host's own addresses (where *.<wireguard.domain> and publicNames point)
+  networking.nftables.tables.caddy-wireguard = {
+    family = "ip";
+    content = ''
+      chain pre {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "${wireguard.interface}" fib daddr type local tcp dport { 80, 443 } dnat to ${ns.caddy.address}
+      }
+    '';
+  };
 
   # WireGuard peers (the only dnsmasq clients) reach the public names over the tunnel
   services.dnsmasq.settings.address = lib.mkIf (domain != null) (map (n: "/${n}/${self.wireguard.ip}") publicNames);
