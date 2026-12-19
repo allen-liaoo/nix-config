@@ -1,9 +1,12 @@
 {
-  description = "NixOS Multi-Host & Multi-User Configuration";
+  description = "allen-liaoo's NixOS, Home Manager, and Wrapper Modules Configuration";
 
-  outputs =
-    inputs:
+  outputs = { self, ... }@args:
     let
+      inputs = (import ./.tack) {
+        overrides = args.tackOverrides or { };
+        flakeInputs = args;
+      };
       lib = inputs.nixpkgs.lib;
       forEachSystem = lib.genAttrs [
         "x86_64-linux"
@@ -141,7 +144,7 @@
                 alnPkgs
                 inputs
                 ;
-              wrappers = inputs.wrappers;
+              wrappers = inputs.nix-wrapper-modules;
             })
             // (import ./pkgs { inherit pkgs lib; })
             // {
@@ -207,92 +210,46 @@
   };
 
   inputs = {
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    # make flake inputs overridable by downstream flakes
+    empty = {
+      url = "file:///dev/null"; # no fetching
+      flake = false;
     };
 
-    dms-plugin-registry = {
-      url = "github:AvengeMedia/dms-plugin-registry";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    dms.follows = "empty";
 
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    dms-plugin-registry.follows = "empty";
 
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    disko.follows = "empty";
 
-    impermanence = {
-      url = "github:nix-community/impermanence";
-      inputs.nixpkgs.follows = "home-manager"; # dependency not needed for use
-      inputs.home-manager.follows = "nixpkgs";
-    };
+    home-manager.follows = "empty";
 
-    netns-nixos = {
-      url = "github:allen-liaoo/netns-nixos";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    impermanence.follows = "empty";
 
-    nix-index-database = {
-      url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    netns-nixos.follows = "empty";
 
-    nixflix = {
-      url = "github:kiriwalawren/nixflix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nix-index-database.follows = "empty";
 
-    nixos-hardware = {
-      url = "github:NixOS/nixos-hardware/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixflix.follows = "empty";
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixos-hardware.follows = "empty";
 
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.follows = "empty";
 
-    # nix-minecraft = {
-    #   url = "github:Infinidoge/nix-minecraft";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    nixpkgs-unstable.follows = "empty";
 
-    nur = {
-      url = "github:nix-community/NUR";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nur.follows = "empty";
 
-    nvimx = {
-      url = "github:allen-liaoo/nvimx";
-    };
+    nvimx.follows = "empty";
 
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    sops-nix.follows = "empty";
 
-    # dont set nixpkgs.follows or cachix cache misses
-    vicinae.url = "github:vicinaehq/vicinae";
+    vicinae.follows = "empty";
 
-    vicinae-extensions = {
-      url = "github:vicinaehq/extensions";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.vicinae.follows = "vicinae";
-    };
+    vicinae-extensions.follows = "empty";
 
-    wrappers = {
-      url = "github:BirdeeHub/nix-wrapper-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nix-wrapper-modules.follows = "empty";
 
-    xremap = {
-      url = "github:xremap/nix-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    xremap.follows = "empty";
   };
 }
