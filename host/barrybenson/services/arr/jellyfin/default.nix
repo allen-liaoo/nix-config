@@ -146,9 +146,9 @@ in
       settings = {
         backend = "systemd"; # reads the journal instead of log files so no reload timer (for rotating log files) needed
         journalmatch = "_SYSTEMD_UNIT=jellyfin.service";
-        maxretry = 3;
-        findtime = 43200; # 12h
-        bantime = 86400; # 24h
+        maxretry = 5;
+        findtime = 900; # 15min
+        bantime = 3600; # 1h
         # clients reach Jellyfin (and caddy) in their namespaces through the host's forward path (DNAT), not
         # input, which the default banaction hooks. Own chain: the default f2b-chain is already on the input hook
         action = "nftables-allports[name=jellyfin, chain=f2b-jellyfin, chain_hook=forward]";

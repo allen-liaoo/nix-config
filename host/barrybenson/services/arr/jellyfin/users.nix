@@ -1,20 +1,31 @@
 # To add a new user, add
-# username = {
-#   mutable = true;
+# username = userConfig {
 #   password = "generated_password";
 # };
 # Then nixos-switch to create the user
-# make this modification: password = "PLACEHOLDER";
-# then the change is safe to commit (password won't be changed on nixos-switch besides the initial switch
+# only commit after removing the generated password (fallsback to placeholder, which won't be applied)
+{
+  lib,
+  ...
+}:
+
+let 
+  userConfig = override: lib.mkMerge [
+    {
+      mutable = false;
+      password = "PLACEHOLDER";
+      policy = {
+        enableSubtitleManagement = true;
+        loginAttemptsBeforeLockout = 10; # null: no limit
+      };
+    }
+    override
+  ];
+in
 {
   nixflix.jellyfin.users = {
-    atina = {
-      mutable = true;
-      password = "PLACEHOLDER";
-    };
-    jim = {
-      mutable = true;
-      password = "PLACEHOLDER";
-    };
+    atina = userConfig { };
+    jim = userConfig { };
+    kenny = userConfig { };
   };
 }

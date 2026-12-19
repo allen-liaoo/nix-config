@@ -15,6 +15,18 @@ in
     enable = true;
     apiKey._secret = config.sops.secrets.seerr_api_key.path;
     bindAddress = ns.seerr.address;
+    settings = {
+      users = {
+        defaultPermissions = 160; # auto approved non-4K request
+        localLogin = false;
+        defaultQuotas = {
+          movie.quotaDays = 7; # reset every n days
+          movie.quotaLimit = 7;
+          tv.quotaDays = 7;
+          tv.quotaLimit = 3;
+        };
+      };
+    };
   };
 
   aln.netns.namespaces.seerr = {
@@ -54,9 +66,9 @@ in
     settings = {
       backend = "systemd";
       journalmatch = "_SYSTEMD_UNIT=seerr.service";
-      maxretry = 3;
-      findtime = 43200; # 12h
-      bantime = 86400; # 24h
+      maxretry = 5;
+      findtime = 900; # 15min
+      bantime = 3600; # 1h
       # clients reach caddy's namespace through the host's forward path (see the jellyfin jail)
       action = "nftables-allports[name=seerr, chain=f2b-seerr, chain_hook=forward]";
     };
