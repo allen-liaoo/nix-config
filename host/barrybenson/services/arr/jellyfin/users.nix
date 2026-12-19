@@ -12,5 +12,9 @@
       mutable = true;
       password = "PLACEHOLDER";
     };
+    jim = {
+      mutable = true;
+      password = "PLACEHOLDER";
+    };
   };
 }
