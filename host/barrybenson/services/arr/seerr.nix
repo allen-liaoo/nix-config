@@ -37,6 +37,8 @@ in
     };
   };
 
+  nixflix.notif.webpush.seerr.enable = true;
+
   aln.netns.namespaces.seerr = {
     id = 3;
     tcpPorts = [ cfg.port ];
