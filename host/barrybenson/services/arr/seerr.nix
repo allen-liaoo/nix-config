@@ -27,6 +27,14 @@ in
         };
       };
     };
+
+    # see recyclarr.nix
+    radarr = lib.mkOptionDefault { # in submodule, so doesn't merge if not in same priority
+      "Radarr".activeProfileName = "WEB 1080p";
+    };
+    sonarr = lib.mkOptionDefault {
+      "Sonarr".activeProfileName = "WEB-1080p";
+    };
   };
 
   aln.netns.namespaces.seerr = {
