@@ -13,7 +13,7 @@ let
   userConfig = override: lib.mkMerge [
     {
       mutable = false;
-      password = "PLACEHOLDER";
+      password = lib.mkDefault "PLACEHOLDER";
       policy = {
         enableSubtitleManagement = true;
         loginAttemptsBeforeLockout = 10; # null: no limit
@@ -25,6 +25,7 @@ in
 {
   nixflix.jellyfin.users = {
     atina = userConfig { };
+    isali = userConfig { };
     jim = userConfig { };
     kenny = userConfig { };
   };
