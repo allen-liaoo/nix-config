@@ -31,7 +31,7 @@ let
   subtitles = {
     subtitleDownloadLanguages = [
       "eng"
-      "chi"
+      "zho" # chinese
     ];
     # automatic downloads take the first result of the first fetcher that finds any 
     # Assrt first: its first result is reliably right for Chinese (English falls through to subbuzz)
