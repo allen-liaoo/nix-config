@@ -1,0 +1,87 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+[tack]
+type = "flake"
+fetch_mode = "eval"
+recomposable = true
+
+# all_follow maps input names to the top-level pin they follow
+# opt out per-input with exclude_follow
+[all_follow]
+nixpkgs = "nixpkgs"
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+
+[inputs.disko]
+url = "github:nix-community/disko"
+
+[inputs.dms]
+url = "github:AvengeMedia/DankMaterialShell/stable"
+follows.nixpkgs = "nixpkgs-unstable"
+
+[inputs.dms-plugin-registry]
+url = "github:AvengeMedia/dms-plugin-registry"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager/release-26.11"
+
+[inputs.impermanence]
+url = "github:nix-community/impermanence"
+follows.home-manager = "home-manager"
+
+[inputs.netns-nixos]
+url = "github:allen-liaoo/netns-nixos"
+frozen = "0c7afaaec36b2dfb5a613f4b2c936bda9df10047"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"
+
+[inputs.nixflix]
+url = "github:kiriwalawren/nixflix"
+exclude_follow = [ "treefmt-nix" ]
+
+[inputs.nixos-hardware]
+url = "github:NixOS/nixos-hardware/master"
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-26.11"
+
+[inputs.nixpkgs-unstable]
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+
+[inputs.nur]
+url = "github:nix-community/NUR"
+
+[inputs.nvimx]
+url = "github:allen-liaoo/nvimx"
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"
+
+[inputs.vicinae]
+url = "github:vicinaehq/vicinae"
+# dont set follows.nixpkgs or cachix cache misses
+exclude_follow = [ "nixpkgs" ]
+
+[inputs.vicinae-extensions]
+url = "github:vicinaehq/extensions"
+follows.vicinae = "vicinae"
+
+[inputs.nix-wrapper-modules]
+url = "github:BirdeeHub/nix-wrapper-modules"
+
+[inputs.xremap]
+url = "github:xremap/nix-flake"
+
+[inputs.xremap.follows]
+nixpkgs = "nixpkgs"
