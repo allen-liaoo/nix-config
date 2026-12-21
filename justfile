@@ -19,6 +19,9 @@ nh := pinned_shell + " nixpkgs#nh -c nh"
 default:
     @just --list
 
+bazarr:
+    sudo rm /tmp/bazarr -rf && sudo systemctl stop bazarr && git add . && just os-switch
+
 # Switch a NixOS config
 [group("update")]
 os-switch host=current_hostname:
