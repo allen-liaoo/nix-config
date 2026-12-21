@@ -61,26 +61,36 @@
 
       set -g prefix None
 
-      bind -n -N "Pane left (or previous window)" \
+      bind -n -N "Window left" \
+        M-H previous-window
+      bind -n -N "Pane (or window) left" \
         M-h if -F "#{pane_at_left}" previous-window "select-pane -L"
       bind -n -N "Pane down" \
         M-j select-pane -D
       bind -n -N "Pane up" \
         M-k select-pane -U
-      bind -n -N "Pane right (or next window)" \
+      bind -n -N "Pane (or window) right" \
         M-l if -F "#{pane_at_right}" next-window "select-pane -R"
-      bind -n -N "Pane left (or previous window)" \
+      bind -n -N "Window right" \
+        M-L next-window
+      bind -n -N "Pane (or window) left" \
         M-Left if -F "#{pane_at_left}" previous-window "select-pane -L"
+      bind -n -N "Window left" \
+        M-S-Left previous-window
       bind -n -N "Pane down" \
         M-Down select-pane -D
       bind -n -N "Pane up" \
         M-Up select-pane -U
       bind -n -N "Pane right (or next window)" \
         M-Right if -F "#{pane_at_right}" next-window "select-pane -R"
+      bind -n -N "Window right" \
+        M-S-Right next-window
       bind -n -N "Split vertically" \
-        'M-\' split-window -h -c "#{pane_current_path}"
+        'M-\' split-window -h -c "#{pane_current_path}" \; \
+        select-layout even-horizontal
       bind -n -N "Split horizontally" \
-        M-- split-window -v -c "#{pane_current_path}"
+        M-- split-window -v -c "#{pane_current_path}" \; \
+        select-layout even-vertical
 
       # Alt+</> (above) shift the window one slot left/right when at the edge; Alt+m inserts it before window N
       # `run -C` expands #{pane_id}: without -s, swap-pane would
@@ -154,7 +164,7 @@
       bind -n -N "Next session" \
         'M-)' switch-client -n
       bind -n -N "Rename session" \
-        'M-$' command-prompt -I "#S" { rename-session -- "%%" }
+        'M-.' command-prompt -I "#S" { rename-session -- "%%" }
       bind -n -N "Detach" \
         M-q detach-client
 
