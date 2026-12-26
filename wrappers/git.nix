@@ -8,6 +8,10 @@
     };
     push.autoSetupRemote = true;
     core.attributesFile = config.constructFiles.gitattributes.path;
+    diff.tool = "nvim_difftool";
+    difftool."nvim_difftool".cmd = ''
+      nvim -d "$LOCAL" "$REMOTE"
+    '';
   };
 
   constructFiles.gitattributes = {
