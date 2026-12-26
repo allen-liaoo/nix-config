@@ -91,7 +91,8 @@ in
         library = "Movies";
         dataType = "movie";
         radarrServerName = "Radarr";
-        arrAction = "DELETE"; # removed from Radarr and the Seerr request cleared, so it can be requested again
+        arrAction = "DELETE"; # Delete Radarr record, files, surrounding folder
+        collection.overlayEnabled = true;
         rules =
           section 0 [
             (first seerr.isRequested (is false))
@@ -112,7 +113,9 @@ in
         library = "Shows";
         dataType = "season";
         sonarrServerName = "Sonarr";
-        arrAction = "UNMONITOR_DELETE_EXISTING"; # season unmonitored and its files deleted, the show stays
+        arrAction = "DELETE_SHOW_IF_EMPTY"; # Sonarr: unmonitor season, remove show when empty; episode files deleted; surrounding folder deleted (see cleanupLeftoverFolders)
+        cleanupLeftoverFolders = true;
+        collection.overlayEnabled = true;
         rules =
           section 0 (seasonCandidates first)
           ++ section 1 [
@@ -156,7 +159,7 @@ in
         library = "Shows";
         dataType = "season";
         sonarrServerName = "Sonarr";
-        arrAction = "UNMONITOR_DELETE_EXISTING";
+        arrAction = "DELETE_SHOW_IF_EMPTY";
         rules =
           section 0 [
             (first sonarr.remainingDiskGB (number "SMALLER" 100))
@@ -206,7 +209,7 @@ in
     ];
   };
   systemd.services.maintainerr.networkNamespace = "maintainerr";
-  systemd.services.maintainerr-settings.after = [ "jellyfin.service" ]; # prevent race condition with jellyfin
+  systemd.services.maintainerr-setup.after = [ "jellyfin.service" ]; # prevent race condition with jellyfin
 
   aln.impermanence.dirs = [ config.nixflix.maintainerr.dataDir ]; # part of nixflix.stateDir
 }
