@@ -35,11 +35,6 @@ sops-rekey:
     cd {{dir}}/secrets && {{pinned_shell}} nixpkgs#sops -c \
     find . -type f \( -name "*.yaml" -o -name "*.json" -o -name "*.env" \) -exec sops updatekeys {} \;
 
-# Update nvfetcher sources (nvfetcher.toml -> _sources/); pass e.g. `-f wavefox` to update only matching ones
-[group("update")]
-update-sources *args:
-    cd {{dir}} && {{pinned_shell}} nixpkgs#nvfetcher -c nvfetcher {{args}}
-
 # Run nix command with experimental features enabled
 [group("utility")]
 nix +cmd:

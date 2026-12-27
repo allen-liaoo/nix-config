@@ -1,8 +1,8 @@
 {
   buildGoModule,
-  callPackage,
   lib,
   makeWrapper,
+  inputs,
 
   glib,
   gst_all_1,
@@ -12,7 +12,6 @@
 }:
 
 let
-  source = (callPackage ../_sources/generated.nix { }).dux-cast;
   # dlopen'd through purego, so they never show up as linked libraries
   gstLibs = [
     glib
@@ -29,10 +28,11 @@ let
   ];
 in
 buildGoModule (finalAttrs: {
-  inherit (source) pname src;
-  version = lib.removePrefix "v" source.version;
+  pname = "dux-cast";
+  inherit (inputs._meta.dux-cast) version;
+  src = inputs.dux-cast;
 
-  # not managed by nvfetcher: update when the build reports a mismatch after `just update-sources`
+  # not managed by tack: update when the build reports a mismatch after `tack update dux-cast`
   vendorHash = "sha256-JdnJBwV2DHo/1EZ5v6bxC1JK/5PUIZeRmjroMnZrQoQ=";
 
   env.CGO_ENABLED = 0;

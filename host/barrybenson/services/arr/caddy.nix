@@ -95,8 +95,8 @@ in
 
   services.caddy = {
     package = pkgs.caddy.withPlugins {
-      # version: nvfetcher (caddy-dns-cloudflare). After a bump, set hash from the mismatch error of a build
-      plugins = [ "github.com/caddy-dns/cloudflare@${config.aln.sources.caddy-dns-cloudflare.version}" ];
+      # version: tack (caddy-dns-cloudflare). After a bump, set hash from the mismatch error of a build
+      plugins = [ "github.com/caddy-dns/cloudflare@${config.aln.inputs._meta.caddy-dns-cloudflare.tag}" ];
       hash = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
     };
     environmentFile = config.sops.templates."caddy.env".path;

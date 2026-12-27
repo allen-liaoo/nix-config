@@ -1,10 +1,15 @@
 {
   "$declared": {
+    "caddy-dns-cloudflare": "git+https://github.com/caddy-dns/cloudflare",
     "disko": "git+https://github.com/nix-community/disko",
     "dms": "git+https://github.com/AvengeMedia/DankMaterialShell?ref=stable",
     "dms-plugin-registry": "git+https://github.com/AvengeMedia/dms-plugin-registry",
+    "dux-cast": "git+https://github.com/Conava/dux-cast",
     "home-manager": "git+https://github.com/nix-community/home-manager?ref=release-26.11",
     "impermanence": "git+https://github.com/nix-community/impermanence",
+    "matugen-themes": "git+https://github.com/InioX/matugen-themes",
+    "mcp": "https://files.pythonhosted.org/packages/source/m/mcp/mcp-1.8.0.tar.gz",
+    "meiamsubtitles": "git+https://github.com/91270/MeiamSubtitles.Release",
     "netns-nixos": "git+https://github.com/allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047",
     "nix-index-database": "git+https://github.com/nix-community/nix-index-database",
     "nix-wrapper-modules": "git+https://github.com/BirdeeHub/nix-wrapper-modules",
@@ -15,9 +20,23 @@
     "nur": "git+https://github.com/nix-community/NUR",
     "nvimx": "git+https://github.com/allen-liaoo/nvimx",
     "sops-nix": "git+https://github.com/Mic92/sops-nix",
+    "subsync-sidecar": "git+https://github.com/Marnalas/jellyfin-subsync",
+    "subsync-starter": "https://github.com/Marnalas/jellyfin-subsync/releases/download/{tag}/SubsyncStarter_{version}.zip",
+    "typst-mcp": "git+https://github.com/johannesbrandenburger/typst-mcp",
     "vicinae": "git+https://github.com/vicinaehq/vicinae",
     "vicinae-extensions": "git+https://github.com/vicinaehq/extensions",
+    "wavefox": "git+https://github.com/QNetITQ/WaveFox",
     "xremap": "git+https://github.com/xremap/nix-flake"
+  },
+  "caddy-dns-cloudflare": {
+    "type": "git",
+    "url": "https://github.com/caddy-dns/cloudflare",
+    "ref": "refs/tags/v0.2.4",
+    "rev": "a8737d095ad5a48ca031cea6ab704057dbc2d250",
+    "narHash": "sha256-0Csi6WmyoGj7bXeo2Lrnwr0SCoV6c/niymtOp5DdiT4=",
+    "lastModified": 1774293134,
+    "tag": "v0.2.4",
+    "version": "0.2.4"
   },
   "disko": {
     "type": "git",
@@ -43,6 +62,16 @@
     "narHash": "sha256-dvMikwkTGnmuTYHDBvmWyPM0Ro30xC30KAjQBWm+/Ok=",
     "lastModified": 1797595493
   },
+  "dux-cast": {
+    "type": "git",
+    "url": "https://github.com/Conava/dux-cast",
+    "ref": "refs/tags/v0.3.0",
+    "rev": "d15c201f12c7fec62944208e718bbf10a4fa9770",
+    "narHash": "sha256-lsPSWADE8roWUPTzm5gy/6NbKFSDCqo4ng5LYI5i4BY=",
+    "lastModified": 1797198891,
+    "tag": "v0.3.0",
+    "version": "0.3.0"
+  },
   "home-manager": {
     "type": "git",
     "url": "https://github.com/nix-community/home-manager",
@@ -58,6 +87,28 @@
     "rev": "2d2055b71d42671d37737ca52deb45851d4ed51b",
     "narHash": "sha256-lKaNbpmwVoKm6Red1AC3L2KWmRzlu0KhtDoz3nF4Xxk=",
     "lastModified": 1797613556
+  },
+  "matugen-themes": {
+    "type": "git",
+    "url": "https://github.com/InioX/matugen-themes",
+    "ref": "HEAD",
+    "rev": "81dbb64821cd1716371a7590bfab245c0af0d19a",
+    "narHash": "sha256-gknya2uOq1YaHNWhLGQ8rwpQ+OF8ia/UXFufOfIF5bI=",
+    "lastModified": 1793551880
+  },
+  "mcp": {
+    "type": "fixed",
+    "url": "https://files.pythonhosted.org/packages/ff/97/0a3e08559557b0ac5799f9fb535fbe5a4e4dcdd66ce9d32e7a74b4d0534d/mcp-1.8.0.tar.gz",
+    "sha256": "sha256-Jj37cAVAtybAk/DD4EP2at7Qcw0LUfBOsKPrkAVf5Js=",
+    "unpack": "file"
+  },
+  "meiamsubtitles": {
+    "type": "git",
+    "url": "https://github.com/91270/MeiamSubtitles.Release",
+    "ref": "HEAD",
+    "rev": "33a2ffe54f4a799e9502d8ca811f07ce259d35fe",
+    "narHash": "sha256-7vzXzBoTf0Ij+vhRQgbtzLTzN09xxdpNK7ba41Tc6aY=",
+    "lastModified": 1789546714
   },
   "netns-nixos": {
     "type": "git",
@@ -137,6 +188,32 @@
     "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
     "lastModified": 1796436265
   },
+  "subsync-sidecar": {
+    "type": "git",
+    "url": "https://github.com/Marnalas/jellyfin-subsync",
+    "ref": "refs/tags/v4.1.1.3",
+    "rev": "663aeeb39f02b60c5d86ff93c2effb2551abb84f",
+    "narHash": "sha256-sVEg0yBq8gRUfJP3nivQ+7onFwZXR0GJe1tX4UALZ9Y=",
+    "lastModified": 1789931819,
+    "tag": "v4.1.1.3",
+    "version": "4.1.1.3"
+  },
+  "subsync-starter": {
+    "type": "fixed",
+    "url": "https://github.com/Marnalas/jellyfin-subsync/releases/download/v4.1.1.3/SubsyncStarter_4.1.1.3.zip",
+    "sha256": "sha256-vHWe90OlOSQtaF3hP4crhDl/6FXU06Oy647cijcJjho=",
+    "unpack": "file",
+    "tag": "v4.1.1.3",
+    "version": "4.1.1.3"
+  },
+  "typst-mcp": {
+    "type": "git",
+    "url": "https://github.com/johannesbrandenburger/typst-mcp",
+    "ref": "HEAD",
+    "rev": "c9a1d897712540db5d7a4147f0d648504b4fc246",
+    "narHash": "sha256-9hvPdQZfYlHyJS8ACLnPG1n5Yxf6+tv6L0RokVVMXKY=",
+    "lastModified": 1776495034
+  },
   "vicinae": {
     "type": "git",
     "url": "https://github.com/vicinaehq/vicinae",
@@ -152,6 +229,16 @@
     "rev": "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632",
     "narHash": "sha256-//dogaU02IhMXFgFOcyUfucN7O1zWzxvYGZbwUK7HjI=",
     "lastModified": 1796845064
+  },
+  "wavefox": {
+    "type": "git",
+    "url": "https://github.com/QNetITQ/WaveFox",
+    "ref": "refs/tags/v1.99.153",
+    "rev": "cdb4d9ce857c3fe8e34c0958849216b76fd912c5",
+    "narHash": "sha256-J2W74ZHT6Rum/qiGlfQT1xzxG8imQfO6MMSS13DayXc=",
+    "lastModified": 1783160327,
+    "tag": "v1.99.153",
+    "version": "153"
   },
   "xremap": {
     "type": "git",

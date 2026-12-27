@@ -10,8 +10,8 @@ let
   sopsFile = config.aln.lib.relToRoot "secrets/host/barrybenson/nixflix.yaml";
 
   # latest version is the first in its stable manifest
-  meiam = config.aln.sources.meiamsubtitles;
-  meiamManifest = lib.importJSON meiam.extract."Plugin/manifest-stable.json";
+  meiam = config.aln.inputs.meiamsubtitles;
+  meiamManifest = lib.importJSON "${meiam}/Plugin/manifest-stable.json"; # fetched at eval, so no IFD
   meiamPlugin =
     name:
     pkgs.stdenvNoCC.mkDerivation rec {
@@ -21,7 +21,7 @@ let
           versions = (lib.findFirst (p: p.name == "Jellyfin.${pname}") null meiamManifest).versions;
         in
         (lib.head versions).version;
-      src = "${meiam.src}/Plugin/Jellyfin.${pname}_${version}.zip";
+      src = "${meiam}/Plugin/Jellyfin.${pname}_${version}.zip";
       nativeBuildInputs = [ pkgs.unzip ];
       unpackPhase = "unzip -q $src -d $out";
       dontInstall = true;

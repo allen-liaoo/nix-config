@@ -1,7 +1,7 @@
 {
   buildPythonApplication,
-  callPackage,
   lib,
+  inputs,
   setuptools,
 
   typst,
@@ -17,7 +17,10 @@ lib.warnIf (typst.version != typst-docs.version)
 
   (
     buildPythonApplication {
-      inherit ((callPackage ../../_sources/generated.nix { }).typst-mcp) pname version src;
+      pname = "typst-mcp";
+      # untagged: tracks the latest commit
+      version = "0-unstable-${lib.substring 0 7 inputs._meta.typst-mcp.rev}";
+      src = inputs.typst-mcp;
       pyproject = true;
 
       build-system = [ setuptools ];

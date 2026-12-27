@@ -77,14 +77,8 @@ lib.fix (self:
           };
           inputs = lib.mkOption {
             type = lib.types.raw;
-            # drop tack's non-input attrs (__functor, _meta, _patched)
-            default = lib.filterAttrs (name: _: !lib.hasPrefix "_" name) inputs;
-            readOnly = true;
-          };
-          # nvfetcher-managed sources (nvfetcher.toml -> _sources/), e.g. aln.sources.<name>.src
-          sources = lib.mkOption {
-            type = lib.types.raw;
-            default = pkgs.callPackage ./_sources/generated.nix { };
+            # drop tack's non-input attrs (__functor, _patched), but keep _meta: each pin's lock metadata
+            default = lib.filterAttrs (name: _: name == "_meta" || !lib.hasPrefix "_" name) inputs;
             readOnly = true;
           };
         };
@@ -145,7 +139,7 @@ lib.fix (self:
               ;
             wrappers = inputs.nix-wrapper-modules;
           })
-          // (import ./pkgs { inherit pkgs lib; })
+          // (import ./pkgs { inherit pkgs lib inputs; })
           // {
             comma = inputs.nix-index-database.packages.${system}.comma-with-db;
           };

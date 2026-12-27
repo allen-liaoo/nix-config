@@ -10,10 +10,12 @@ let
 
   # nixflix's own SubsyncStarter package is 1.0.0.0, too old, so packaging here
   # Its zip's meta.json is `null`, so it gets one like nixflix writes for its packages
-  subsync = config.aln.sources.subsync-starter;
+  subsync = config.aln.inputs.subsync-starter;
+  subsyncVersion = config.aln.inputs._meta.subsync-starter.version;
   subsyncPlugin = pkgs.stdenvNoCC.mkDerivation {
     pname = "SubsyncStarter"; # also the plugin dir name (<pname>_<version>)
-    inherit (subsync) version src;
+    version = subsyncVersion;
+    src = subsync;
     nativeBuildInputs = [ pkgs.unzip ];
     unpackPhase = "unzip -q $src -d $out";
     installPhase = "cp ${
@@ -23,7 +25,7 @@ let
             (lib.importJSON "${config.aln.inputs.nixflix}/modules/jellyfin/plugins/plugins.json").SubsyncStarter
           // {
             name = "SubsyncStarter";
-            inherit (subsync) version;
+            version = subsyncVersion;
             targetAbi = "12.0.0.0"; # all 4.x releases, per its release manifest
             autoUpdate = false;
           }
@@ -59,7 +61,7 @@ in
   # ffsubsync behind HTTP, for the SubsyncStarter plugin
   systemd.services.jellyfin-subsync-sidecar =
     let
-      sidecar = config.aln.sources.subsync-sidecar;
+      sidecar = config.aln.inputs.subsync-sidecar;
       python = pkgs.python3.withPackages (p: [
         p.fastapi
         p.uvicorn
@@ -89,7 +91,7 @@ in
           "uvicorn"
           "app:app"
           "--app-dir"
-          "${sidecar.src}/subsync-sidecar"
+          "${sidecar}/subsync-sidecar"
           "--host"
           sidecarHost
           "--port"
