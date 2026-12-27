@@ -7,7 +7,7 @@
 {
   networking.hostName = config.aln.host.name;
 
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = (with pkgs; [
     curl
     dig # in: dnsutils or bind
     git
@@ -26,7 +26,11 @@
     unzip
     util-linux
     zip
-  ];
+  ]) ++ (with config.aln.pkgs.unstable; [
+    nh
+    rom
+    tack
+  ]);
 
   security.sudo.extraConfig = ''
     Defaults pwfeedback # typed password visible as asterisks

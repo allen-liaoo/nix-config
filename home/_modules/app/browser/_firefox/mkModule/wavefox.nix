@@ -11,7 +11,7 @@
 
 let
   cfg = lib.attrByPath modulePath { } config;
-  wavefox = config.aln.sources.wavefox.src;
+  wavefox = config.aln.sources.wavefox;
   wavefoxModule =
     { config, ... }:
     {

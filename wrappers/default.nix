@@ -3,11 +3,11 @@
   pkgs, # instantiated with system
   lib,
   alnPkgs, # final package set; only passed to wrappers whose file asks for it
-  inputs, # flake inputs; likewise
+  sources, # tack pins (see default.nix); likewise
 }:
 
 let
-  outerArgs = { inherit alnPkgs inputs; };
+  outerArgs = { inherit alnPkgs sources; };
 in
 lib.pipe ./. [
   builtins.readDir
@@ -21,8 +21,8 @@ lib.pipe ./. [
       baseWrapper =
         wrappers.wrappers.${wrapperName}
           or (wrappers.lib.evalModule ./_modules/${wrapperName}.nix).config;
-      # a wrapper file is a module, or `{ alnPkgs?, inputs? }: <module>` if it needs
-      # other packages here or flake inputs; it gets only the args it names
+      # a wrapper file is a module, or `{ alnPkgs?, sources? }: <module>` if it needs
+      # other packages here or tack pins; it gets only the args it names
       myWrapper =
         let
           f = import ./${n};

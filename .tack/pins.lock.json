@@ -1,0 +1,251 @@
+{
+  "$declared": {
+    "caddy-dns-cloudflare": "git+https://github.com/caddy-dns/cloudflare",
+    "disko": "git+https://github.com/nix-community/disko",
+    "dms": "git+https://github.com/AvengeMedia/DankMaterialShell?ref=stable",
+    "dms-plugin-registry": "git+https://github.com/AvengeMedia/dms-plugin-registry",
+    "dux-cast": "git+https://github.com/Conava/dux-cast",
+    "home-manager": "git+https://github.com/nix-community/home-manager?ref=release-26.11",
+    "impermanence": "git+https://github.com/nix-community/impermanence",
+    "matugen-themes": "git+https://github.com/InioX/matugen-themes",
+    "mcp": "https://files.pythonhosted.org/packages/source/m/mcp/mcp-1.8.0.tar.gz",
+    "meiamsubtitles": "git+https://github.com/91270/MeiamSubtitles.Release",
+    "netns-nixos": "git+https://github.com/allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047",
+    "nix-index-database": "git+https://github.com/nix-community/nix-index-database",
+    "nix-wrapper-modules": "git+https://github.com/BirdeeHub/nix-wrapper-modules",
+    "nixflix": "git+https://github.com/kiriwalawren/nixflix",
+    "nixos-hardware": "git+https://github.com/NixOS/nixos-hardware?ref=master",
+    "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz",
+    "nixpkgs-unstable": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz",
+    "nur": "git+https://github.com/nix-community/NUR",
+    "nvimx": "git+https://github.com/allen-liaoo/nvimx",
+    "sops-nix": "git+https://github.com/Mic92/sops-nix",
+    "subsync-sidecar": "git+https://github.com/Marnalas/jellyfin-subsync",
+    "subsync-starter": "https://github.com/Marnalas/jellyfin-subsync/releases/download/{tag}/SubsyncStarter_{version}.zip",
+    "typst-mcp": "git+https://github.com/johannesbrandenburger/typst-mcp",
+    "vicinae": "git+https://github.com/vicinaehq/vicinae",
+    "vicinae-extensions": "git+https://github.com/vicinaehq/extensions",
+    "wavefox": "git+https://github.com/QNetITQ/WaveFox",
+    "xremap": "git+https://github.com/xremap/nix-flake"
+  },
+  "caddy-dns-cloudflare": {
+    "type": "git",
+    "url": "https://github.com/caddy-dns/cloudflare",
+    "ref": "refs/tags/v0.2.4",
+    "rev": "a8737d095ad5a48ca031cea6ab704057dbc2d250",
+    "narHash": "sha256-0Csi6WmyoGj7bXeo2Lrnwr0SCoV6c/niymtOp5DdiT4=",
+    "lastModified": 1774293134,
+    "tag": "v0.2.4",
+    "version": "0.2.4"
+  },
+  "disko": {
+    "type": "git",
+    "url": "https://github.com/nix-community/disko",
+    "ref": "HEAD",
+    "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+    "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+    "lastModified": 1796026689
+  },
+  "dms": {
+    "type": "git",
+    "url": "https://github.com/AvengeMedia/DankMaterialShell",
+    "ref": "stable",
+    "rev": "43255a46ea01e9d0de1fe8ce9897c0d71566b2a8",
+    "narHash": "sha256-D8Ps69xp345EKBDqgznn5kDeb2UEOtNX5+wChMKGBDo=",
+    "lastModified": 1794152448
+  },
+  "dms-plugin-registry": {
+    "type": "git",
+    "url": "https://github.com/AvengeMedia/dms-plugin-registry",
+    "ref": "HEAD",
+    "rev": "b571c89336c097ba3686ab20ae184a687facdaac",
+    "narHash": "sha256-vuesyxVCj2hn9/qxAVUVIRx4dv00sw+Ni0P/PMsVb3k=",
+    "lastModified": 1796279052
+  },
+  "dux-cast": {
+    "type": "git",
+    "url": "https://github.com/Conava/dux-cast",
+    "ref": "refs/tags/v0.3.0",
+    "rev": "d15c201f12c7fec62944208e718bbf10a4fa9770",
+    "narHash": "sha256-lsPSWADE8roWUPTzm5gy/6NbKFSDCqo4ng5LYI5i4BY=",
+    "lastModified": 1797198891,
+    "tag": "v0.3.0",
+    "version": "0.3.0"
+  },
+  "home-manager": {
+    "type": "git",
+    "url": "https://github.com/nix-community/home-manager",
+    "ref": "release-26.11",
+    "rev": "475da2fb56cd614867ca5609822d0423463df245",
+    "narHash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=",
+    "lastModified": 1796067365
+  },
+  "impermanence": {
+    "type": "git",
+    "url": "https://github.com/nix-community/impermanence",
+    "ref": "HEAD",
+    "rev": "fa627f4c8b8e92f58f58a73d99ee4e1304e64eb2",
+    "narHash": "sha256-s0TeXWG5Ci75Y/Hzon0Z7NrN/fG773Rc54/z6oPFszQ=",
+    "lastModified": 1792739756
+  },
+  "matugen-themes": {
+    "type": "git",
+    "url": "https://github.com/InioX/matugen-themes",
+    "ref": "HEAD",
+    "rev": "81dbb64821cd1716371a7590bfab245c0af0d19a",
+    "narHash": "sha256-gknya2uOq1YaHNWhLGQ8rwpQ+OF8ia/UXFufOfIF5bI=",
+    "lastModified": 1793551880
+  },
+  "mcp": {
+    "type": "fixed",
+    "url": "https://files.pythonhosted.org/packages/ff/97/0a3e08559557b0ac5799f9fb535fbe5a4e4dcdd66ce9d32e7a74b4d0534d/mcp-1.8.0.tar.gz",
+    "sha256": "sha256-Jj37cAVAtybAk/DD4EP2at7Qcw0LUfBOsKPrkAVf5Js=",
+    "unpack": "file"
+  },
+  "meiamsubtitles": {
+    "type": "git",
+    "url": "https://github.com/91270/MeiamSubtitles.Release",
+    "ref": "HEAD",
+    "rev": "33a2ffe54f4a799e9502d8ca811f07ce259d35fe",
+    "narHash": "sha256-7vzXzBoTf0Ij+vhRQgbtzLTzN09xxdpNK7ba41Tc6aY=",
+    "lastModified": 1789546714
+  },
+  "netns-nixos": {
+    "type": "git",
+    "url": "https://github.com/allen-liaoo/netns-nixos",
+    "ref": "HEAD",
+    "rev": "0c7afaaec36b2dfb5a613f4b2c936bda9df10047",
+    "narHash": "sha256-v5KqZsVsFZsKLaX02IZrgJNzJe/553o8s9WvK9bruKk=",
+    "lastModified": 1797432636
+  },
+  "nix-index-database": {
+    "type": "git",
+    "url": "https://github.com/nix-community/nix-index-database",
+    "ref": "HEAD",
+    "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
+    "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
+    "lastModified": 1797180189
+  },
+  "nix-wrapper-modules": {
+    "type": "git",
+    "url": "https://github.com/BirdeeHub/nix-wrapper-modules",
+    "ref": "HEAD",
+    "rev": "fc3e6579bb446e6bbdc8f0f11aea149e350fe8f6",
+    "narHash": "sha256-jWY3qgeVmPD37M263jTyQ5uQy+YU4+sWy8lB3MHtqfI=",
+    "lastModified": 1797338853
+  },
+  "nixflix": {
+    "type": "git",
+    "url": "https://github.com/kiriwalawren/nixflix",
+    "ref": "HEAD",
+    "rev": "05aa925f1cd3a9c9002abc188eb7f44d2307fbb9",
+    "narHash": "sha256-l2zndiaHobttl0wGB1sCx3O7uvLbTy26fYff8TH4pss=",
+    "lastModified": 1797918632
+  },
+  "nixos-hardware": {
+    "type": "git",
+    "url": "https://github.com/NixOS/nixos-hardware",
+    "ref": "master",
+    "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+    "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+    "lastModified": 1796139414
+  },
+  "nixpkgs": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.838.ddb397fda8b2/nixexprs.tar.xz",
+    "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
+    "narHash": "sha256-KeofS8xUvYMTxGo4ueBKQJrxXKbece2h7bXmiAOL+Dw=",
+    "lastModified": 1796208495
+  },
+  "nixpkgs-unstable": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133810.478c8314389e/nixexprs.tar.xz",
+    "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+    "narHash": "sha256-Nk+eBvdls+yiU9jMbA5oNgWcqnMhd3heBx+e1hha4UI=",
+    "lastModified": 1796090349
+  },
+  "nur": {
+    "type": "git",
+    "url": "https://github.com/nix-community/NUR",
+    "ref": "HEAD",
+    "rev": "7ff832f390204044c3cb28b77314de7897b35fcb",
+    "narHash": "sha256-QJfuAL7UfTn5fcqW9poG2EUt24B9uTG25CRgSbsuxWo=",
+    "lastModified": 1796316435
+  },
+  "nvimx": {
+    "type": "git",
+    "url": "https://github.com/allen-liaoo/nvimx",
+    "ref": "HEAD",
+    "rev": "43a57ea9a495ee43b0893536ff8733716fcee833",
+    "narHash": "sha256-ffgiMZkuSIczWxRTMU1oSs4NYlUIfu/rT3y/SgvR9Ks=",
+    "lastModified": 1797531143
+  },
+  "sops-nix": {
+    "type": "git",
+    "url": "https://github.com/Mic92/sops-nix",
+    "ref": "HEAD",
+    "rev": "d797e27c9d03344ffafabb8552549441517b04df",
+    "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+    "lastModified": 1796303628
+  },
+  "subsync-sidecar": {
+    "type": "git",
+    "url": "https://github.com/Marnalas/jellyfin-subsync",
+    "ref": "refs/tags/v4.1.1.3",
+    "rev": "663aeeb39f02b60c5d86ff93c2effb2551abb84f",
+    "narHash": "sha256-sVEg0yBq8gRUfJP3nivQ+7onFwZXR0GJe1tX4UALZ9Y=",
+    "lastModified": 1789931819,
+    "tag": "v4.1.1.3",
+    "version": "4.1.1.3"
+  },
+  "subsync-starter": {
+    "type": "fixed",
+    "url": "https://github.com/Marnalas/jellyfin-subsync/releases/download/v4.1.1.3/SubsyncStarter_4.1.1.3.zip",
+    "sha256": "sha256-vHWe90OlOSQtaF3hP4crhDl/6FXU06Oy647cijcJjho=",
+    "unpack": "file",
+    "tag": "v4.1.1.3",
+    "version": "4.1.1.3"
+  },
+  "typst-mcp": {
+    "type": "git",
+    "url": "https://github.com/johannesbrandenburger/typst-mcp",
+    "ref": "HEAD",
+    "rev": "c9a1d897712540db5d7a4147f0d648504b4fc246",
+    "narHash": "sha256-9hvPdQZfYlHyJS8ACLnPG1n5Yxf6+tv6L0RokVVMXKY=",
+    "lastModified": 1776495034
+  },
+  "vicinae": {
+    "type": "git",
+    "url": "https://github.com/vicinaehq/vicinae",
+    "ref": "HEAD",
+    "rev": "ff0a1db48bb809abc696432a4f052da7a1a8ddb7",
+    "narHash": "sha256-m3Bi+rk2IS0zSBxDXeLNTumaYJKDU7aPNL3ab3TPiWc=",
+    "lastModified": 1796189561
+  },
+  "vicinae-extensions": {
+    "type": "git",
+    "url": "https://github.com/vicinaehq/extensions",
+    "ref": "HEAD",
+    "rev": "85282aa0fee6a3b8563db89f1874833c9e33e231",
+    "narHash": "sha256-XMuPu1ycx4aXiBuxwabMSAMYGhimZaEvfkPSf0GgneY=",
+    "lastModified": 1795217763
+  },
+  "wavefox": {
+    "type": "git",
+    "url": "https://github.com/QNetITQ/WaveFox",
+    "ref": "refs/tags/v1.99.153",
+    "rev": "cdb4d9ce857c3fe8e34c0958849216b76fd912c5",
+    "narHash": "sha256-J2W74ZHT6Rum/qiGlfQT1xzxG8imQfO6MMSS13DayXc=",
+    "lastModified": 1783160327,
+    "tag": "v1.99.153",
+    "version": "153"
+  },
+  "xremap": {
+    "type": "git",
+    "url": "https://github.com/xremap/nix-flake",
+    "ref": "HEAD",
+    "rev": "0c48328034c0a6527a0e385555629b65c7db7a8b",
+    "narHash": "sha256-7nqo6Y3hc9J38O/7xzOTq+vnZnoVKVMf16TyDBq72wE=",
+    "lastModified": 1794244210
+  }
+}

@@ -11,19 +11,21 @@ let
   # nixflix's own SubsyncStarter package is 1.0.0.0, too old, so packaging here
   # Its zip's meta.json is `null`, so it gets one like nixflix writes for its packages
   subsync = config.aln.sources.subsync-starter;
+  subsyncVersion = config.aln.sources._meta.subsync-starter.version;
   subsyncPlugin = pkgs.stdenvNoCC.mkDerivation {
     pname = "SubsyncStarter"; # also the plugin dir name (<pname>_<version>)
-    inherit (subsync) version src;
+    version = subsyncVersion;
+    src = subsync;
     nativeBuildInputs = [ pkgs.unzip ];
     unpackPhase = "unzip -q $src -d $out";
     installPhase = "cp ${
       pkgs.writeText "SubsyncStarter-meta.json" (
         builtins.toJSON (
           lib.getAttrs [ "category" "description" "guid" "overview" "owner" ]
-            (lib.importJSON "${config.aln.inputs.nixflix}/modules/jellyfin/plugins/plugins.json").SubsyncStarter
+            (lib.importJSON "${config.aln.sources.nixflix}/modules/jellyfin/plugins/plugins.json").SubsyncStarter
           // {
             name = "SubsyncStarter";
-            inherit (subsync) version;
+            version = subsyncVersion;
             targetAbi = "12.0.0.0"; # all 4.x releases, per its release manifest
             autoUpdate = false;
           }
@@ -89,7 +91,7 @@ in
           "uvicorn"
           "app:app"
           "--app-dir"
-          "${sidecar.src}/subsync-sidecar"
+          "${sidecar}/subsync-sidecar"
           "--host"
           sidecarHost
           "--port"

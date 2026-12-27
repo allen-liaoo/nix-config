@@ -1,0 +1,147 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+[tack]
+type = "flake"
+fetch_mode = "eval"
+recomposable = true
+
+# all_follow maps input names to the top-level pin they follow
+# opt out per-input with exclude_follow
+[all_follow]
+nixpkgs = "nixpkgs"
+# override flake-parts' nixpkgs-lib directly: tack resolves its lock follows (e.g. nvimx's
+# ["nixvim" "nixpkgs"]) by walking evaluated flakes, forcing nixvim's outputs -> infinite recursion
+nixpkgs-lib = "nixpkgs"
+
+# git+https instead of github, so tack resolves revs over the git protocol, not the rate-limited GH API
+[shorturls]
+gh = "git+https://github.com/{path}"
+
+# inputs.<group>.<name> fields (groups: nixexpr, raw; select one with e.g. tack update raw)
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   tag             follow the newest release tag matching a template, e.g. "v{version}"
+#   unpack          fixed-only tarball or file
+#   frozen          true, or a full rev, to hold the pin (tack update <name> still moves it)
+
+# ---- nixexpr: pins providing nix expressions (modules, packages, lib) ----
+
+[inputs.nixexpr.disko]
+url = "gh:nix-community/disko"
+
+[inputs.nixexpr.dms]
+url = "gh:AvengeMedia/DankMaterialShell/stable"
+follows.nixpkgs = "nixpkgs-unstable"
+
+[inputs.nixexpr.dms-plugin-registry]
+url = "gh:AvengeMedia/dms-plugin-registry"
+
+[inputs.nixexpr.home-manager]
+url = "gh:nix-community/home-manager/release-26.11"
+
+[inputs.nixexpr.impermanence]
+url = "gh:nix-community/impermanence"
+follows.home-manager = "home-manager"
+
+[inputs.nixexpr.netns-nixos]
+url = "gh:allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047" # pinned: newer revs replace namespaces.<ns>.veths with networking.veths
+
+[inputs.nixexpr.nix-index-database]
+url = "gh:nix-community/nix-index-database"
+
+[inputs.nixexpr.nixflix]
+url = "gh:kiriwalawren/nixflix"
+exclude_follow = [ "treefmt-nix" ]
+
+[inputs.nixexpr.nixos-hardware]
+url = "gh:NixOS/nixos-hardware/master"
+
+# on channels since fetching over git is heavier than tarballs
+[inputs.nixexpr.nixpkgs]
+url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
+
+[inputs.nixexpr.nixpkgs-unstable]
+url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
+
+[inputs.nixexpr.nur]
+url = "gh:nix-community/NUR"
+
+[inputs.nixexpr.nvimx]
+url = "gh:allen-liaoo/nvimx"
+# nixvim tracks unstable; following our stable nixpkgs causes a version mismatch
+exclude_follow = [ "nixpkgs" ]
+
+[inputs.nixexpr.sops-nix]
+url = "gh:Mic92/sops-nix"
+
+[inputs.nixexpr.vicinae]
+url = "gh:vicinaehq/vicinae"
+# dont set follows.nixpkgs or cachix cache misses
+exclude_follow = [ "nixpkgs" ]
+
+[inputs.nixexpr.vicinae-extensions]
+url = "gh:vicinaehq/extensions"
+follows.vicinae = "vicinae"
+
+[inputs.nixexpr.nix-wrapper-modules]
+url = "gh:BirdeeHub/nix-wrapper-modules"
+
+[inputs.nixexpr.xremap]
+url = "gh:xremap/nix-flake"
+
+# ---- raw: plain trees and files ----
+[groups.raw]
+type = "fetch"
+
+[inputs.raw.matugen-themes]
+url = "gh:InioX/matugen-themes"
+
+# classic WaveFox only (vX.Y.Z tags): main and the latest GitHub release may be the separate WaveFox Nova product,
+# and old v1.1xx/v1.2xx tags would otherwise rank as newest. Ranked by the last number only (the build number)
+[inputs.raw.wavefox]
+url = "gh:QNetITQ/WaveFox"
+tag = "v{major}.{minor}.{version}"
+
+# Jellyfin subtitle plugins (MeiamSub.Assrt/Thunder), for barrybenson's jellyfin. The release repo holds every
+# released plugin zip; its stable manifest gives the latest versions (readable at eval, since fetch pins are)
+[inputs.raw.meiamsubtitles]
+url = "gh:91270/MeiamSubtitles.Release"
+
+# Same release tag for both; the zip is named without the tag's "v"
+[inputs.raw.subsync-starter]
+url = "https://github.com/Marnalas/jellyfin-subsync/releases/download/{tag}/SubsyncStarter_{version}.zip"
+type = "fixed"
+unpack = "file"
+tag = "v{version}"
+
+[inputs.raw.subsync-sidecar]
+url = "gh:Marnalas/jellyfin-subsync"
+tag = "v{version}"
+
+# Caddy DNS-01 through Cloudflare, for barrybenson's caddy. Only the tag is used (caddy.withPlugins checks it
+# against the built plugin); withPlugins vendors the modules itself, so its hash is updated by hand after a bump
+# (see caddy.nix)
+[inputs.raw.caddy-dns-cloudflare]
+url = "gh:caddy-dns/cloudflare"
+tag = "v{version}"
+
+# vendorHash in pkgs/dux-cast.nix is not managed here: if the build fails after an update, copy the new hash
+[inputs.raw.dux-cast]
+url = "gh:Conava/dux-cast"
+tag = "v{version}"
+
+# pinned for typst-mcp (nixpkgs has 2.x); bump by editing the url (pkgs/typst-mcp/mcp.nix reads the version from it)
+[inputs.raw.mcp]
+url = "https://files.pythonhosted.org/packages/source/m/mcp/mcp-1.8.0.tar.gz"
+type = "fixed"
+unpack = "file" # stored without its .tar.gz name, so pkgs/typst-mcp/mcp.nix sets unpackCmd
+
+[inputs.raw.typst-mcp]
+url = "gh:johannesbrandenburger/typst-mcp"

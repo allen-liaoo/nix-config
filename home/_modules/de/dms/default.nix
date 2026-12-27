@@ -7,7 +7,7 @@
 
 let
   # wrap in nixGL to fix OpenGL under nix in non-Nixos systems
-  dms-pkg = config.lib.nixGL.wrap config.aln.inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  dms-pkg = config.lib.nixGL.wrap config.aln.sources.dms.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   config = lib.mkIf config.aln.de.enable {

@@ -1,5 +1,5 @@
 {
-  inputs,
+  sources,
   lib,
   hostNames,
   homeEntries,
@@ -8,7 +8,7 @@
 system:
 (
   let
-    pkgs = inputs.nixpkgs.legacyPackages.${system};
+    pkgs = sources.nixpkgs.legacyPackages.${system};
 
     # Build a nixvim shell for a given host/system
     mkDevShell =
@@ -29,7 +29,7 @@ system:
           nvimx.preset.configs.enable = true;
         };
 
-        nixvimPkg = inputs.nvimx.makeNvimxWithModule system nvimxModule;
+        nixvimPkg = sources.nvimx.makeNvimxWithModule system nvimxModule;
       in
       pkgs.mkShell {
         packages = [ nixvimPkg ];

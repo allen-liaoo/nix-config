@@ -7,15 +7,28 @@
 
 let
   # Raycast Extensions (https://github.com/raycast/extensions)
-  # Sparse-checked-out source is pinned in nvfetcher.toml (raycast-extensions); add new extensions there too
+  # Pinned here, not in tack: the repo is huge and tack can't sparse checkout
+  # https://github.com/manic-systems/tack/discussions/313
+  # Updating: set rev to the latest (git ls-remote https://github.com/raycast/extensions HEAD), then hash from the
+  # mismatch error of a build
   # See: https://github.com/vicinaehq/vicinae/blob/main/nix/mkRayCastExtension.nix
+  raycastExtensions = pkgs.fetchFromGitHub {
+    owner = "raycast";
+    repo = "extensions";
+    rev = "3423431838764853c3116649be1e068a1cc270db";
+    sparseCheckout = [
+      "/extensions/gif-search"
+      "/extensions/unicode-symbols"
+    ];
+    hash = "sha256-yD//mB7hjdagM70OG79sCcHGn0dnPcnFJ98kH0wTqO4=";
+  };
   mkRayCastExtension =
     name:
-    config.aln.inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkRayCastExtension {
+    config.aln.sources.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkRayCastExtension {
       inherit name;
-      src = config.aln.sources.raycast-extensions.src + "/extensions/${name}";
+      src = raycastExtensions + "/extensions/${name}";
     };
-  package = config.aln.inputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  package = config.aln.sources.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   config = lib.mkIf config.aln.app.enable {
@@ -39,7 +52,7 @@ in
       };
 
       extensions =
-        with config.aln.inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system};
+        with config.aln.sources.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system};
         [
           nix
           process-manager
@@ -205,7 +218,7 @@ in
     aln.matugen.template."vicinae" = {
       enable = true;
       content = {
-        input_path = config.aln.inputs.vicinae.outPath + "/extra/matugen.toml";
+        input_path = config.aln.sources.vicinae.outPath + "/extra/matugen.toml";
         output_path = config.xdg.dataHome + "/vicinae/themes/matugen.toml";
         post_hook = "${lib.getExe config.programs.vicinae.package} theme set matugen";
       };

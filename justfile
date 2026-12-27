@@ -7,12 +7,16 @@ nix_query_param := "?submodules=1"
 
 dir := justfile_directory()
 flake := dir + nix_query_param
-# Tools come from this flake's pinned inputs (not PATH/channels/registry), so recipes work the same during bootstrap
-# `{{pinned_shell}} nixpkgs#foo -c cmd`: run cmd with foo on PATH
-pinned_shell := nix_config + " nix shell --inputs-from " + dir
-# `"$({{pinned_path}} nixpkgs#foo)/bin/foo"`: store path of foo, e.g. to run it with sudo (as root would not see nix shell's PATH)
-pinned_path := nix_config + " nix build --no-link --print-out-paths --inputs-from " + dir
-nh := pinned_shell + " nixpkgs#nh -c nh"
+# Tools come from the tack pins (.tack, read with -f: the flake's own inputs are empty stubs), not
+# PATH/channels/registry, so recipes work the same during bootstrap
+system := arch() + "-" + if os() == "macos" { "darwin" } else { os() }
+# attr path of the pinned nixpkgs' packages, e.g. `{{pkgs}}.foo`
+pkgs := "nixpkgs.legacyPackages." + system
+# `{{pinned_shell}} {{pkgs}}.foo -c cmd`: run cmd with foo on PATH
+pinned_shell := nix_config + " nix shell -f " + dir + "/.tack"
+# `"$({{pinned_path}} {{pkgs}}.foo)/bin/foo"`: store path of foo, e.g. to run it with sudo (as root would not see nix shell's PATH)
+pinned_path := nix_config + " nix build --no-link --print-out-paths -f " + dir + "/.tack"
+nh := pinned_shell + " " + pkgs + ".nh -c nh"
 
 # Default target — list all targets
 [private]
@@ -32,13 +36,8 @@ hm-switch name=(current_user + "@" + current_hostname):
 # Re-encrypt sops secrets with new age keys
 [group("update")]
 sops-rekey:
-    cd {{dir}}/secrets && {{pinned_shell}} nixpkgs#sops -c \
+    cd {{dir}}/secrets && {{pinned_shell}} {{pkgs}}.sops -c \
     find . -type f \( -name "*.yaml" -o -name "*.json" -o -name "*.env" \) -exec sops updatekeys {} \;
-
-# Update nvfetcher sources (nvfetcher.toml -> _sources/); pass e.g. `-f wavefox` to update only matching ones
-[group("update")]
-update-sources *args:
-    cd {{dir}} && {{pinned_shell}} nixpkgs#nvfetcher -c nvfetcher {{args}}
 
 # Run nix command with experimental features enabled
 [group("utility")]
@@ -85,7 +84,7 @@ sops-edit-as-host file:
 # Format, partition, and mount disks
 [group("initial")]
 disko host:
-    sudo {{nix_config}} "$({{pinned_path}} disko#disko)/bin/disko" \
+    sudo {{nix_config}} "$({{pinned_path}} disko.packages.{{system}}.disko)/bin/disko" \
         --mode destroy,format,mount \
         --flake "{{dir}}#{{host}}"
     @lsblk
@@ -104,13 +103,13 @@ gen-install-host-key host:
     sudo install -m 644 /tmp/ssh_host_ed25519_key.pub /mnt/{{host_key_path}}.pub
 
     echo "\nAge public key (add to .sops.yaml in machine with sops admin key):"
-    {{pinned_shell}} nixpkgs#ssh-to-age -c ssh-to-age < /tmp/ssh_host_ed25519_key.pub
+    {{pinned_shell}} {{pkgs}}.ssh-to-age -c ssh-to-age < /tmp/ssh_host_ed25519_key.pub
 
 # Generate hardware configuration
 [group("initial")]
 gen-hardware-config:
     mkdir -p {{dir}}/tmp
-    sudo "$({{pinned_path}} nixpkgs#nixos-install-tools)/bin/nixos-generate-config" --no-filesystems --root /mnt --dir {{dir}}/tmp
+    sudo "$({{pinned_path}} {{pkgs}}.nixos-install-tools)/bin/nixos-generate-config" --no-filesystems --root /mnt --dir {{dir}}/tmp
     @echo "Hardware configuration generated at {{dir}}/tmp/hardware-configuration.nix. Copy it to remote, commit, and push to apply it to the flake."
 
 # Install NixOS using the specified hostname (if impermanent=true, copy ssh key to /persist)
@@ -125,7 +124,7 @@ os-install host impermanent:
         sudo install -m 644 /tmp/ssh_host_ed25519_key.pub /mnt/persist/{{host_key_path}}.pub
     fi
 
-    sudo {{nix_config}} "$({{pinned_path}} nixpkgs#nixos-install-tools)/bin/nixos-install" \
+    sudo {{nix_config}} "$({{pinned_path}} {{pkgs}}.nixos-install-tools)/bin/nixos-install" \
         --no-channel-copy --no-root-password \
         --flake "{{dir}}#{{host}}" \
         --root /mnt
