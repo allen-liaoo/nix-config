@@ -15,6 +15,10 @@ nixpkgs = "nixpkgs"
 # ["nixvim" "nixpkgs"]) by walking evaluated flakes, forcing nixvim's outputs -> infinite recursion
 nixpkgs-lib = "nixpkgs"
 
+# git+https instead of github, so tack resolves revs over the git protocol, not the rate-limited GH API
+[shorturls]
+gh = "git+https://github.com/{path}"
+
 # inputs.<name> fields
 #   url             required, shorturl ok, ?rev=<sha> pins an exact commit
 #   type            flake (default), fetch, or fixed
@@ -26,66 +30,64 @@ nixpkgs-lib = "nixpkgs"
 #   unpack          fixed-only tarball or file
 
 [inputs.disko]
-url = "github:nix-community/disko"
+url = "gh:nix-community/disko"
 
 [inputs.dms]
-url = "github:AvengeMedia/DankMaterialShell/stable"
+url = "gh:AvengeMedia/DankMaterialShell/stable"
 follows.nixpkgs = "nixpkgs-unstable"
 
 [inputs.dms-plugin-registry]
-url = "github:AvengeMedia/dms-plugin-registry"
+url = "gh:AvengeMedia/dms-plugin-registry"
 
 [inputs.home-manager]
-url = "github:nix-community/home-manager/release-26.11"
+url = "gh:nix-community/home-manager/release-26.11"
 
 [inputs.impermanence]
-url = "github:nix-community/impermanence"
+url = "gh:nix-community/impermanence"
 follows.home-manager = "home-manager"
 
 [inputs.netns-nixos]
-url = "github:allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047" # pinned: newer revs replace namespaces.<ns>.veths with networking.veths
+url = "gh:allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047"
 
 [inputs.nix-index-database]
-url = "github:nix-community/nix-index-database"
+url = "gh:nix-community/nix-index-database"
 
 [inputs.nixflix]
-url = "github:kiriwalawren/nixflix"
+url = "gh:kiriwalawren/nixflix"
 exclude_follow = [ "treefmt-nix" ]
 
 [inputs.nixos-hardware]
-url = "github:NixOS/nixos-hardware/master"
+url = "gh:NixOS/nixos-hardware/master"
 
+# on channels since fetching over git is heavier than tarballs
 [inputs.nixpkgs]
-url = "github:NixOS/nixpkgs/nixos-26.11"
+url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
 
 [inputs.nixpkgs-unstable]
-url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
 
 [inputs.nur]
-url = "github:nix-community/NUR"
+url = "gh:nix-community/NUR"
 
 [inputs.nvimx]
-url = "github:allen-liaoo/nvimx"
+url = "gh:allen-liaoo/nvimx"
 # nixvim tracks unstable; following our stable nixpkgs causes a version mismatch
 exclude_follow = [ "nixpkgs" ]
 
 [inputs.sops-nix]
-url = "github:Mic92/sops-nix"
+url = "gh:Mic92/sops-nix"
 
 [inputs.vicinae]
-url = "github:vicinaehq/vicinae"
+url = "gh:vicinaehq/vicinae"
 # dont set follows.nixpkgs or cachix cache misses
 exclude_follow = [ "nixpkgs" ]
 
 [inputs.vicinae-extensions]
-url = "github:vicinaehq/extensions"
+url = "gh:vicinaehq/extensions"
 follows.vicinae = "vicinae"
 
 [inputs.nix-wrapper-modules]
-url = "github:BirdeeHub/nix-wrapper-modules"
+url = "gh:BirdeeHub/nix-wrapper-modules"
 
 [inputs.xremap]
-url = "github:xremap/nix-flake"
-
-[inputs.xremap.follows]
-nixpkgs = "nixpkgs"
+url = "gh:xremap/nix-flake"

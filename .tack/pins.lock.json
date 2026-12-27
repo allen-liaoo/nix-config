@@ -1,184 +1,164 @@
 {
   "$declared": {
-    "disko": "github:nix-community/disko",
-    "dms": "github:AvengeMedia/DankMaterialShell/stable",
-    "dms-plugin-registry": "github:AvengeMedia/dms-plugin-registry",
-    "home-manager": "github:nix-community/home-manager/release-26.11",
-    "impermanence": "github:nix-community/impermanence",
-    "netns-nixos": "github:allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047",
-    "nix-index-database": "github:nix-community/nix-index-database",
-    "nix-wrapper-modules": "github:BirdeeHub/nix-wrapper-modules",
-    "nixflix": "github:kiriwalawren/nixflix",
-    "nixos-hardware": "github:NixOS/nixos-hardware/master",
-    "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
-    "nixpkgs-unstable": "github:NixOS/nixpkgs/nixpkgs-unstable",
-    "nur": "github:nix-community/NUR",
-    "nvimx": "github:allen-liaoo/nvimx",
-    "sops-nix": "github:Mic92/sops-nix",
-    "vicinae": "github:vicinaehq/vicinae",
-    "vicinae-extensions": "github:vicinaehq/extensions",
-    "xremap": "github:xremap/nix-flake"
+    "disko": "git+https://github.com/nix-community/disko",
+    "dms": "git+https://github.com/AvengeMedia/DankMaterialShell?ref=stable",
+    "dms-plugin-registry": "git+https://github.com/AvengeMedia/dms-plugin-registry",
+    "home-manager": "git+https://github.com/nix-community/home-manager?ref=release-26.11",
+    "impermanence": "git+https://github.com/nix-community/impermanence",
+    "netns-nixos": "git+https://github.com/allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047",
+    "nix-index-database": "git+https://github.com/nix-community/nix-index-database",
+    "nix-wrapper-modules": "git+https://github.com/BirdeeHub/nix-wrapper-modules",
+    "nixflix": "git+https://github.com/kiriwalawren/nixflix",
+    "nixos-hardware": "git+https://github.com/NixOS/nixos-hardware?ref=master",
+    "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz",
+    "nixpkgs-unstable": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz",
+    "nur": "git+https://github.com/nix-community/NUR",
+    "nvimx": "git+https://github.com/allen-liaoo/nvimx",
+    "sops-nix": "git+https://github.com/Mic92/sops-nix",
+    "vicinae": "git+https://github.com/vicinaehq/vicinae",
+    "vicinae-extensions": "git+https://github.com/vicinaehq/extensions",
+    "xremap": "git+https://github.com/xremap/nix-flake"
   },
   "disko": {
-    "type": "github",
-    "owner": "nix-community",
-    "repo": "disko",
+    "type": "git",
+    "url": "https://github.com/nix-community/disko",
+    "ref": "HEAD",
     "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
     "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
-    "lastModified": 1797487853,
-    "public": true
+    "lastModified": 1797487853
   },
   "dms": {
-    "type": "github",
-    "owner": "AvengeMedia",
-    "repo": "DankMaterialShell",
+    "type": "git",
+    "url": "https://github.com/AvengeMedia/DankMaterialShell",
+    "ref": "stable",
     "rev": "52f8e6d44ec9b71078787df55e31fa548709e003",
     "narHash": "sha256-fZ/ghRDW7DhYP9y4jI8hvlNP8E4q0AAnp2XG+VDycrc=",
-    "lastModified": 1797622960,
-    "public": true
+    "lastModified": 1797622960
   },
   "dms-plugin-registry": {
-    "type": "github",
-    "owner": "AvengeMedia",
-    "repo": "dms-plugin-registry",
+    "type": "git",
+    "url": "https://github.com/AvengeMedia/dms-plugin-registry",
+    "ref": "HEAD",
     "rev": "5454ff2b722977c054766517308e204c7e643402",
     "narHash": "sha256-dvMikwkTGnmuTYHDBvmWyPM0Ro30xC30KAjQBWm+/Ok=",
-    "lastModified": 1797595493,
-    "public": true
+    "lastModified": 1797595493
   },
   "home-manager": {
-    "type": "github",
-    "owner": "nix-community",
-    "repo": "home-manager",
+    "type": "git",
+    "url": "https://github.com/nix-community/home-manager",
+    "ref": "release-26.11",
     "rev": "5d530c2d34fbaeb586fa426147423f66966a2048",
     "narHash": "sha256-cZPEolQTyWfSDkPBiGabnE3dWw7KsWiCX39c8V3HKvk=",
-    "lastModified": 1797631148,
-    "public": true
+    "lastModified": 1797631148
   },
   "impermanence": {
-    "type": "github",
-    "owner": "nix-community",
-    "repo": "impermanence",
+    "type": "git",
+    "url": "https://github.com/nix-community/impermanence",
+    "ref": "HEAD",
     "rev": "2d2055b71d42671d37737ca52deb45851d4ed51b",
     "narHash": "sha256-lKaNbpmwVoKm6Red1AC3L2KWmRzlu0KhtDoz3nF4Xxk=",
-    "lastModified": 1797613556,
-    "public": true
+    "lastModified": 1797613556
   },
   "netns-nixos": {
-    "type": "github",
-    "owner": "allen-liaoo",
-    "repo": "netns-nixos",
+    "type": "git",
+    "url": "https://github.com/allen-liaoo/netns-nixos",
+    "ref": "HEAD",
     "rev": "0c7afaaec36b2dfb5a613f4b2c936bda9df10047",
     "narHash": "sha256-v5KqZsVsFZsKLaX02IZrgJNzJe/553o8s9WvK9bruKk=",
-    "lastModified": 1797432636,
-    "public": true
+    "lastModified": 1797432636
   },
   "nix-index-database": {
-    "type": "github",
-    "owner": "nix-community",
-    "repo": "nix-index-database",
+    "type": "git",
+    "url": "https://github.com/nix-community/nix-index-database",
+    "ref": "HEAD",
     "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
     "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
-    "lastModified": 1797180189,
-    "public": true
+    "lastModified": 1797180189
   },
   "nix-wrapper-modules": {
-    "type": "github",
-    "owner": "BirdeeHub",
-    "repo": "nix-wrapper-modules",
+    "type": "git",
+    "url": "https://github.com/BirdeeHub/nix-wrapper-modules",
+    "ref": "HEAD",
     "rev": "fc3e6579bb446e6bbdc8f0f11aea149e350fe8f6",
     "narHash": "sha256-jWY3qgeVmPD37M263jTyQ5uQy+YU4+sWy8lB3MHtqfI=",
-    "lastModified": 1797338853,
-    "public": true
+    "lastModified": 1797338853
   },
   "nixflix": {
-    "type": "github",
-    "owner": "kiriwalawren",
-    "repo": "nixflix",
+    "type": "git",
+    "url": "https://github.com/kiriwalawren/nixflix",
+    "ref": "HEAD",
     "rev": "05aa925f1cd3a9c9002abc188eb7f44d2307fbb9",
     "narHash": "sha256-l2zndiaHobttl0wGB1sCx3O7uvLbTy26fYff8TH4pss=",
-    "lastModified": 1797918632,
-    "public": true
+    "lastModified": 1797918632
   },
   "nixos-hardware": {
-    "type": "github",
-    "owner": "NixOS",
-    "repo": "nixos-hardware",
+    "type": "git",
+    "url": "https://github.com/NixOS/nixos-hardware",
+    "ref": "master",
     "rev": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
     "narHash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368=",
-    "lastModified": 1797081500,
-    "public": true
+    "lastModified": 1797081500
   },
   "nixpkgs": {
-    "type": "github",
-    "owner": "NixOS",
-    "repo": "nixpkgs",
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2936.d33083e70a19/nixexprs.tar.xz",
     "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
-    "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
-    "lastModified": 1797538450,
-    "public": true
+    "narHash": "sha256-XqV4e7MsWOcxW6pbiaMAGdJPAdGH+jvBebr6vhJhmAU=",
+    "lastModified": 1797538450
   },
   "nixpkgs-unstable": {
-    "type": "github",
-    "owner": "NixOS",
-    "repo": "nixpkgs",
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1144026.1e69be93f906/nixexprs.tar.xz",
     "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
-    "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
-    "lastModified": 1797493581,
-    "public": true
+    "narHash": "sha256-TqYGLvvevR9E1EF4SG3Juq2yTNZ3bhzbSDR5BchNoX4=",
+    "lastModified": 1797493581
   },
   "nur": {
-    "type": "github",
-    "owner": "nix-community",
-    "repo": "NUR",
+    "type": "git",
+    "url": "https://github.com/nix-community/NUR",
+    "ref": "HEAD",
     "rev": "4f0df8a1cc9f629fb8449a7a43513069b5bda90a",
     "narHash": "sha256-r3AbM4Yaur0qrzkBCpmgyq5UgJsWE7v86Mr/QPSogZY=",
-    "lastModified": 1797644839,
-    "public": true
+    "lastModified": 1797644839
   },
   "nvimx": {
-    "type": "github",
-    "owner": "allen-liaoo",
-    "repo": "nvimx",
+    "type": "git",
+    "url": "https://github.com/allen-liaoo/nvimx",
+    "ref": "HEAD",
     "rev": "43a57ea9a495ee43b0893536ff8733716fcee833",
     "narHash": "sha256-ffgiMZkuSIczWxRTMU1oSs4NYlUIfu/rT3y/SgvR9Ks=",
-    "lastModified": 1797531143,
-    "public": true
+    "lastModified": 1797531143
   },
   "sops-nix": {
-    "type": "github",
-    "owner": "Mic92",
-    "repo": "sops-nix",
+    "type": "git",
+    "url": "https://github.com/Mic92/sops-nix",
+    "ref": "HEAD",
     "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
     "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
-    "lastModified": 1796436265,
-    "public": true
+    "lastModified": 1796436265
   },
   "vicinae": {
-    "type": "github",
-    "owner": "vicinaehq",
-    "repo": "vicinae",
+    "type": "git",
+    "url": "https://github.com/vicinaehq/vicinae",
+    "ref": "HEAD",
     "rev": "ed0e22a9e3466d5fb8020d53b408cbe2ec183184",
     "narHash": "sha256-UXRHfW7u8B0guKSHSnLh1k+veXP5jfmI0mKd8jGmSsg=",
-    "lastModified": 1797428259,
-    "public": true
+    "lastModified": 1797428259
   },
   "vicinae-extensions": {
-    "type": "github",
-    "owner": "vicinaehq",
-    "repo": "extensions",
+    "type": "git",
+    "url": "https://github.com/vicinaehq/extensions",
+    "ref": "HEAD",
     "rev": "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632",
     "narHash": "sha256-//dogaU02IhMXFgFOcyUfucN7O1zWzxvYGZbwUK7HjI=",
-    "lastModified": 1796845064,
-    "public": true
+    "lastModified": 1796845064
   },
   "xremap": {
-    "type": "github",
-    "owner": "xremap",
-    "repo": "nix-flake",
+    "type": "git",
+    "url": "https://github.com/xremap/nix-flake",
+    "ref": "HEAD",
     "rev": "cd40cbae4207ebff96b044bc13478a1dc25dae59",
     "narHash": "sha256-XM5P1x/5MiIpTAooRK3oAG8CXiLEU9II8w3W1amKJXg=",
-    "lastModified": 1797361318,
-    "public": true
+    "lastModified": 1797361318
   }
 }
