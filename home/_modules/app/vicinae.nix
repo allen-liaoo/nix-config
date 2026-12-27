@@ -24,11 +24,11 @@ let
   };
   mkRayCastExtension =
     name:
-    config.aln.inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkRayCastExtension {
+    config.aln.sources.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkRayCastExtension {
       inherit name;
       src = raycastExtensions + "/extensions/${name}";
     };
-  package = config.aln.inputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  package = config.aln.sources.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   config = lib.mkIf config.aln.app.enable {
@@ -52,7 +52,7 @@ in
       };
 
       extensions =
-        with config.aln.inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system};
+        with config.aln.sources.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system};
         [
           nix
           process-manager
@@ -218,7 +218,7 @@ in
     aln.matugen.template."vicinae" = {
       enable = true;
       content = {
-        input_path = config.aln.inputs.vicinae.outPath + "/extra/matugen.toml";
+        input_path = config.aln.sources.vicinae.outPath + "/extra/matugen.toml";
         output_path = config.xdg.dataHome + "/vicinae/themes/matugen.toml";
         post_hook = "${lib.getExe config.programs.vicinae.package} theme set matugen";
       };

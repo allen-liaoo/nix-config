@@ -10,8 +10,8 @@ let
 
   # nixflix's own SubsyncStarter package is 1.0.0.0, too old, so packaging here
   # Its zip's meta.json is `null`, so it gets one like nixflix writes for its packages
-  subsync = config.aln.inputs.subsync-starter;
-  subsyncVersion = config.aln.inputs._meta.subsync-starter.version;
+  subsync = config.aln.sources.subsync-starter;
+  subsyncVersion = config.aln.sources._meta.subsync-starter.version;
   subsyncPlugin = pkgs.stdenvNoCC.mkDerivation {
     pname = "SubsyncStarter"; # also the plugin dir name (<pname>_<version>)
     version = subsyncVersion;
@@ -22,7 +22,7 @@ let
       pkgs.writeText "SubsyncStarter-meta.json" (
         builtins.toJSON (
           lib.getAttrs [ "category" "description" "guid" "overview" "owner" ]
-            (lib.importJSON "${config.aln.inputs.nixflix}/modules/jellyfin/plugins/plugins.json").SubsyncStarter
+            (lib.importJSON "${config.aln.sources.nixflix}/modules/jellyfin/plugins/plugins.json").SubsyncStarter
           // {
             name = "SubsyncStarter";
             version = subsyncVersion;
@@ -61,7 +61,7 @@ in
   # ffsubsync behind HTTP, for the SubsyncStarter plugin
   systemd.services.jellyfin-subsync-sidecar =
     let
-      sidecar = config.aln.inputs.subsync-sidecar;
+      sidecar = config.aln.sources.subsync-sidecar;
       python = pkgs.python3.withPackages (p: [
         p.fastapi
         p.uvicorn

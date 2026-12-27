@@ -141,7 +141,9 @@ check existing rules there before adding a new secret path. After adding/removin
 - `config.aln.pkgs.{unstable,nur,aln}` (read-only options from `configModule` in `flake.nix`) sit alongside
   the default `pkgs` (nixpkgs pinned to the `nixpkgs` input) — reach for these when a package is only in
   unstable/NUR/the author's own `alnpkgs` flake. `config.aln.lib` likewise holds the repo's lib (`lib/`),
-  and `config.aln.inputs` the flake inputs. There are no `specialArgs`/`extraSpecialArgs`.
+  and `config.aln.sources` the tack pins (`.tack/pins.toml`): flake outputs for the `nixexpr` group, store paths for
+  the `raw` group, and each pin's lock metadata (tag, version, rev, ...) in `config.aln.sources._meta.<name>`.
+  There are no `specialArgs`/`extraSpecialArgs`.
 - These are options, so they can't be used in `imports` (infinite recursion). Third-party modules
   (sops-nix, impermanence, disko, vicinae, xremap, dms, ...) are instead imported for every host/user in
   `flake.nix` and stay inert until enabled; host-specific ones (nixos-hardware, nixflix) are added per host

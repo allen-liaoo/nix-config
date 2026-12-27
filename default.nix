@@ -1,8 +1,12 @@
 {
-  inputs ? import ./.tack, # flake or tack inputs
-  lib ? inputs.nixpkgs.lib,
+  pins ? import ./.tack, # if flake sources, raw pin group would fail to eval
 }:
 
+let
+  lib = pins.nixpkgs.lib;
+  # tack pins without tack's non-input attrs (__functor, _patched), but keeping _meta: each pin's lock metadata
+  sources = lib.filterAttrs (name: _: name == "_meta" || !lib.hasPrefix "_" name) pins;
+in
 # flake compatible outputs
 lib.fix (self:
   let
@@ -66,19 +70,18 @@ lib.fix (self:
               readOnly = true;
             };
           in {
-            unstable = pkgsOpt (import inputs.nixpkgs-unstable {
+            unstable = pkgsOpt (import sources.nixpkgs-unstable {
               inherit system;
               # mirror this evaluation's nixpkgs.config (allowUnfree, permittedInsecurePackages, ...);
               # HM's nixpkgs.config defaults to null
               config = if config.nixpkgs.config == null then { } else config.nixpkgs.config;
             });
-            nur = pkgsOpt inputs.nur.legacyPackages.${system};
+            nur = pkgsOpt sources.nur.legacyPackages.${system};
             aln = pkgsOpt (pkgsPerSystem system);
           };
-          inputs = lib.mkOption {
+          sources = lib.mkOption {
             type = lib.types.raw;
-            # drop tack's non-input attrs (__functor, _patched), but keep _meta: each pin's lock metadata
-            default = lib.filterAttrs (name: _: name == "_meta" || !lib.hasPrefix "_" name) inputs;
+            default = sources;
             readOnly = true;
           };
         };
@@ -96,18 +99,18 @@ lib.fix (self:
             ).config;
         system = if os == null then "x86_64-linux" else os.nixpkgs.hostPlatform.system;
       in
-      inputs.home-manager.lib.homeManagerConfiguration {
-        pkgs = inputs.nixpkgs.legacyPackages.${system}; # configure in modules
+      sources.home-manager.lib.homeManagerConfiguration {
+        pkgs = sources.nixpkgs.legacyPackages.${system}; # configure in modules
         modules =
           (alnLib.importRecursive ./home/_modules)
           ++ (alnLib.importRecursive ./home/${userName})
           ++ [
             (configModule hostName)
-            inputs.dms.homeModules.dank-material-shell
-            inputs.dms-plugin-registry.homeModules.default
-            inputs.sops-nix.homeManagerModules.sops
-            inputs.vicinae.homeManagerModules.default
-            inputs.xremap.homeManagerModules.default
+            sources.dms.homeModules.dank-material-shell
+            sources.dms-plugin-registry.homeModules.default
+            sources.sops-nix.homeManagerModules.sops
+            sources.vicinae.homeManagerModules.default
+            sources.xremap.homeManagerModules.default
             {
               home.username = userName;
 
@@ -123,7 +126,7 @@ lib.fix (self:
     pkgsPerSystem = (
       system:
       let
-        pkgs = import inputs.nixpkgs {
+        pkgs = import sources.nixpkgs {
           inherit system;
           config.allowUnfree = true;
         };
@@ -135,13 +138,13 @@ lib.fix (self:
               pkgs
               lib
               alnPkgs
-              inputs
+              sources
               ;
-            wrappers = inputs.nix-wrapper-modules;
+            wrappers = sources.nix-wrapper-modules;
           })
-          // (import ./pkgs { inherit pkgs lib inputs; })
+          // (import ./pkgs { inherit pkgs lib sources; })
           // {
-            comma = inputs.nix-index-database.packages.${system}.comma-with-db;
+            comma = sources.nix-index-database.packages.${system}.comma-with-db;
           };
       in
       alnPkgs
@@ -161,16 +164,16 @@ lib.fix (self:
           ++ (alnLib.importRecursive ./host/${hostName})
           ++ [
             (configModule hostName)
-            inputs.disko.nixosModules.disko
-            inputs.impermanence.nixosModules.impermanence
-            inputs.sops-nix.nixosModules.sops
-            inputs.netns-nixos.nixosModules.netns-extras
+            sources.disko.nixosModules.disko
+            sources.impermanence.nixosModules.impermanence
+            sources.sops-nix.nixosModules.sops
+            sources.netns-nixos.nixosModules.netns-extras
           ]
           ++ (lib.optionals (hostName == "theseus") [
-            inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
+            sources.nixos-hardware.nixosModules.framework-amd-ai-300-series
           ])
           ++ (lib.optionals (hostName == "barrybenson") [
-            inputs.nixflix.nixosModules.default
+            sources.nixflix.nixosModules.default
           ]);
       }
     );
@@ -196,7 +199,7 @@ lib.fix (self:
 
     devShells = forEachSystem (system: 
       import ./shell.nix {
-        inherit inputs lib hostNames homeEntries; 
+        inherit sources lib hostNames homeEntries; 
         alnPkgs = pkgsPerSystem system;
       } system);
   }

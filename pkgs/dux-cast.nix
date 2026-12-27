@@ -2,7 +2,7 @@
   buildGoModule,
   lib,
   makeWrapper,
-  inputs,
+  sources,
 
   glib,
   gst_all_1,
@@ -29,8 +29,8 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "dux-cast";
-  inherit (inputs._meta.dux-cast) version;
-  src = inputs.dux-cast;
+  inherit (sources._meta.dux-cast) version;
+  src = sources.dux-cast;
 
   # not managed by tack: update when the build reports a mismatch after `tack update dux-cast`
   vendorHash = "sha256-JdnJBwV2DHo/1EZ5v6bxC1JK/5PUIZeRmjroMnZrQoQ=";

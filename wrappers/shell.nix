@@ -1,6 +1,6 @@
 # fish (with ./fish.nix config) + every tool on PATH with their fish integrations merged.
 # Wrappable: `shell.wrap { tools.tmux.module = { ... }; tools.btop.package = ...; integrations.git = { ... }; }`
-{ alnPkgs, inputs }:
+{ alnPkgs, sources }:
 
 {
   config,
@@ -10,7 +10,7 @@
 }:
 
 let
-  nvimx = inputs.nvimx.makeNvimxWithModule pkgs.stdenv.hostPlatform.system {
+  nvimx = sources.nvimx.makeNvimxWithModule pkgs.stdenv.hostPlatform.system {
     nvimx.treesitter.enableAllGrammars = true;
     nvimx.preset.nix.enable = true;
     nvimx.preset.shells.enable = true;

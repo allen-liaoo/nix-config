@@ -6,7 +6,7 @@
 }:
 
 let
-  matugenThemes = config.aln.inputs.matugen-themes;
+  matugenThemes = config.aln.sources.matugen-themes;
   contentModule = {
     freeformType = lib.types.attrs;
     options = {

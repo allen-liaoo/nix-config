@@ -1,7 +1,7 @@
 {
   buildPythonApplication,
   lib,
-  inputs,
+  sources,
   setuptools,
 
   typst,
@@ -19,8 +19,8 @@ lib.warnIf (typst.version != typst-docs.version)
     buildPythonApplication {
       pname = "typst-mcp";
       # untagged: tracks the latest commit
-      version = "0-unstable-${lib.substring 0 7 inputs._meta.typst-mcp.rev}";
-      src = inputs.typst-mcp;
+      version = "0-unstable-${lib.substring 0 7 sources._meta.typst-mcp.rev}";
+      src = sources.typst-mcp;
       pyproject = true;
 
       build-system = [ setuptools ];

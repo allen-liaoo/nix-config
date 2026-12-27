@@ -6,7 +6,7 @@
 }:
 
 let
-  spicePkgs = config.aln.inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.system};
+  spicePkgs = config.aln.sources.spicetify-nix.legacyPackages.${pkgs.stdenv.system};
   # sleekCss = pkgs.fetchFromGitHub {
   #   owner = "spicetify";
   #   repo = "spicetify-themes";

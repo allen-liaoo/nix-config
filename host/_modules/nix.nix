@@ -27,7 +27,7 @@
     };
     # Below snippets make nix path use flake inputs
     # flake pins only: fetch and fixed pins (the tack raw group) are plain store paths, and _meta is lock metadata
-    registry = lib.mapAttrs (_: value: { flake = value; }) (lib.filterAttrs (n: v: n != "_meta" && lib.isAttrs v) config.aln.inputs);
+    registry = lib.mapAttrs (_: value: { flake = value; }) (lib.filterAttrs (n: v: n != "_meta" && lib.isAttrs v) config.aln.sources);
     nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
     channel.enable = false;
   };

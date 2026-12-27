@@ -10,7 +10,7 @@ let
   sopsFile = config.aln.lib.relToRoot "secrets/host/barrybenson/nixflix.yaml";
 
   # latest version is the first in its stable manifest
-  meiam = config.aln.inputs.meiamsubtitles;
+  meiam = config.aln.sources.meiamsubtitles;
   meiamManifest = lib.importJSON "${meiam}/Plugin/manifest-stable.json"; # fetched at eval, so no IFD
   meiamPlugin =
     name:
