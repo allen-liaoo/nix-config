@@ -23,15 +23,15 @@ nh := pinned_shell + " " + pkgs + ".nh -c nh"
 default:
     @just --list
 
-# Switch a NixOS config
+# Switch a NixOS config; extra flags go to nh, e.g. `just os-switch --dry` or `just os-switch theseus --ask`
 [group("update")]
-os-switch host=current_hostname:
-    {{nh}} os switch {{flake}} -H {{host}} --accept-flake-config
+os-switch host=current_hostname *args:
+    {{nh}} os switch {{flake}} -H {{ if host =~ "^-" { current_hostname } else { host } }} --accept-flake-config {{ if host =~ "^-" { host } else { "" } }} {{args}}
 
 # Switch a Home Manager config (name: <user>@<host>, or <user> for generic users without a HOST file)
 [group("update")]
-hm-switch name=(current_user + "@" + current_hostname):
-    {{nh}} home switch {{flake}} -c {{name}}
+hm-switch name=(current_user + "@" + current_hostname) *args:
+    {{nh}} home switch {{flake}} -c {{ if name =~ "^-" { current_user + "@" + current_hostname } else { name } }} {{ if name =~ "^-" { name } else { "" } }} {{args}}
 
 # Re-encrypt sops secrets with new age keys
 [group("update")]
@@ -47,13 +47,33 @@ nix +cmd:
 
 # Build a NixOS config
 [group("update")]
-os-build host=current_hostname:
-    {{nh}} os build {{flake}} -H {{host}} --accept-flake-config -o result
+os-build host=current_hostname *args:
+    {{nh}} os build {{flake}} -H {{ if host =~ "^-" { current_hostname } else { host } }} --accept-flake-config -o result {{ if host =~ "^-" { host } else { "" } }} {{args}}
 
 # Build a Home Manager config (name: <user>@<host>, or <user> for generic users without a HOST file)
 [group("update")]
-hm-build name=(current_user + "@" + current_hostname):
-    {{nh}} home build {{flake}} -c {{name}} --accept-flake-config
+hm-build name=(current_user + "@" + current_hostname) *args:
+    {{nh}} home build {{flake}} -c {{ if name =~ "^-" { current_user + "@" + current_hostname } else { name } }} --accept-flake-config {{ if name =~ "^-" { name } else { "" } }} {{args}}
+
+# Roll back NixOS to the previous generation, or to generation `gen` (`nh os info`); extra args go to nh, e.g. --dry
+[group("update")]
+os-rollback gen="" *args:
+    {{nh}} os rollback {{ if gen =~ "^-" { gen } else if gen != "" { "--to " + gen } else { "" } }} {{args}}
+
+# Roll back Home Manager to the previous generation, or to generation `gen` (see `home-manager generations`)
+[group("update")]
+hm-rollback gen="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # home-manager's own profile location: $XDG_STATE_HOME/nix/profiles if present, else per-user
+    profile="${XDG_STATE_HOME:-$HOME/.local/state}/nix/profiles/home-manager"
+    [ -e "$profile" ] || profile="/nix/var/nix/profiles/per-user/$USER/home-manager"
+    if [ -z "{{gen}}" ]; then
+        nix-env --profile "$profile" --rollback
+    else
+        nix-env --profile "$profile" --switch-generation {{gen}}
+    fi
+    "$profile/activate" --driver-version 1
 
 # Collect garbage: delete old generations of all profiles (system and users), then gc the store
 [group("utility")]
