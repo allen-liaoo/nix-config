@@ -14,7 +14,7 @@ Assuming that the host machine is booted with NixOS minimal ISO, and an admin ma
 git clone --recurse-submodules https://github.com/allen-liaoo/nix-config.git
 cd nix-config
 nix-shell -p just
-# or: nix --extra-experimental-features "nix-command flakes" shell --inputs-from . nixpkgs#just
+# or: nix --extra-experimental-features "nix-command flakes" shell -f .tack nixpkgs.legacyPackages.x86_64-linux.just
 ```
 
 #### Partition disks
