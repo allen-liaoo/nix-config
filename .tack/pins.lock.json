@@ -10,7 +10,7 @@
     "matugen-themes": "git+https://github.com/InioX/matugen-themes",
     "mcp": "https://files.pythonhosted.org/packages/source/m/mcp/mcp-1.8.0.tar.gz",
     "meiamsubtitles": "git+https://github.com/91270/MeiamSubtitles.Release",
-    "netns-nixos": "git+https://github.com/allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047",
+    "netns-nixos": "git+https://github.com/allen-liaoo/netns-nixos",
     "nix-index-database": "git+https://github.com/nix-community/nix-index-database",
     "nix-wrapper-modules": "git+https://github.com/BirdeeHub/nix-wrapper-modules",
     "nixflix": "git+https://github.com/kiriwalawren/nixflix",
@@ -114,9 +114,9 @@
     "type": "git",
     "url": "https://github.com/allen-liaoo/netns-nixos",
     "ref": "HEAD",
-    "rev": "0c7afaaec36b2dfb5a613f4b2c936bda9df10047",
-    "narHash": "sha256-v5KqZsVsFZsKLaX02IZrgJNzJe/553o8s9WvK9bruKk=",
-    "lastModified": 1797432636
+    "rev": "dc6e0e9dc8c153c1552a1a8c639a73fcf1bb0453",
+    "narHash": "sha256-up/Gi5vJXp8F9oVXpxmz0GSHx0mC5UFqlVVDVqbjJFs=",
+    "lastModified": 1798374824
   },
   "nix-index-database": {
     "type": "git",

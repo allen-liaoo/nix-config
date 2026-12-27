@@ -34,20 +34,24 @@ in
 {
   config = lib.mkIf cfg.enable {
 
-    # each namespace: eth0 (its end of the veth to ve-<name>), routed through the host
+    # one veth per namespace: eth0 inside, ve-<name> on the host, routed through the host
+    networking.veths = lib.mapAttrs (n: ns: {
+      _host = {
+        interface = ns.hostInterface;
+        addresses = [ "${ns.hostAddress}/30" ];
+        # masquerade the namespace's internet traffic as the host (only out of networking.nat.externalInterface:
+        # traffic between namespaces is routed as is, so each sees the other's real address)
+        masquerade = true;
+      };
+      ${n} = {
+        interface = "eth0";
+        addresses = [ "${ns.address}/30" ];
+        routes = [ "0.0.0.0/0" ];
+      };
+    }) cfg.namespaces;
+
     networking.namespaces = lib.mapAttrs (_: ns: {
-      veths.eth0.peer.name = ns.hostInterface;
       config.networking = {
-        interfaces.eth0.ipv4.addresses = [
-          {
-            inherit (ns) address;
-            prefixLength = 30;
-          }
-        ];
-        defaultGateway = {
-          address = ns.hostAddress;
-          interface = "eth0";
-        };
         inherit (cfg) nameservers;
         # the namespace's own firewall: only its ports, from the veth (the host filters who)
         firewall.interfaces.eth0 = {
@@ -57,28 +61,8 @@ in
       };
     }) cfg.namespaces;
 
-    # the host's end of each veth
-    networking.interfaces = lib.mapAttrs' (
-      _: ns:
-      lib.nameValuePair ns.hostInterface {
-        ipv4.addresses = [
-          {
-            address = ns.hostAddress;
-            prefixLength = 30;
-          }
-        ];
-      }
-    ) cfg.namespaces;
-
     # the veths are configured above, not by NetworkManager
     networking.networkmanager.unmanaged = [ "interface-name:ve-*" ];
-
-    # masquerade namespaces' internet traffic as the host (only out of externalInterface: traffic between
-    # namespaces is routed as is, so each sees the other's real address)
-    networking.nat = {
-      enable = true;
-      internalIPs = lib.mapAttrsToList (_: ns: ns.address) cfg.namespaces;
-    };
     # with filterForward, leave namespace traffic to the table below
     networking.firewall.extraForwardRules = ''
       iifname "ve-*" accept

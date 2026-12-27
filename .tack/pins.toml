@@ -51,7 +51,7 @@ url = "gh:nix-community/impermanence"
 follows.home-manager = "home-manager"
 
 [inputs.nixexpr.netns-nixos]
-url = "gh:allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047" # pinned: newer revs replace namespaces.<ns>.veths with networking.veths
+url = "gh:allen-liaoo/netns-nixos"
 
 [inputs.nixexpr.nix-index-database]
 url = "gh:nix-community/nix-index-database"
