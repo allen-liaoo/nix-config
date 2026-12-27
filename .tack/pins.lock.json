@@ -42,25 +42,25 @@
     "type": "git",
     "url": "https://github.com/nix-community/disko",
     "ref": "HEAD",
-    "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
-    "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
-    "lastModified": 1797487853
+    "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+    "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+    "lastModified": 1796026689
   },
   "dms": {
     "type": "git",
     "url": "https://github.com/AvengeMedia/DankMaterialShell",
     "ref": "stable",
-    "rev": "52f8e6d44ec9b71078787df55e31fa548709e003",
-    "narHash": "sha256-fZ/ghRDW7DhYP9y4jI8hvlNP8E4q0AAnp2XG+VDycrc=",
-    "lastModified": 1797622960
+    "rev": "43255a46ea01e9d0de1fe8ce9897c0d71566b2a8",
+    "narHash": "sha256-D8Ps69xp345EKBDqgznn5kDeb2UEOtNX5+wChMKGBDo=",
+    "lastModified": 1794152448
   },
   "dms-plugin-registry": {
     "type": "git",
     "url": "https://github.com/AvengeMedia/dms-plugin-registry",
     "ref": "HEAD",
-    "rev": "5454ff2b722977c054766517308e204c7e643402",
-    "narHash": "sha256-dvMikwkTGnmuTYHDBvmWyPM0Ro30xC30KAjQBWm+/Ok=",
-    "lastModified": 1797595493
+    "rev": "b571c89336c097ba3686ab20ae184a687facdaac",
+    "narHash": "sha256-vuesyxVCj2hn9/qxAVUVIRx4dv00sw+Ni0P/PMsVb3k=",
+    "lastModified": 1796279052
   },
   "dux-cast": {
     "type": "git",
@@ -76,17 +76,17 @@
     "type": "git",
     "url": "https://github.com/nix-community/home-manager",
     "ref": "release-26.11",
-    "rev": "5d530c2d34fbaeb586fa426147423f66966a2048",
-    "narHash": "sha256-cZPEolQTyWfSDkPBiGabnE3dWw7KsWiCX39c8V3HKvk=",
-    "lastModified": 1797631148
+    "rev": "475da2fb56cd614867ca5609822d0423463df245",
+    "narHash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=",
+    "lastModified": 1796067365
   },
   "impermanence": {
     "type": "git",
     "url": "https://github.com/nix-community/impermanence",
     "ref": "HEAD",
-    "rev": "2d2055b71d42671d37737ca52deb45851d4ed51b",
-    "narHash": "sha256-lKaNbpmwVoKm6Red1AC3L2KWmRzlu0KhtDoz3nF4Xxk=",
-    "lastModified": 1797613556
+    "rev": "fa627f4c8b8e92f58f58a73d99ee4e1304e64eb2",
+    "narHash": "sha256-s0TeXWG5Ci75Y/Hzon0Z7NrN/fG773Rc54/z6oPFszQ=",
+    "lastModified": 1792739756
   },
   "matugen-themes": {
     "type": "git",
@@ -146,31 +146,31 @@
     "type": "git",
     "url": "https://github.com/NixOS/nixos-hardware",
     "ref": "master",
-    "rev": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
-    "narHash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368=",
-    "lastModified": 1797081500
+    "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+    "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+    "lastModified": 1796139414
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2936.d33083e70a19/nixexprs.tar.xz",
-    "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
-    "narHash": "sha256-XqV4e7MsWOcxW6pbiaMAGdJPAdGH+jvBebr6vhJhmAU=",
-    "lastModified": 1797538450
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.838.ddb397fda8b2/nixexprs.tar.xz",
+    "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
+    "narHash": "sha256-KeofS8xUvYMTxGo4ueBKQJrxXKbece2h7bXmiAOL+Dw=",
+    "lastModified": 1796208495
   },
   "nixpkgs-unstable": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1144026.1e69be93f906/nixexprs.tar.xz",
-    "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
-    "narHash": "sha256-TqYGLvvevR9E1EF4SG3Juq2yTNZ3bhzbSDR5BchNoX4=",
-    "lastModified": 1797493581
+    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133810.478c8314389e/nixexprs.tar.xz",
+    "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+    "narHash": "sha256-Nk+eBvdls+yiU9jMbA5oNgWcqnMhd3heBx+e1hha4UI=",
+    "lastModified": 1796090349
   },
   "nur": {
     "type": "git",
     "url": "https://github.com/nix-community/NUR",
     "ref": "HEAD",
-    "rev": "4f0df8a1cc9f629fb8449a7a43513069b5bda90a",
-    "narHash": "sha256-r3AbM4Yaur0qrzkBCpmgyq5UgJsWE7v86Mr/QPSogZY=",
-    "lastModified": 1797644839
+    "rev": "7ff832f390204044c3cb28b77314de7897b35fcb",
+    "narHash": "sha256-QJfuAL7UfTn5fcqW9poG2EUt24B9uTG25CRgSbsuxWo=",
+    "lastModified": 1796316435
   },
   "nvimx": {
     "type": "git",
@@ -184,9 +184,9 @@
     "type": "git",
     "url": "https://github.com/Mic92/sops-nix",
     "ref": "HEAD",
-    "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
-    "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
-    "lastModified": 1796436265
+    "rev": "d797e27c9d03344ffafabb8552549441517b04df",
+    "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+    "lastModified": 1796303628
   },
   "subsync-sidecar": {
     "type": "git",
@@ -218,17 +218,17 @@
     "type": "git",
     "url": "https://github.com/vicinaehq/vicinae",
     "ref": "HEAD",
-    "rev": "ed0e22a9e3466d5fb8020d53b408cbe2ec183184",
-    "narHash": "sha256-UXRHfW7u8B0guKSHSnLh1k+veXP5jfmI0mKd8jGmSsg=",
-    "lastModified": 1797428259
+    "rev": "ff0a1db48bb809abc696432a4f052da7a1a8ddb7",
+    "narHash": "sha256-m3Bi+rk2IS0zSBxDXeLNTumaYJKDU7aPNL3ab3TPiWc=",
+    "lastModified": 1796189561
   },
   "vicinae-extensions": {
     "type": "git",
     "url": "https://github.com/vicinaehq/extensions",
     "ref": "HEAD",
-    "rev": "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632",
-    "narHash": "sha256-//dogaU02IhMXFgFOcyUfucN7O1zWzxvYGZbwUK7HjI=",
-    "lastModified": 1796845064
+    "rev": "85282aa0fee6a3b8563db89f1874833c9e33e231",
+    "narHash": "sha256-XMuPu1ycx4aXiBuxwabMSAMYGhimZaEvfkPSf0GgneY=",
+    "lastModified": 1795217763
   },
   "wavefox": {
     "type": "git",
@@ -244,8 +244,8 @@
     "type": "git",
     "url": "https://github.com/xremap/nix-flake",
     "ref": "HEAD",
-    "rev": "cd40cbae4207ebff96b044bc13478a1dc25dae59",
-    "narHash": "sha256-XM5P1x/5MiIpTAooRK3oAG8CXiLEU9II8w3W1amKJXg=",
-    "lastModified": 1797361318
+    "rev": "0c48328034c0a6527a0e385555629b65c7db7a8b",
+    "narHash": "sha256-7nqo6Y3hc9J38O/7xzOTq+vnZnoVKVMf16TyDBq72wE=",
+    "lastModified": 1794244210
   }
 }
