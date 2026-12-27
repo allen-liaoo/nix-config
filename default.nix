@@ -77,7 +77,8 @@ lib.fix (self:
           };
           inputs = lib.mkOption {
             type = lib.types.raw;
-            default = inputs;
+            # drop tack's non-input attrs (__functor, _meta, _patched)
+            default = lib.filterAttrs (name: _: !lib.hasPrefix "_" name) inputs;
             readOnly = true;
           };
           # nvfetcher-managed sources (nvfetcher.toml -> _sources/), e.g. aln.sources.<name>.src
