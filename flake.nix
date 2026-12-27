@@ -150,6 +150,10 @@
         in
         alnPkgs
       );
+
+      # only expose packages supported on the system
+      availablePkgsPerSystem =
+        system: lib.filterAttrs (_: p: lib.meta.availableOn { inherit system; } p) (pkgsPerSystem system);
     in
     {
       nixosConfigurations = lib.genAttrs hostNames (
@@ -177,12 +181,12 @@
 
       homeConfigurations = homeEntries |> map (e: lib.nameValuePair e.name (mkHome e)) |> lib.listToAttrs;
 
-      packages = forEachSystem pkgsPerSystem;
+      packages = forEachSystem availablePkgsPerSystem;
       apps = forEachSystem (
         system:
         (
           lib.pipe system [
-            pkgsPerSystem
+            availablePkgsPerSystem
             (lib.filterAttrs (_: p: p ? meta && p.meta ? mainProgram))
             (lib.mapAttrs (
               n: p: {

@@ -70,7 +70,7 @@ system:
     };
     shell = pkgs.mkShell {
       # bundled tools on PATH
-      packages = with lib; pipe alnPkgs.hell.configuration.tools [
+      packages = with lib; pipe alnPkgs.shell.configuration.tools [
         (mapAttrs (_: t: t.package))
         (filterAttrs (_: p: p != null))
         attrValues
