@@ -11,6 +11,9 @@ recomposable = true
 # opt out per-input with exclude_follow
 [all_follow]
 nixpkgs = "nixpkgs"
+# override flake-parts' nixpkgs-lib directly: tack resolves its lock follows (e.g. nvimx's
+# ["nixvim" "nixpkgs"]) by walking evaluated flakes, forcing nixvim's outputs -> infinite recursion
+nixpkgs-lib = "nixpkgs"
 
 # inputs.<name> fields
 #   url             required, shorturl ok, ?rev=<sha> pins an exact commit
@@ -63,6 +66,8 @@ url = "github:nix-community/NUR"
 
 [inputs.nvimx]
 url = "github:allen-liaoo/nvimx"
+# nixvim tracks unstable; following our stable nixpkgs causes a version mismatch
+exclude_follow = [ "nixpkgs" ]
 
 [inputs.sops-nix]
 url = "github:Mic92/sops-nix"
