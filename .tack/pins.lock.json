@@ -5,7 +5,7 @@
     "dms-plugin-registry": "github:AvengeMedia/dms-plugin-registry",
     "home-manager": "github:nix-community/home-manager/release-26.11",
     "impermanence": "github:nix-community/impermanence",
-    "netns-nixos": "github:allen-liaoo/netns-nixos",
+    "netns-nixos": "github:allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-wrapper-modules": "github:BirdeeHub/nix-wrapper-modules",
     "nixflix": "github:kiriwalawren/nixflix",
@@ -68,9 +68,9 @@
     "type": "github",
     "owner": "allen-liaoo",
     "repo": "netns-nixos",
-    "rev": "cbcc03143ecccd3e512d551a3c1221e42b9a51f7",
-    "narHash": "sha256-0suHWQ31KOqsZuf1MuXyT2IlORwPAbJxm0IJbHSF1+4=",
-    "lastModified": 1797579459,
+    "rev": "0c7afaaec36b2dfb5a613f4b2c936bda9df10047",
+    "narHash": "sha256-v5KqZsVsFZsKLaX02IZrgJNzJe/553o8s9WvK9bruKk=",
+    "lastModified": 1797432636,
     "public": true
   },
   "nix-index-database": {
@@ -95,9 +95,9 @@
     "type": "github",
     "owner": "kiriwalawren",
     "repo": "nixflix",
-    "rev": "1da94fec80280cf9eb3fade4539d483fc4367655",
-    "narHash": "sha256-OsvsgJ1sOBupx5DsvC/RrJbAcF1fh5fLcFkH921BChA=",
-    "lastModified": 1797615095,
+    "rev": "05aa925f1cd3a9c9002abc188eb7f44d2307fbb9",
+    "narHash": "sha256-l2zndiaHobttl0wGB1sCx3O7uvLbTy26fYff8TH4pss=",
+    "lastModified": 1797918632,
     "public": true
   },
   "nixos-hardware": {

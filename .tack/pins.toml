@@ -40,8 +40,7 @@ url = "github:nix-community/impermanence"
 follows.home-manager = "home-manager"
 
 [inputs.netns-nixos]
-url = "github:allen-liaoo/netns-nixos"
-frozen = "0c7afaaec36b2dfb5a613f4b2c936bda9df10047"
+url = "github:allen-liaoo/netns-nixos?rev=0c7afaaec36b2dfb5a613f4b2c936bda9df10047" # pinned: newer revs replace namespaces.<ns>.veths with networking.veths
 
 [inputs.nix-index-database]
 url = "github:nix-community/nix-index-database"
