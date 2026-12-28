@@ -13,8 +13,8 @@ let
 in
 {
   imports = [
-    (import ./_firefox/mkModule { inherit modulePath; })
-    (import ./_firefox/config {
+    (lib.modules.importApply ./_firefox/mkModule { inherit modulePath; })
+    (lib.modules.importApply ./_firefox/config {
       inherit modulePath;
       profile = "default";
     })
