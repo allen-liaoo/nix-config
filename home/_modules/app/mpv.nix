@@ -40,7 +40,7 @@ lib.mkIf config.aln.app.enable {
     '';
   };
 
-  # TODO: Wait for Tampermonkey support: https://github.com/Tampermonkey/tampermonkey/issues/2002#issuecomment-2000358691
+  # TODO: Wait for Violentmonkey support: https://github.com/violentmonkey/violentmonkey/pull/2709
   # home.packages = [
   #   pkgs.mpv-handler
   # ];
