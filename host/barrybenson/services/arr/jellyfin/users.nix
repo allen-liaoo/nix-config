@@ -15,7 +15,11 @@ let
       mutable = false;
       password = lib.mkDefault "PLACEHOLDER";
       policy = {
+        enableLiveTvManagement = false;
+        enableLyricManagement  = false;
+        enableMediaConversion = false;
         enableSubtitleManagement = true;
+        enableContentDownloading = false;
         loginAttemptsBeforeLockout = 10; # null: no limit
       };
     }
@@ -28,5 +32,19 @@ in
     isali = userConfig { };
     jim = userConfig { };
     kenny = userConfig { };
+    guest = { 
+      mutable = false;
+      password = "PLACEHOLDER";
+      policy = {
+        enableLiveTvAccess = false;
+        enableLiveTvManagement = false;
+        enableLyricManagement  = false;
+        enableMediaConversion = false;
+        enableSubtitleManagement = false;
+        syncPlayAccess = "None";
+        isHidden = true;
+        allowedTags = [ "guest" ];
+      };
+    };
   };
 }
