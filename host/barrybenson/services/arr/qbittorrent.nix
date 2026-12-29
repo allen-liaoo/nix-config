@@ -29,12 +29,9 @@ in
 
   # not in nixflix's qbittorrent submodule options, so set on the nixpkgs module directly
   services.qbittorrent.serverConfig = {
-    # Stop seeding at ratio 1, or after 30 min without uploading to anyone, whichever comes first
-    # (ShareLimitAction defaults to Stop). *arr only removes a torrent once it has reached its seed limit and
-    # is stopped
     BitTorrent.Session = {
-      GlobalMaxRatio = 1;
-      GlobalMaxInactiveSeedingMinutes = 30;
+      GlobalMaxRatio = 0;
+      GlobalMaxInactiveSeedingMinutes = 15;
     };
 
     # outbound only: UPnP/NAT-PMP can't reach the router from the namespace, and nothing is forwarded
