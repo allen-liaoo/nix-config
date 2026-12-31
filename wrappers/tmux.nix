@@ -5,6 +5,20 @@
   ...
 }:
 
+let
+  tmux = "${config.package}/bin/tmux";
+
+  # split a pane, then even out only the row (h) / column (v) the new pane landed in.
+  # So spread only if the pane already sat in a same-direction cell, read off #{window_layout}
+  # (JSON: containers have "t": "h" (side by side) or "v" (stacked) and children "c").
+  splitEven = pkgs.writeShellScript "tmux-split-even" ''
+    dir=$1 pane=$2 path=$3
+    parent=$(${tmux} display -p -t "$pane" '#{window_layout}' \
+      | ${lib.getExe pkgs.jq} -r --arg p "$pane" '.. | objects | select(any(.c[]?; .I == $p)) | .t')
+    new=$(${tmux} split-window -"$dir" -t "$pane" -c "$path" -P -F '#{pane_id}') || exit
+    if [ "$parent" = "$dir" ]; then ${tmux} select-layout -t "$new" -E; fi
+  '';
+in
 {
   options.theme = lib.mkOption {
     type = with lib.types; either package str;
@@ -85,12 +99,10 @@
         M-Right if -F "#{pane_at_right}" next-window "select-pane -R"
       bind -n -N "Window right" \
         M-S-Right next-window
-      bind -n -N "Split vertically" \
-        'M-\' split-window -h -c "#{pane_current_path}" \; \
-        select-layout even-horizontal
-      bind -n -N "Split horizontally" \
-        M-- split-window -v -c "#{pane_current_path}" \; \
-        select-layout even-vertical
+      bind -n -N "Split vertically (evens its row)" \
+        'M-\' run "${splitEven} h #{pane_id} #{q:pane_current_path}"
+      bind -n -N "Split horizontally (evens its column)" \
+        M-- run "${splitEven} v #{pane_id} #{q:pane_current_path}"
 
       # Alt+</> (above) shift the window one slot left/right when at the edge; Alt+m inserts it before window N
       # `run -C` expands #{pane_id}: without -s, swap-pane would
