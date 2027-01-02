@@ -176,9 +176,9 @@
     "type": "git",
     "url": "https://github.com/allen-liaoo/nvimx",
     "ref": "HEAD",
-    "rev": "bcd01b0a7ef7b4d49d103ad794011f11f2e9944f",
-    "narHash": "sha256-9iRYJGTdYeaSolqni4fyQ6Ai4sIhsIdh2SXMxXovBqQ=",
-    "lastModified": 1798725758
+    "rev": "4e28235664a0c42fb744b797297e461298daacca",
+    "narHash": "sha256-jvOe8NVfMs9Dp7DtHRPUGKWoHI6T+e0O5/cjQ3+5N8o=",
+    "lastModified": 1798850425
   },
   "sops-nix": {
     "type": "git",

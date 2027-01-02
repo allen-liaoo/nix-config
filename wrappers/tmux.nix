@@ -104,7 +104,7 @@ in
       bind -n -N "Split horizontally (evens its column)" \
         M-- run "${splitEven} v #{pane_id} #{q:pane_current_path}"
 
-      # Alt+</> (above) shift the window one slot left/right when at the edge; Alt+m inserts it before window N
+      # Alt+</> (above) shift the window one slot left/right when at the edge; Alt+m inserts it after window N (0: at the start)
       # `run -C` expands #{pane_id}: without -s, swap-pane would
       # move the marked pane (if any) instead of the current one
       bind -n -N "Swap pane left (or move window left)" \
@@ -157,8 +157,9 @@ in
       '') (lib.range 1 9)}
       bind -n -N "Last window" \
         M-Tab last-window
-      bind -n -N "Move window before window N" \
-        M-m command-prompt -p "move before window:" { move-window -b -t "%%" }
+      bind -n -N "Move window after window N (0: to start)" \
+        M-m command-prompt -p "move after window (0 = start):" \
+        { if -F "#{==:%1,0}" { move-window -b -t ":^" } { move-window -a -t ":=%1" } }
       bind -n -N "Rename window" \
         M-, command-prompt -I "#W" { rename-window -- "%%" }
       bind -n -N "Window picker" \

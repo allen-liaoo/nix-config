@@ -44,11 +44,15 @@ lib.mkIf config.aln.app.enable {
       "ctrl+shift+e" = "open_url_with_hints";
       "ctrl+shift+f5" = "load_config_file";
     }
-    # send CSI-u escape sequence for ctrl+n (n in 0..9) for neovim's bindings
+    # send CSI-u escape sequence for ctrl+n and ctrl+shift=n (n in 0..9) for neovim's bindings
     # TODO remove when switching to zellij
     // builtins.listToAttrs (builtins.genList (i: {
       name = "ctrl+${toString (i + 1)}";
       value = "send_text all \\x1b[${toString (49 + i)};5u";
+    }) 9)
+    // builtins.listToAttrs (builtins.genList (i: {
+      name = "ctrl+shift+${toString (i + 1)}";
+      value = "send_text all \\x1b[${toString (49 + i)};6u";
     }) 9);
     # tells fish to start tmux (see shell/tmux-autostart.nix)
     environment.ALN_TMUX_AUTOSTART = "1";
